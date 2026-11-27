@@ -39,8 +39,11 @@ def main():
     figs.mkdir(exist_ok=True)
     for f in (ROOT / "paper" / "figures").glob("*.pdf"):
         shutil.copy(f, figs / f.name)
-    subprocess.run(["docker", "run", "--rm", "-v", f"{out}:/data", "pandoc/core:latest", "body.md",
-                    "-f", "markdown+autolink_bare_uris", "-t", "latex", "--shift-heading-level-by=-1", "-o", "body.tex"], check=True)
+    args = ["body.md", "-f", "markdown+autolink_bare_uris", "-t", "latex", "--shift-heading-level-by=-1", "-o", "body.tex"]
+    if shutil.which("pandoc"):   # local pandoc when installed; Docker otherwise
+        subprocess.run(["pandoc", *args], cwd=out, check=True)
+    else:
+        subprocess.run(["docker", "run", "--rm", "-v", f"{out}:/data", "pandoc/core:latest", *args], check=True)
     body_tex = (out / "body.tex").read_text()
     # pandoc wraps caption-less tables in {\def\LTcaptype{none} ...}; svjour3 has no such counter
     body_tex = body_tex.replace("{\\def\\LTcaptype{none} % do not increment counter\n", "{\n")
