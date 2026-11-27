@@ -1,0 +1,135 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.767,
+  "summary": {
+    "outcomes": {
+      "valid": 280,
+      "reject": 70
+    },
+    "acceptance_rate": 0.8,
+    "max_nesting_depth": 1005,
+    "productions_accepted": [
+      "NUMBER",
+      "STRING",
+      "arr",
+      "false",
+      "json",
+      "null",
+      "obj",
+      "pair",
+      "true",
+      "value"
+    ],
+    "productions_gap": [],
+    "cap_distance_mass": 0.0,
+    "novelty": 27,
+    "divergences": 48,
+    "divergence_examples": [
+      "b'{\"k\":{\\x00}}'",
+      "b'\\r\\n{\"k\":\\r[\"\\n\\\\ued1B\\xc2\\xb6\\\\r\\\\uE8e3\"]\\t\\n}\\n'",
+      "b'\\r\\n{\"k\":\\r[\"\\n\\\\ued1B\\xc2\\xb6\\\\r\\n\"]\\t\\n}\\n'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "parse error at byte 10 of 17",
+        7
+      ],
+      [
+        "parse error at byte 10 of 18",
+        4
+      ],
+      [
+        "parse error at byte 8 of 16",
+        4
+      ],
+      [
+        "parse error at byte 5 of 7",
+        3
+      ],
+      [
+        "parse error at byte 5000 of 6021",
+        3
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "branch_coverage_pct": 67.61,
+    "region_coverage_pct": 87.46
+  },
+  "coverage_in_loop": {
+    "branch_pct": 67.61,
+    "region_pct": 87.46,
+    "line_pct": 76.09,
+    "branch_pct_file": 22.65,
+    "region_pct_file": 24.72,
+    "least_covered_functions": [
+      {
+        "name": "cJSON_Compare",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 128
+      },
+      {
+        "name": "print_value",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 81
+      },
+      {
+        "name": "print_string_ptr",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 79
+      },
+      {
+        "name": "print_number",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 78
+      },
+      {
+        "name": "print_object",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 78
+      }
+    ],
+    "functions_total": 112
+  },
+  "proxy_score": 77.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 0.5,
+      "oracle": 0.625
+    },
+    "deep_nesting": {
+      "target": 0.0,
+      "oracle": 1.0
+    },
+    "duplicate_keys": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {
+    "deep_nesting": {
+      "target": 0.0,
+      "oracle": 1.0
+    }
+  },
+  "new_crash": false,
+  "score": 67.61
+}

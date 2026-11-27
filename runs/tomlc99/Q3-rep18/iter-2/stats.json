@@ -1,0 +1,173 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.4503333333333333,
+  "summary": {
+    "outcomes": {
+      "valid": 180,
+      "reject": 157,
+      "skip": 13
+    },
+    "acceptance_rate": 0.534,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "LITERAL_STRING",
+      "LOCAL_TIME",
+      "ML_LITERAL_STRING",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_table",
+      "comment",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "integer",
+      "key",
+      "key_value",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "bool_",
+      "array_",
+      "array_values",
+      "comment_or_nl",
+      "nl_or_comment",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 68,
+    "divergences": 21,
+    "divergence_examples": [
+      "b'[a.b.c]\\n[\\'\\'] #\\n[\"0_Xab\"]\\n[\\'a0a00aX1\\'] #\\n\"--c--\" = 007\\n\\'9Z Y__bZ\\' = {} #\\n[\\'9a_ZX_'",
+      "b'[[\" _ caaZ9\"]] #1;\\x01Y\\n[[\"1 \"]]\\n[[b]]\\n[dZ25kgqH3H6]\\n[JI] #\\t:.\\n[[\\'a1 9YZ\\']]'",
+      "b'[[\"a1 9YZ\"]] #1;\\x01Y\\n[[\"1 \"]]\\n[[b]]\\n[dZ25kgqH3H6]\\n[JI] #\\t:.\\n[[\\'a1 9YZ\\']]'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: missing =",
+        71
+      ],
+      [
+        "line 3: key exists",
+        19
+      ],
+      [
+        "line 2: key exists",
+        17
+      ],
+      [
+        "line 6: key exists",
+        9
+      ],
+      [
+        "line 1: invalid key",
+        6
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "branch_coverage_pct": 51.05,
+    "region_coverage_pct": 55.48,
+    "least_covered_functions": [
+      "toml_utf8_to_ucs (0% of branches)",
+      "toml_rtots (0% of branches)",
+      "toml_rtod_ex (0% of branches)",
+      "toml_parse_file (0% of branches)",
+      "norm_lit_str (0% of branches)"
+    ]
+  },
+  "coverage_in_loop": {
+    "branch_pct": 51.05,
+    "region_pct": 55.48,
+    "line_pct": 59.23,
+    "branch_pct_file": 40.77,
+    "region_pct_file": 44.05,
+    "least_covered_functions": [
+      {
+        "name": "toml_utf8_to_ucs",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 72
+      },
+      {
+        "name": "toml_rtots",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 56
+      },
+      {
+        "name": "toml_rtod_ex",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 56
+      },
+      {
+        "name": "toml_parse_file",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 44
+      },
+      {
+        "name": "norm_lit_str",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 43
+      }
+    ],
+    "functions_total": 82
+  },
+  "proxy_score": 203.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 51.05
+}

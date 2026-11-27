@@ -1,0 +1,124 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.3333333333333333,
+  "summary": {
+    "outcomes": {
+      "valid": 192,
+      "reject": 157,
+      "skip": 1
+    },
+    "acceptance_rate": 0.55,
+    "max_nesting_depth": 0,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "LITERAL_STRING",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "NAN",
+      "NL",
+      "OCT_INT",
+      "OFFSET_DATE_TIME",
+      "UNQUOTED_KEY",
+      "array_table",
+      "comment",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "integer",
+      "key",
+      "key_value",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "bool_",
+      "array_",
+      "array_values",
+      "comment_or_nl",
+      "nl_or_comment",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "BOOLEAN",
+      "ML_LITERAL_STRING",
+      "INF",
+      "BIN_INT",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 66,
+    "divergences": 58,
+    "divergence_examples": [
+      "b'#.\\t;.;;-;\\n[[--repair.\"\".\"_ X-Z1\"]]\\n[[\"Xb9-Yb_1\"]] #XX\\t:;_ ,;0\\n#0c9\\x01\\n[\"Z-b_Y c\"] '",
+      "b'#Z\\n[[\\' \\']] #0;9\\x01\\n[4pIOA2XnzA] #Yc\\n\"\" = 1_000\\n[[\"1X\".\\'cZ\\']] #:Y.1\\t_a,;;'",
+      "b'\"\" = 1_000\\n[[\\' \\']] #0;9\\x01\\n[4pIOA2XnzA] #Yc\\n\"\" = 1_000\\n[[\"1X\".\\'cZ\\']] #:Y.1\\t_a,;;'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: invalid or missing key",
+        24
+      ],
+      [
+        "line 1: missing =",
+        22
+      ],
+      [
+        "line 1: syntax error",
+        22
+      ],
+      [
+        "line 1: invalid key",
+        11
+      ],
+      [
+        "line 2: key exists",
+        8
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 216.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 216.0
+}

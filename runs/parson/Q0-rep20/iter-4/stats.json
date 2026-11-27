@@ -1,0 +1,72 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.43733333333333335,
+  "summary": {
+    "outcomes": {
+      "valid": 98,
+      "reject": 252
+    },
+    "acceptance_rate": 0.28,
+    "max_nesting_depth": 2082,
+    "productions_accepted": [
+      "NUMBER",
+      "STRING",
+      "arr",
+      "false",
+      "json",
+      "null",
+      "obj",
+      "pair",
+      "true",
+      "value"
+    ],
+    "productions_gap": [],
+    "cap_distance_mass": 0.061,
+    "novelty": 17,
+    "divergences": 113,
+    "divergence_examples": [
+      "b'[\"\",]'",
+      "b'{\"\\\\ud800\\\\u00e9\\xc2\\xbc\\\\\\\\\\\\\\\\\\\\ua3cD\\\\u94Fa\"\\t:\\t[[],{}],\"\\\\f\\xf2\\xa0\\xae\\x92\\xc4\\xa1\": {},\"\\\\uFdCf\\xc2\\x81\":\\t{\"\\xf1\\x8d\\x85\\x8f\\xc3\\x8b\"'",
+      "b'{\"\\\\ud800\\\\u00e9\\xc2\\xbc\\\\\\\\\\\\\\\\\\\\ua3cD\\\\u94Fa\"\\t:\\t[[],{}],\"\\\\uFdCf\\xc2\\x81\": {},\"\\\\uFdCf\\xc2\\x81\":\\t{\"\\xf1\\x8d\\x85\\x8f\\xc3\\x8b\"'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 68.22,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 0.375,
+      "oracle": 0.625
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 1.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 1.0
+    }
+  },
+  "new_crash": false,
+  "score": 68.22
+}

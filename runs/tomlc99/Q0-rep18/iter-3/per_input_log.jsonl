@@ -1,0 +1,350 @@
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [1, 2", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)"}
+{"input": "a = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated s-quote"}
+{"input": "[t]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "a = [1, 2]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after value"}
+{"input": "a = 1 2", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after value"}
+{"input": "[[t]]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "[[t]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "a = {b = 1", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: newline not allowed in inline table"}
+{"input": "\u00e9 = 1", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "a = @", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after value"}
+{"input": "a 1", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "a = \"unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated quote"}
+{"input": "[t]\n[t]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "a = \"\\q\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: bad escape char"}
+{"input": "a = {b = 1}}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after value"}
+{"input": "a =\n1", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "a = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "a = {b = 1,\nc = 2}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: newline not allowed in inline table"}
+{"input": "[", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[exti", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[exti", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[[exi", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[[exitBool_] #b;,a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "[[exitBool_] #\n[[\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "[xeitBool_] #\n[[\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid key"}
+{"input": "[exitBool_] #\n[[\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid key"}
+{"input": "= 1", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "0 = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = \"\"\"unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated triple-d-quote"}
+{"input": "[[0]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[t", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "a = 1\na = 2", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[[0.0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "[YUC.'a09'.'X-'] #b;. c\n[\"1-X _Z-b\"Y] #ca1\n[[\"bX-\"]] #::,;1X:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid key"}
+{"input": "[YUC.'a09'.'X-'] #b;. c\n[\"1-X _Z-b\"_] #ca1\n[[\"bX-\"]] #::,;1X:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid key"}
+{"input": "[YUC.'a09'.'X-'] #b;. c\n[\"1-X _Z-b\"] #ca1\n[[\"bX-\"]] #: :,;1X:", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[YUC.'a09'.'bX-'] #b;. c\n[\"1-X _Z-b\"] #ca1\n[[\"bX-\"]] #: :,;1X:", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[YUC.'a09'.'bX-'] #b;. c\n[\"1-X _Z-b\"] #ca1\n[[\"bX-\"]] #:__ :,;1X:", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"1-X _Z-b\"] #b;. c\n[\"1-X _Z-b\"] #ca1\n[[\"bX-\"]] #: :,;1__X:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "__[\"1-X _Z-b\"] #b;. c\n[\"1-X _Z-b\"] #ca1\n[[\"bX-\"]] #b;. c", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "undefined = '''-Z'''\n[[YxVL96Ql8mIs.'b-a']]\n\"Yc19-\".OLC.AR3CdUkphLdb = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "undefined = '''-Z'''\n[[YxVL96Ql8mIs.YxVL96Ql8mIs]]\n\"Yc19-\".OLC.AR3CdUkphLdb = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "undefined = '''-Z'''\n[[YxVL96Ql8mIs.YxVL96Ql8mIs]]\n\"Yc19-\".OLC.AR3CdUkphLdb = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "undefined = '''-Z'''\n[[YxVL96Ql8mIs.YxVL96Ql8mIs]]\n\"Yc19-\".YxVL96Ql8mIs.AR3CdUkphLdb = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "undefined = '''-Z'''\n[[YxVL96Ql8mIs.YxVL96Ql8mIs]]\n\"Yc19-\".YxVL96Ql8mIs.YxVL96Ql8mIs = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "undefined = '''-Z'''\n[[YxVL96Ql8mIs.YxVL96Ql8mIs]]\n\"Yc19-\".YxVL96Ql8mIs.YxVL96Ql8mIs = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c #1\u0001X\t\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "undefined = 0x0\n[[YxVL96Ql8mIs.YxVL96Ql8mIs]]\n\"Yc19-\".YxVL96Ql8mIs.YxVL96Ql8mIs = 0x0 #Z,-\tb_a_1b\n#;YZ;\t0XZ.c #1\u0001X\t\n[\"X_ccY1bc\"] #\n[[n]] #1\u0001X\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[' c_ 0XcZ'']]:#", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated s-quote"}
+{"input": "[[['']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[[JIh.\"X_ZZba1c\"]]\n[\"cX -Y  Z\"] #,9X;b\u0001;1\n[[:wi.'Z01c91']]\n[''] #_ab:Z\n#\u0001aY #a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: invalid key"}
+{"input": "[['Z01c91'.\"X_ZZba1c\"]]\n[\"cX -Y  Z\"] #,9X;b\u0001:;1\n[[wi.'Z01c91']]\n[''] #_ab:Z\n#\u0001aY #a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['Z01c91'.\"X_ZZba1c\"]]\n[\"cX -Y  Z\"] #,9X;b\u0001:;1\n[[wi.'Z01c91']]\n[''] #_ab:Z\n#\u0001aY", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['Z01c91'.\"\"]]\n[\"cX -Y  Z\"] #,9X;b\u0001;1\n[[wi.:'Z01c91']]\n[''] #_ab:Z\n#\u0001aY", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: invalid key"}
+{"input": "[[['Z01c91'.\"\"]]\n[\"cX -Y  Z\"] #,9X;b\u0001;1\n[[0.0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[[['Z01c91'.'Z01c91']]\n[\"cX -Y  Z\"] #,9X;b\u0001;1\n[[0.0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[[['Z01c91'.'Z01c91']]\n[\"cX -Y  Z\"] #,9X;b\u0001;1\n[\"cX -Y  Z\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "\u0001[\"\".'9-0YY1-b']] #Z,b_:Z Xc\t\n[[\"X\"]]\n[4kn-QsXt]\n'aX_999' = 0b1010101100011000000010", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "\u0001[\"\".'9-0YY1-b']] #Z,b_:Z Xc\t\n[[\"\".'9-0YY1-b']] #Z,b_:Z Xc\t\n[4kn-QsXt]\n'aX_999' = 0b1010101100011000000010", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "\u0001aX_999' = 0b1010101100011000000010\n[[\"\".'9-0YY1-b']] #Z,b_:Z Xc\t\n[4kn-QsXt]\n'aX_999' = 0b1010101100011000000010", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "'aX_999' = 0b0[", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after value"}
+{"input": "'a[X_999' = 0b0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "'aX_99' = 0b0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"a_X 9a9X\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"X_X\".'_]] #-\n#X  #b_:\u0001\t,10:.\n#X.0ZZ\u0001Y._c\n[' _ ']\n#9cZ-0\n[''] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated s-quote"}
+{"input": "[[\"X_X\".'']] #-\n#X  #b_:\u0001\t,10:.\n#X.0ZZZ\u0001Y._c\n[' _ ']\n#9cZ-0\n[''] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"X_X\".'']] #-\n#X  #b_:\u0001\t,10:.\n#X.0ZZZ\u0001Y._c\n[' _ ']\n#9cZ-0\n[''] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "{[[\"_XX\".'']] #-\n#X  #b_:\u0001\t,10:.\n#X.0Z\u0001Y._c\n[' _ ']\n#9cZ-0\n['']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "][[\"_XX\".'']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "][['_XX'.'']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "\u0000", "outcome": "skip", "exit_code": 10, "signal": null, "timed_out": false, "detail": "embedded-nul"}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[e3] #a;. a:,:1b\n[\"\"]\n['bX0b9-XZ']\n[nGc30.'bb9X'.'-Y']\n[[\"Xa19\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[e3] #a;. a:,:1b\n[\"\"]\n['bX0b9-XZ']\n[nGc30.'-Y'.'-Y']\n[[\"Xa19\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[e3] #a;. a:,:1b\n[\"\"]\n['bX0b9-XZ']\n[nGc30.'-Y'.'-Y']\n['bX0b9-XZ']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[\"\"]\n[\"\"]\n['bX0b9-XZ']\n[nGc30.'-Y'.'-Y']\n['bX0b9-XZ']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[\"\"]\n[\"\"]\n['bX0b9-XZ']\n[-Y.'-Y'.'-Y']\n['bX0b9-XZ']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[\"\"]\n[\"\"]\n['bX0b9-XZ']\n[-Y.'-Y'.'-Y']\n[\"\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[\"\"]\n[\"\"]\n[\"-Y\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"\"\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated triple-d-quote"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[gz5n.oHUR2PgIE6.t\" _X9\t\"] #b.a1Y\n['b'] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: invalid key"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[gz5n.oHUR2PgIE6.t\" _X9\t\"] #b.a1Y\n[CrWwOObNnvQO] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: invalid key"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[gz5n.oHUR2PgIE6\"t.\" _X\t9\"] #b.a1Y\n[CrWwOObNnvQO] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: invalid key"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[\" _X9\".oHUR2PgI\"E6t.\" \t_X9\"] #b.a1Y\n[CrWwOObNnvQO] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: invalid key"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[\" _X9\".oHUR2PgIE6t.\" _\t\"X9\"] #b.a1Y\n[CrWwOObNnvQO] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: invalid key"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[\" _X9\".oHUR2PgIE6t.\"\"]\t\" #b.a1Y\n[CrWwOObNnvQO] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: unterminated quote"}
+{"input": "[\"\"] #c,Xb1 \t .-\n[CrWwOObNnvQO] #10b a\n[[\"- b \"]]\n[\"- b \".oHUR2PgIE6t.\"\"]\t\" #b.a1Y\n[CrWwOObNnvQO] #\t.\u0001\n[[8Gl]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: unterminated quote"}
+{"input": "[\"0\".tnqWz_CufsxL] #.Y_.", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"0\".\"0\"] #.Y_.", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"0\".\"0\"] #\n[0]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[0] #0\n[0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[0]\n[0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[0]\n[0] #0", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[0]\n[0] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "}0.0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "[M] #-\u0001Z,", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[M] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[0] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"c-\"] #;a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"c-\"] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"c\"\u6f22.\"0\"\".\"cbaZ\"9]] #_b", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[[[0.0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[[[0.0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[[\"a\"]] #1:;:Y\taa.-\n[' _'] #X;X \n[['-_Z01a']]\n[''] #Z9;\tX090:9\n[qb] #:9,-YY\n[[WzzlBtUa.''YaY1'.'0']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: invalid key"}
+{"input": "[[\"a\"]] #1:;:Y\taa.-\n[' _'] #X;X \n[['-_Z01a']]\n[''] #Z9;\tX090:9\n[qb] #:9,-YY\n[[WzzlBtUa.W'zlBtUa.'0']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: invalid key"}
+{"input": "[[WzzlBtUa.WzzlBtUa.'0']] #1:;:Y\taa.-\n[' _'] #X;X \n[['-_Z01a']]\n[''] #Z9;\tX090:9\n[qb] #:',-YY\n[[WzzlBtUa.WzzlBtUa.'0']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[WzzlBtUa.WzzlBtUa.'0']] #1:;:Y\taa.-\n[' _'] #X;X \n[['-_Z01a']]\n[''] #Z9;\tX090:9\n[qb] #:',-YY\n[''] #Z9;\tX090:9", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: key exists"}
+{"input": "[[WzzlBtUa.WzzlBtUa.'0']] #1:;:Y\taa.-\n[' _'] #X;X \n['-_Z01a']\n[''] #Z9;\tX090:9\n[qb] #:9,'YY\n[''] #Z9;\tX090:9", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: key exists"}
+{"input": "[[WzzlBtUa.WzzlBtUa.'0']] #1:;:Y\taa.-\n[' _'] #X;X \n[' _']\n[''] #Z9;\tX090:9\n[qb] #:9,-YY\n'''] #Z9;\tX090:9", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "[[WzzlBtUa.0.'0']] #1:;:Y\taa.-\n[' _'] #X;X \n[' _']\n[''] #Z9;\tX090:9\n[qb] #:9,-YY\n[''] #Z';\tX090:9", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "[[\"-\"]]\n[VX] #\n#_;X\u0001 _.a\n[\"Z\"]\n[''] #:\n['-c1Y0c Y'.\"X\".J9] #\u00019c:", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"-\"]]\n[VX] #\n['']\n[\"Z\"]\n[''] #:\n['-c1Y0c Y'.\"X\".J9] #\u00019c:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[[\"-\"]]\n[VX] #:\n['']\n[\"Z\"]\n[''] #:\n['-c1Y0c Y'.\"X\".J9] #\u00019c:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[[\"-\"]]\n[VX] #:\n['-']\n[\"Z\"]\n[''] #:\n['-c1Y0c Y'.\"X\".J9] #\u00019c:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "[[\"-\"]]\n[VX] #:\n['-']\n[\"Z\"] #:\n[''] #:\n['-c1Y0c Y'.\"X\".J9] #\u00019c:", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "[[\"-\"]]\n[VX] #:\n['']", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"-\"]]\n[VX] #:\n[[\"-\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[xS]]\n[\"_1ca\"] ", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[xS]]\n[\"_1ca\"] ", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "{[[0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "[", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": ",[0.0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "=[0.0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "[0 = \"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[[l3JKnX3lnT3.VN]]\n[[\"X 10a10Z\"]]\n[\"1c0- bY_\"] #90\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[VN.VN]]\n[[\"X 10a10Z\"]]\n[\"1c0- bY_\"] #90\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[VN.VN]]\n[[\"\"]]\n[\"1c0- bY_\"] #90\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[VN.VN]]\n[[VN.VN]]\n[\"1c0- bY_\"] #90\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[VN.VN]]\n[[VN.VN]] #90\t\n[\"1c0- bY_\"] #90\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[VN.VN]]\n[[VN.VN]] #90\t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"bZa Y09\"]] #b,X:00\n[\"a\".2z.'_9'] #a\u0001_1-Z9Y\n[I3g0.'a'.WJuPIkCQ3iHj] #,9-\n['_-c'] #cc,-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"a\" = \"\t\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"a\" = \"\" #a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "[[0 = \"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[0 = \"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "#:Y 0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"b-1ZZa-a\"] Z1\u0001\u0001ab-;a_\n[[Byd2.' X1'.'1X']] #\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: extra chars after ] or ]]"}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"b-1ZZa-a\"] 1\u0001\u0001ab-;_a\n[[Byd2.' X1'.'1X']] #\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: extra chars after ] or ]]"}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"b-1ZZa-a\"] 1\u0001\u0001ab-;_a\n[[Byd2.'1X'.'1X']] #\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: extra chars after ] or ]]"}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"b-1ZZa-a\"] 1\u0001\u0001ab-;_a\n[[Byd2.'1X'.'1X']] #\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: extra chars after ] or ]]"}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"\"]\n[[Byd2.''.'1X']] #\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"\"]\n[[Byd2.''.'1X']]\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[4oEm] #.\u0001 \n[['bbc-11_Y1']] #1\n[\"\"]\n[[Byd2.''.'1X']]\n[['']] #-9:a\t10\n[[6uL-MTBlXfB]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[[\"0\".\"ccZ9\"]] #b_Z9,\u0001\n[\"a9\".2vdUkhXV]\n[[p]] #Z\n[Py42GB.None] # b1 . 9\n[D_t42S.'a1 ']", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[p]] #Z\n[\"a9\".2vdUkhXV]\n[[p]] #Z\n[Py42GB.None] # b1 . 9\n[D_t42S.'a1 ']", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[p]] #Z\n[\"a9\".2vdUkhXV]\n[[p]] #Z\n[Py42GB.None] # b1 . 9\n[Py42GB.None]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[[p]] #Z\n[\"a9\".2vdUkhXV]\n[Py42GB.None]\n[Py42GB.None] # b1 . 9\n[Py42GB.None]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[[0]] #Z\n[\"a9\".2vdUkhXV]\n[Py42GB.None]\n[Py42GB.None] # b1 . 9\n[Py42GB.None]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[[0]] #Z\n[\"a9\".2vdUkhXV]\n[Py42GB.0.0]\n0 = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[0]] #Z\n0 = \"\"\n[Py42GB.0.0]\n0 = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#-_b\t:-c 0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "{", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "'9X' = \"\u0001\\\\\u00fc\u00f1\u5b57.\"\n[[[\" X\".'']] #;\n#0;9YX #\t_cXYYc -c\n#[\"1bZ\"] #XY\t1Z:.Z._", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid or missing key"}
+{"input": "'9X' = \"\u0001\\\\\u00fc\u00f1\u5b57.\"\n[[[[\" X\".'']] #;\n#0;9YX #\t_cXYYc -c\n[\"1bZ\"] #XY\t1Z:.Z._", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid or missing key"}
+{"input": "'93X' = \"\u0001\\\\\u00fc\u00f1\u5b57.\"\n[[\" X\".'']] #;\n#0;9YX #\t_cXYYc -c\n[\"1bZ\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#03;9YX\n[[\" X\".'']] #;\n#0;9YX #\t_cXYYc -c\n[\"1bZ\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0 3= \"\t\" #;\n#0;9YX #\t_cXYYc -c\n[\"1bZ\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "0 3= \"\t\" #;\n#0;9YX #\t_cXYYc -c\n[\"1bZ\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "0 3= \"\t0;9YX\" #;\n#0;9YX #\t_cXYYc -c\n[\"1bZ\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "['X1Z-c']\n[G_kQij]\n[['0cbX0 ']] #Y Z;\n[IA.\"1bZ0Y-_Y\".EK_vXCs-mG]\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.'' = 009-10-35 68:90:53Z #;-a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: extra chars after value"}
+{"input": "['X1Z-c']\n[G_kQij]\n[['0cbX0 ']] #Y Z;\n[IA.\"1bZ0Y-_Y\".EK_vXCs-mG]\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.' 0' =0309-10-35 68:90:53Z #;-a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['X1Z-c']\n[G_kQij]\n[['0cbX0 ']] #Y Z;\n[\" 0\".b6xHQBqkM_9o.' 0']\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.' 0' = 009-10-35 68:90:53Z #;-a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: extra chars after value"}
+{"input": "['X1Z-c']\n[['']]\n[['0cbX0 ']] #Y Z;\n[\" 0\".b6xHQBqkM_9o.' 0']\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.' 0' = 030-10-35 68:90:53Z #;-a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: extra chars after value"}
+{"input": "['X1Z-c']\n[['']]\n[['0cbX0 ']] #Y Z;\n[\" 0\".b6xHQBqkM_9o.'']\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.' 0' = 0309-0-35 68:90:53Z #;-a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: extra chars after value"}
+{"input": "['X1Z-c']\n[['']]\n[['0cbX0 ']] #Y Z;\n[\"\".b6xHQBqkM_9o.'']\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.' 0' = 0309-1035 68:90:53Z #;-a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: extra chars after value"}
+{"input": "0.0.0]\n[\"\".b6xHQBqkM_9o.'']\n#,c-c.-\n\" 0\".b6xHQBqkM_9o.' 0' = 0309-10-35 68:90:53Z #;-a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "[ [", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[\"[", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated quote"}
+{"input": "[\"[", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated quote"}
+{"input": "\\[\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "\\[\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "\\[D", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "\\[D", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "[[8Q2T]]\n[['a_'.'Za_'.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n[['1 Y-X0ZY']]\n['']\n[[\"1\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[8Q2T]]\n[['a_'.Za_.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n[['1 Y-X0ZY']]\n['']\n[[\"1\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[8Q2T]]\n[['a_'.Za_.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n[['1 Y-X0ZY']]\n['']\n[['a_'.Za_.wEP8]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[8Q2T]]\n[['a_'.Za_.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n['']\n[['a_'.Za_.wEP8]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[[8Q2T]]\n[['a_'.Za_.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n['']\n[[a_.Za_.wEP8]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[[8Q2T]]\n[['a_'.Za_.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n['']\n['']\n[[a_.Za_.wEP8]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[[8Q2T]]\n[['a_'.Za_.wEP8]]\n[\"aY1ZX 1X\"] #Z-9a9-1\u00019.\n['']\n['']\n['']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "TnyYff = +0 #\n[\"0 \"]\n[[\"Y- \"]] #00- \u0001 \n#0..0\n['']\n1[\"ZYcb\".mgKc94meCE11] #-9Y", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: missing ="}
+{"input": "TnyYff = +0 #\n[[\"Y- \"]]\n[[\"Y- \"]] #00- \u0001 \n#0..0\n['1']\n[\"ZYcb\".mgcK9m4eCE11] #-9Y", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "]TnyYf = +0 #\n[[\"Y- \"]]\n[[\"Y- \"]] #00- \u0001 \n#0..0\n['']\n[\"ZYcb\".mgKc9m4eCE11.0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "}TnyYf = +0 #\n0 = '00- \u0001 '", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "T\nnyYf = +0 #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "TnyYf = +0\n #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\n0 = 0x6 #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "q-m = 0o106131142117421472 #0.Z\u0001- \t", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "q-m = 0o106131142117421472 #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0 = 0o106131142117421472 #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0 = 0o0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[cDjnhGAghm2l] #Y:1XaX\n[[XX5dgk05U2sA.'1X1-_ c9']] #X0cYa\u00019Y\n[\"-\"] #.c\n[[' b'.yRVfG.Yk]]\n[[i]] #9\n[[KDB.VT8JBlvJNVq5.TSV3j3]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[cDjnhGAghm2l] #Y:1XaX\n[[XX5dgk05U2sA.'1X1-_ c9']] #X0cYa\u00019Y\n[\"-\"] #.c\n[[' b'.yRVfG.Yk]] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[cDjnhGAghm2l] #Y:1XaX\n[[XX5dgk05U2sA.'1X1-_ c9']] #X0cYa\u00019Y\n[\"-\"] #.c\n[[XX5dgk05U2sA.'1X1-_ c9']] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[cDjnhGAghm2l] #Y:1XaX\n[[XX5dgk05U2sA.'1X1-_ c9']] #X0cYa\u00019Y\n[\"-\"] #.c\n[\"\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[cDjnhGAghm2l] #Y:1XaX\n[[XX5dgk05U2sA.'1X1-_ c9']] #X0cYa\u00019Y\n[\"-\"] #.c\n[\"1X1-_ c9\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[cDjnhGAghm2l] #Y:1XaX\n[[XX5dgk05U2sA.'']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"-\"]\n['X0Z'] #__\n[\"1X-Yc9X0\"]\n[['a'.'b9c0']]\n#-c-_;:\u0001\n[PynZ.'- bZc0a'.vee] #0Xb\t\u000190:", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"-\"]\n['X0Z'] #__\n[\"1X-Yc9X0\"]\n[['a'.'b9c0']]\n#-c-_;:\u0001\n'-' = '''X0Z''' #__", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"-\"]\n['X0Z'] #__\n[\"1X-Yc9X0\"]\n[['a'.'a']]\n#-c-_;:\u0001\n'-' = '''X0Z''' #__", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"__\"]\n['X0Z'] #__\n[\"1X-Yc9X0\"]\n[['a'.'a']]\n#-c-_;:\u0001\n'-' = '''X0Z''' #__", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"__\"]\n['X0Z'] #__\n[\"1X-Yc9X0\"]\n[['a'.'a']]\n#-c-_;:\u0001\n'__' = '''X0Z''' #__", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"__\"]\n['X0Z']\n[\"1X-Yc9X0\"]\n[['a'.'a']]\n#-c-_;:\u0001\n'__' = '''X0Z''' #__", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"__\"]\n['X0Z']\n[\"1X-Yc9X0\"]\n[['a'.'a']]\n#-c-_;:\u0001\n'__' = '''X0Z'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['041_091']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_091']]\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_091']]\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[2FPhBySbKIpS] #\u0001_\n[[\"X\".\"9  -1cY0.\"\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[rI9_EVcaihmd]\n[[FALSE]] #\u0001,;_X\n'' = 2_653 #0bZ\t, _0YY", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid key"}
+{"input": "[2FPhBySbKIpS] #\u0001_\n[[\"X\".\"1X\".\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[rI9_EVcaihmd]\n[[FALSE]] #\u0001,;_X\n'' = 2_653 #0bZ\t, _0YY", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[2FPhBySbKIpS] #\u0001_\n[[\"X\".\"1X\".\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[rI9_EVcaihmd]\n[rI9_EVcaihmd]\n'' = 2_653 #0bZ\t, _0YY", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "][2FPhBySbKIpS] #\u0001_\n[[\"X\".\"1X\".\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[rI9_EVcaihmd]\n[rI9_EVcaihmd]\n[0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "][\"a991\"]\n[[\"X\".\"1X\".\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[rI9_EVcaihmd]\n[rI9_EVcaihmd]\n[0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "][rI9_EVcaihmd]\n[[\"X\".\"1X\".\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[rI9_EVcaihmd]\n[rI9_EVcaihmd]\n[0]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "[[rI9_EVcaihmd]\n[[\"X\".\"1X\".\"1X\"]] #,\u0001._:_XY\t\n[\"a991\"]\n[0] #X\n[1X]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "#Y #Za.X:[9-bZ1\n['0c0_0Y 0'] #aZ\n[\"  cX_1Y1\"] #X\t-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#Y #Za.X:[9-bZ1\n#0c0_0Y 0 #aZ\n[\"  cX_1Y1\"] #X\t-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"Y\"] #Za[.X:9-bZ1\n#0c0_0Y 0 #aZ\n[\"  cX_1Y1\"] #X\t-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"aZ\"] #Z[a.X:9-bZ1\n#0c0_0Y 0 #aZ\n[\"  cX_1Y1\"] #X\t-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"aZ\"] # [ cX_1Y1\n#0c0_0Y 0 #aZ\n[\"  cX_1Y1\"] #X\t-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"aZ\"] # [ cX_1Y1\n#0c0_0Y 0 #aZ\n#0c0_0Y 0 #aZ", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"aZ\"] #a[Z\n#0c0_0Y 0 #aZ\n#0c0_0Y 0 #aZ", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#YZ.9X", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[''] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[''[]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "[['[']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "[[['']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n['99c']\n[[\"9bX_9_ZX\"]]\n['b X_bc1_'] #\n[[\"99\"]] #\u0001abbXX\n[\"\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[[\"99\"]]\n[[\"9bX_9_ZX\"]]\n['b X_bc1_'] #\n[[\"99\"]] #\u0001abbXX\n[\"\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[[\"99\"]]\n[[\"9bX_9_ZX\"]]\n[''] #\n[[\"99\"]] #\u0001abbXX\n[\"\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: key exists"}
+{"input": "[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[[\"99\"]]\n[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[''] #\n[[\"99\"]] #\u0001abbXX\n[\"\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: key exists"}
+{"input": "[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[[\"99\"]]\n[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[''] #\n[[\"99\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['991YaYZ'.'a 9-_Z99'.' Z1']]\n[[\"99\"]]\n[['991YaYZ'.'a 9-_Z99'.\" Z1\"]]\n[''] #\n[[\"99\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['-']\n[[OzGD]]-] #;0 \n[[6tl]] #-YZb\u0001\n['_Z']\n[\"c0Y\"] #0", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: extra chars after ] or ]]"}
+{"input": "['-']\n[[OzGD]]-] #;0 \n[[6tl]] #-YZb\u0001\n['_Z']\n[\"\"] #0", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: extra chars after ] or ]]"}
+{"input": "['-']\n[[OzGD]]-] #;0 \n[[6tl]] #-YZb\u0001\n['_Z']\n[\"\"] #0", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: extra chars after ] or ]]"}
+{"input": "'9-'] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "'9-'] #9-", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: missing ="}
+{"input": "[", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "[\"XZac-Xab\"]#  1;", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"XZac-Xab\"]# XZac-Xab", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[0]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[0]][", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": ",[[0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "[[[0]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid or missing key"}
+{"input": "['X'] #,\n#1\n#:;-c. 99;- #aX-  1-\t\u0001aY\n[[2KFY6Gl3]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['X'] #,\n#1\n#:;-c. 99;- #aX-  1-\t\u0001aY\n#\n#-c0X;c;09", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['X'] #,\n#1\n#:;-c. 99;- #aX- 1-\t\u0001aY\n#\n#-c0X;c;09X", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['X'] #,\n#:;-c. 99;-\n#:;-c. 99;- #aX- 1-\t\u0001aY\n#\n#-", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['X'] #,\n[#:;-c. 99;-\n#", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid or missing key"}
+{"input": "['X'] #,\n[#:;-c. 99;- #,\n#", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid or missing key"}
+{"input": "['X'] #X\n[#:;-c. 99;- #,\n#", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: invalid or missing key"}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[j7] #YaZ9YX;0\n[['']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[j7] #YaZ9YX;0\n[['']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[j7] #YaZ9YX;0\n[['']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[j7] #YaZ9YX;0\n[['']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[0] #YaZ9YX;0\n[['']] ", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[0] #YaZ9YX;0\n[['']] ", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[0]\n[['']] #\n[[JK26Lb", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: invalid key"}
+{"input": "[\"Zc_-_b\"]\ndTv2vbT77ydK =7 -0.99999\n#-909Y\tY\u00019X9 #bc", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: extra chars after value"}
+{"input": "[\"Zc_-_b\"]\ndTv2vbT77ydK = -0.99999\n#-90Y97\tY\u00019X9 #bc", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "dTv2vbT77ydK = -0.99999\ndTv2vbT77ydK = -970.99999\n#-90Y\tY\u00019X9 #bc", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "dTv2vbT77ydK = -0.99999\ndTv2vbT77ydK = -970.99999\n#-90Y\tY\u00019X9 #bc", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "]dTv2vbT77ydK = -0.99999\ndTv2vbT77ydK = -0.99999\n#", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "]dTv2vbT77ydK = -0.99999\ndTv2vbT77ydK = -0.99999\n#", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "]dTv2vbT77ydK = -0.99999\ndTv2vbT77ydK = -0.99999\ndTv2vbT77ydK = -0.99999", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "[['-0'.4fnC]]\n[['1 Z--9c9X']] # ;:c\n[[8dL]] #.\t_-.,", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['-0'.4fnC]]\n[[' 1Z--9c9X']] # ;:c\n[[8L]] #.\t_-.,", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['-0'.4fnC]]\n[['-0']]] # ;:c\n[[8tdL]] \t_-.,", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "{[['-0'.4fnC]]\n[['-0']] # ;:c\n[[8tdL]] .\t_-.,", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "{[['-0'.4fnC]] #.\t_-.,\n[['-0']] # ;:c\n[8tdL]] #.\t_-.,", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "{[['-0'.4fnC]] #.\t_-.,\n[['-0']] # ;:c\n[8tdL]] #.\t_-.,", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "['0']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n[-.\"YZ 9c0bY\"]\n[['XaYZ__0'.\"ZbY\".' b-a']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['0']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n['XaYZ__0'.\"ZbY\".' b-a']\n[['XaYZ__0'.\"ZbY\".' b-a']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "['0']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n['XaYZ__0'.\"ZbY\".' b-a']\n[['XaYZ__0'.\"ZbY\"]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "['']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n['XaYZ__0'.\"ZbY\".' b-a']\n[['XaYZ__0'.\"ZbY\"]]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "['']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n['XaYZ__0'.\"ZbY\".' b-a']\n[['9_b_']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['XaYZ__0'.\"ZbY\".' b-a']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n['XaYZ__0'.\"ZbY\".' b-a']\n[['9_b_']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "['XaYZ__0'.\"ZbY\".' b-a']\n#1.:cY: #-1\t\u0001;:\n[['9_b_']]\n['XaYZ__0'.\"ZbY\".\" b-a\"]\n[['9_b_']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[\"--ba9bcc\".'Z'] #b- cX 1a\tb\n['1']\n[[3]]\n[[\"1\".' 1-c__--'.\"Zbc01\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"--ba9bcc\".'Z'] #b- cX 1a\tb\n[[1]]\n[[3]]\n[[\"1\".' 1-c__--'.\"Zbc01\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"--ba9bcc\".'Z'] #b- cX 1a\tb\n[[1]]\n[[3]]\n[[\"Z\".' 1-c__--'.\"Zbc01\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"--ba9bcc\".'Z'] #b- cX 1a\tb\n[[1]]\n[[3]]\n[[\"Z\".' 1-c__--']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"--ba9bcc\".'Z'] #b- cX 1a\tb\n[[1]]\n[[3]]\n[[\"--ba9bcc\".'Z']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[\"--ba9bcc\".'Z'] #b- cX 1a\tb\n[[1]]\n[[\"--ba9bcc\".'Z']]\n[[\"--ba9bcc\".'Z']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "[\"--ba9bcc\".'Z']\n[[1]]\n[[\"--ba9bcc\".'Z']]\n[[\"--ba9bcc\".'Z']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "[\"Z\"] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"b-a---99\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[1HabbABW9O.p_D]\n[[\"ccY _c_X\"]] #\u0001.9\n[\"\"] #-Z\n['0'.'a'.nC]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['0'.'a'.nC]\n[[\"ccY _c_X\"]] #\u0001.9\n[\"\"] #-Z\n['0'.'a'.nC]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[0.0]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026-19:50\n[''.'-11Y1_ b'.'ZX'] #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026-19:50\n\"0\" = 0006-59-84T63:11:42.22026-19:50", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026-19:50\n\"0\" = 0006-59-84T63:11:42.22026+59:84", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026+59:84\n\"0\" = 0006-59-84T63:11:42.22026+59:84", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026+59:84\n\"0\" = 0006-59-84T63:11:42Z #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026+59:84\n\"0\" = 0006-59-84T63:11:42Z #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "\"0\" = 0006-59-84T63:11:42.22026+00:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_91']]\n[['']]\n#0\n[['X11Z_YYX']] #Y9-,a\t.\tZa\n['_9Za9- 1'.'b'.cm] #9ZY:1,\u0001:Z\n['1']", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_91']]\n[['']]\n#0\n[['X11Z_YYX']] #Y9-,a\t.\tZa\n#", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_91']]\n0 = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_91']]\n[['01_91']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['01_91']]\n[['']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['']]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[5G6hhN.\"X\"]]\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\n[['']]\n[bud]\n[\"a-XZXYa-\"]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"a-XZXYa-\"]\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\n[['']]\n[bud]\n[\"a-XZXYa-\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: key exists"}
+{"input": "[\"a-XZXYa-\"]\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\n[['']]\nOSFjQSK25K5n = '0' #Yb\n[\"a-XZXYa-\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 6: key exists"}
+{"input": "[\"a-XZXYa-\"]\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\nOSFjQSK25K5n = '0' #Yb\nOSFjQSK25K5n = '0' #Yb\n[\"a-XZXYa-\"]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[\"a-XZXYa-\"]\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\nOSFjQSK25K5n = '0' #Yb\nOSFjQSK25K5n = ''", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "[\"a-XZXYa-\"]\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\nOSFjQSK25K5n = '0' #Yb\nOSFjQSK25K5n = '0'", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "OSFjQSK25K5n = '0' #Yb\nOSFjQSK25K5n = '0' #Yb\n[[\"c-Z0_Z-Z\"]] #;_cb\u0001.0\nOSFjQSK25K5n = '0' #Yb\nOSFjQSK25K5n = '0'", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[[UzeI]]\n#X;9_01,b\nS = 0xdead_beef #", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[UzeI]]\nS = 0xdead_beef #\nS = 0xdead_beef #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "['cX0 90#']", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[''{]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: invalid key"}
+{"input": "}['']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "['9Z'] #\n[\"Z\".\"Z\"]\n[['__']]\n[[Inf]]\nAVOhg = 0b1[011100101\n# #1", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: extra chars after value"}
+{"input": "[9Z'] #\n[\"Z\".\"Z\"]\n[['__']]\n[[Inf]]\n\"Z\" = \"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated s-quote"}
+{"input": "['9Z'] #\n[\"Z\".\"Z\"]\n[['__']]\n[[Inf]]\n\"Z\" = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[['9Z'] #\n[\"Z\".\"Z\"]\n[['__']] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expects ]]"}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#b,\t #cb09,Z:1 a\n[yP] #1_000_000", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[yP] #cb09,Z:1 a\n[yP] #1_000_000", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[yP] #cb09,Z:1 a\n[yP] #cb09,Z:1 a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[yP] #cb09,Z:1 a\n[0] #cb09,Z:1 a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[0] #cb09,Z:1 a\n[0] #cb09,Z:1 a", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "[[VyjZ]]\n[[j.\"-9-Z1aY\"]]\n[9avvAc]\n[[\"\".\"-Xc_ 9_1\".'1X-11Y']]\n[['1bZX_']] #Yb,Z,;\u0001", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[VyjZ]] #Yb,Z,;\u0001\n[[j.\"-9-Z1aaY\"]]\n[9avAc\n][[\"\".\"-cX_ _91\".'1X-11Y']]\n[['1bZX_']] #Yb,Z,;\u0001", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: invalid key"}
+{"input": "[[VyjZ]][ #Yb,Z,;\u0001\n[[j.\"-9-Z1aY\"]]\n[9avAc]\n[[\"\".\"-cX_ 9_1\".'']]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "[VyjZ]] #Yb,Z,;\u0001\n[[j.\"-9-Z1aY\"]]\n[9avAc] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "[VyjZ]] #Yb,Z,;\u0001\n[[j.j]]\n[9avAc] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "[VyjZ]] #Yb,Z,;\u0001\n[[VyjZ]]\n[9avAc] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "[VyjZ]] #Yb,Z,;\u0001\n[VyjZ]\n[9avAc] #", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: extra chars after ] or ]]"}
+{"input": "'bb___b-91' = \"\"\"\"\"\"\n[\"900Z-_ a\".\"c5_ _cc0\"]\n#,-\n\" 1\" = -4.858748276716296e+16", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}

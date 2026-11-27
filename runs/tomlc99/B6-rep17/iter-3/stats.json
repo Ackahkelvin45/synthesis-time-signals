@@ -1,0 +1,123 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.45566666666666666,
+  "summary": {
+    "outcomes": {
+      "valid": 171,
+      "reject": 179
+    },
+    "acceptance_rate": 0.489,
+    "max_nesting_depth": 823,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "ML_BASIC_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "bool_",
+      "BOOLEAN",
+      "ML_LITERAL_STRING",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 50,
+    "divergences": 42,
+    "divergence_examples": [
+      "b'#\\xf3\\x8a\\x82\\x87\\xf3\\x9e\\xb1\\x84\\xc2\\xbe@\\n#$\\x1a\\xc3\\x8c\\xc2\\xb0\\xc2\\xb8\\xc2\\xa5Dc\\xc3\\x95\\xf3\\x95\\x93\\x95\\x12\\xc3\\x8aP'",
+      "b'[[\\'O\\xc3\\xb4\\x04\\'.\\'\\x1d\\xc3\\xa6\\xf3\\xab\\xb1\\xae\\xf0\\xb7\\x9f\\xb3\\xc2\\x9eF\\xc2\\xa0\\xf2\\x9d\\x99\\xb9\\xc3\\x95\\xc3\\x9b\\xc2\\xb1\\xc2\\x9d\\']]  #\\r\\n\"\\xf3\\x9a\\x9b\\xa3j\".\"\\xc2\\x87\\xc3\\x86\\xc2\\x81\\xc3\\xb7\\xf3\\x92\\xa6\\x9d)\\xc3\\x9b\\xc3\\x97\\xf1\\xaf\\x94\\xa1\".aF'",
+      "b'[[\"\\xf3\\x9a\\x9b\\xa3j\".\"\\xc2\\x87\\xc3\\x86\\xc2\\x81\\xc3\\xb7\\xf3\\x92\\xa6\\x9d)\\xc3\\x9b\\xc3\\x97\\xf1\\xaf\\x94\\xa1\".aF0H6m]]  #\\r\\n\"\\xf3\\x9a\\x9b\\xa3j\".\"\\xc2\\x87\\xc3\\x86\\xc2\\x81\\xc3\\xb7\\xf3\\x92\\xa6\\x9d)\\xc3\\x9b\\xc3\\x97\\xf1\\xaf\\x94\\xa1\".a'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: missing =",
+        11
+      ],
+      [
+        "line 1: bad escape char",
+        11
+      ],
+      [
+        "line 2: key exists",
+        9
+      ],
+      [
+        "line 2: syntax error",
+        9
+      ],
+      [
+        "line 1: syntax error",
+        8
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 215.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 215.0
+}

@@ -1,0 +1,188 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.867,
+  "summary": {
+    "outcomes": {
+      "valid": 260,
+      "reject": 90
+    },
+    "acceptance_rate": 0.743,
+    "max_nesting_depth": 1770,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "dotted_key",
+      "NL",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.004,
+    "novelty": 34,
+    "divergences": 48,
+    "divergence_examples": [
+      "b'a = 1979-02-30'",
+      "b'__ = \"\"\"\\\\\"\\\\u9c48\\\\r\\r\\n\\\\\\n\\\\\\n\\\\\\n\\r\\n\"\"\"'",
+      "b'__ = \"\"\"\\r\\n\\\\u9c48\\\\r\\r\\n\\\\\\n\\\\\\n\\\\\\n\\r\\n\"\"\"'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expect hex char",
+        33
+      ],
+      [
+        "line 1: bad escape char",
+        11
+      ],
+      [
+        "line 1: key exists",
+        9
+      ],
+      [
+        "line 3: expect hex char",
+        7
+      ],
+      [
+        "line 1: unterminated s-quote",
+        6
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 260,
+      "reject": 90
+    },
+    "acceptance_rate": 0.743,
+    "max_nesting_depth": 1770,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "dotted_key",
+      "NL",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.004,
+    "novelty": 34,
+    "divergences": 48,
+    "divergence_examples": [
+      "b'a = 1979-02-30'",
+      "b'__ = \"\"\"\\\\\"\\\\u9c48\\\\r\\r\\n\\\\\\n\\\\\\n\\\\\\n\\r\\n\"\"\"'",
+      "b'__ = \"\"\"\\r\\n\\\\u9c48\\\\r\\r\\n\\\\\\n\\\\\\n\\\\\\n\\r\\n\"\"\"'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 229.08,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 229.08
+}

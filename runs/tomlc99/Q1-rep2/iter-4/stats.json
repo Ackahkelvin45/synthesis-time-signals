@@ -1,0 +1,190 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.7333333333333334,
+  "summary": {
+    "outcomes": {
+      "valid": 157,
+      "reject": 179,
+      "skip": 14
+    },
+    "acceptance_rate": 0.467,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "HEX_INT",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "FLOAT",
+      "INF",
+      "OFFSET_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 62,
+    "divergences": 38,
+    "divergence_examples": [
+      "b'\\'\\xf2\\x97\\xa5\\xb4\\xc3\\x90\\xc3\\xa8)\\xc2\\x82\\x1d\\xc3\\xaf\\xf2\\x89\\xbd\\xae\\'.\\',\\xc2\\xba\\xc2\\x9bN\\xf2\\xa6\\xb4\\xaf\\xc2\\xb3\\xc2\\x92\\'.\"\\\\\"\\\\u96C1\" = 23:59:59.999999'",
+      "b'_4.gTrMmUaubcW = 0950-21-03'",
+      "b'\"\".\\'\\x11\\xef\\xa4\\x88A\\xc3\\xa2ULC\\' = \"\\\\u016C\\\\\\\\\\\\u66CF\\\\n\\\\u004A\" #\\x11\\xc2\\xa8\\xc3\\xab\\xf1\\x9d\\xb7\\x94]'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: syntax error",
+        39
+      ],
+      [
+        "line 1: unterminated quote",
+        31
+      ],
+      [
+        "line 1: extra chars after value",
+        20
+      ],
+      [
+        "line 1: unterminated s-quote",
+        14
+      ],
+      [
+        "line 1: unterminated triple-d-quote",
+        11
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 157,
+      "reject": 179,
+      "skip": 14
+    },
+    "acceptance_rate": 0.467,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "HEX_INT",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "FLOAT",
+      "INF",
+      "OFFSET_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 62,
+    "divergences": 38,
+    "divergence_examples": [
+      "b'\\'\\xf2\\x97\\xa5\\xb4\\xc3\\x90\\xc3\\xa8)\\xc2\\x82\\x1d\\xc3\\xaf\\xf2\\x89\\xbd\\xae\\'.\\',\\xc2\\xba\\xc2\\x9bN\\xf2\\xa6\\xb4\\xaf\\xc2\\xb3\\xc2\\x92\\'.\"\\\\\"\\\\u96C1\" = 23:59:59.999999'",
+      "b'_4.gTrMmUaubcW = 0950-21-03'",
+      "b'\"\".\\'\\x11\\xef\\xa4\\x88A\\xc3\\xa2ULC\\' = \"\\\\u016C\\\\\\\\\\\\u66CF\\\\n\\\\u004A\" #\\x11\\xc2\\xa8\\xc3\\xab\\xf1\\x9d\\xb7\\x94]'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 267.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 267.0
+}

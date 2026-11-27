@@ -1,0 +1,230 @@
+from hypothesis import strategies as st
+import json
+
+# ---------- building blocks ----------
+
+_hex = "0123456789abcdefABCDEF"
+
+def _esc():
+    simple = st.sampled_from(['\\"', '\\\\', '\\/', '\\b', '\\f', '\\n', '\\r', '\\t'])
+    uni = st.builds(
+        lambda h: "\\u" + h,
+        st.text(alphabet=_hex, min_size=4, max_size=4),
+    )
+    return st.one_of(simple, uni)
+
+def _safe_char():
+    # printable ASCII excluding quote and backslash
+    return st.characters(
+        blacklist_categories=("Cs", "Cc"),
+        blacklist_characters='"\\',
+    )
+
+# string body: mix of safe chars, escapes, control bytes, NUL
+_string_body = st.recursive(
+    st.one_of(
+        _safe_char(),
+        _esc(),
+        st.sampled_from(["\x00", "\x01", "\t", "\n", "\r", "\x1f", "\x7f"]),
+    ),
+    lambda children: st.one_of(
+        st.lists(children, min_size=1, max_size=8).map("".join),
+    ),
+    max_leaves=20,
+)
+
+def _string():
+    return st.builds(lambda body: '"' + body + '"', _string_body)
+
+# numbers: valid and edge cases
+_int_part = st.one_of(
+    st.just("0"),
+    st.builds(lambda s: "-" + s, st.just("0")),
+    st.integers(min_value=1, max_value=10**18).map(str),
+    st.integers(min_value=-(10**18), max_value=-1).map(str),
+    # leading zeros (accepted by parser)
+    st.builds(lambda d, r: "0" + d + r,
+              st.sampled_from("0123456789"),
+              st.text(alphabet="0123456789", max_size=5)),
+    # hex (accepted)
+    st.builds(lambda s: "0x" + s,
+              st.text(alphabet=_hex, min_size=1, max_size=8)),
+)
+
+_frac = st.one_of(
+    st.builds(lambda d: "." + d, st.text(alphabet="0123456789", min_size=1, max_size=6)),
+    st.just("."),  # trailing dot accepted
+)
+
+_exp = st.builds(
+    lambda e, s, d: e + s + d,
+    st.sampled_from("eE"),
+    st.sampled_from(["", "+", "-"]),
+    st.text(alphabet="0123456789", min_size=1, max_size=4),
+)
+
+def _number():
+    base = _int_part
+    with_frac = st.tuples(base, _frac).map(lambda t: t[0] + t[1])
+    with_exp = st.tuples(base, _exp).map(lambda t: t[0] + t[1])
+    both = st.tuples(base, _frac, _exp).map(lambda t: t[0] + t[1] + t[2])
+    return st.one_of(base, with_frac, with_exp, both)
+
+# extreme magnitudes
+_extreme_numbers = st.sampled_from([
+    "1e309", "-1e309", "1e999999", "-1e999999",
+    "1.7976931348623157e309",
+    "1e-999999", "-1e-999999",
+    "0e0", "0.0e0",
+    "123456789012345678901234567890",
+])
+
+# malformed number-ish
+_bad_numbers = st.sampled_from([
+    "-", "+1", ".5", "-.5", "01", "00", "1e", "1e+", "1e-",
+    "--1", "+-1", "1.2.3", "0x", "0xG", "1..2",
+])
+
+# ---------- recursive value ----------
+
+def _value_strategy(depth_children):
+    return st.one_of(
+        _string(),
+        _number(),
+        _extreme_numbers,
+        st.sampled_from(["true", "false", "null"]),
+        depth_children,
+    )
+
+def _ws():
+    return st.text(alphabet=" \t\n\r", max_size=3)
+
+def _pair(value_strat):
+    return st.tuples(_string(), _ws(), st.just(":"), _ws(), value_strat).map(
+        lambda t: t[0] + t[1] + t[2] + t[3] + t[4]
+    )
+
+def _obj(value_strat):
+    empty = st.just("{}")
+    nonempty = st.tuples(
+        st.just("{"),
+        st.lists(_pair(value_strat), min_size=1, max_size=6).map(lambda ps: ",".join(ps)),
+        st.just("}"),
+    ).map(lambda t: t[0] + t[1] + t[2])
+    return st.one_of(empty, nonempty)
+
+def _arr(value_strat):
+    empty = st.just("[]")
+    nonempty = st.tuples(
+        st.just("["),
+        st.lists(value_strat, min_size=1, max_size=6).map(lambda xs: ",".join(xs)),
+        st.just("]"),
+    ).map(lambda t: t[0] + t[1] + t[2])
+    return st.one_of(empty, nonempty)
+
+# recursive with modest default depth
+_value = st.recursive(
+    st.one_of(
+        _string(),
+        _number(),
+        _extreme_numbers,
+        st.sampled_from(["true", "false", "null"]),
+    ),
+    lambda children: st.one_of(_obj(children), _arr(children)),
+    max_leaves=40,
+)
+
+# ---------- depth-targeted generator near 1000 ----------
+
+def _deep(depth, opener, closer):
+    return st.just(opener * depth + "0" + closer * depth)
+
+_deep_arrays = st.integers(min_value=990, max_value=1005).map(
+    lambda d: "[" * d + "0" + "]" * d
+)
+_deep_objects = st.integers(min_value=990, max_value=1005).map(
+    lambda d: '{"a":' * d + "0" + "}" * d
+)
+
+# ---------- malformed "near valid" ----------
+
+_malformed = st.sampled_from([
+    '{"a":1,}',           # trailing comma in obj
+    '[1,2,]',             # trailing comma in arr
+    '{"a" 1}',            # missing colon
+    '{"a":}',             # missing value
+    '[,]',                # double comma
+    '[1,,2]',             # double comma
+    '{"a":1,, }',
+    '"unterminated',      # unterminated string
+    "'single'",           # single quotes
+    '{a:1}',              # unquoted key
+    '{"a":1',             # unterminated obj
+    '[1,2',               # unterminated arr
+    '{"a":"\\ud800"}',    # lone surrogate
+    '{"a":"\\uZZZZ"}',    # invalid escape
+    '{"a":"\\q"}',        # invalid escape
+    'NaN',
+    'Infinity',
+    '-Infinity',
+    'tru',
+    'nul',
+    '',
+    '   ',
+    '\x00',
+    '\ufeff{"a":1}',      # BOM prefix (accepted)
+    '1abc',               # trailing content (accepted)
+    '1 2',                # two values (accepted)
+    '\x00{"a":1}',        # NUL prefix
+    '{"a":1}\x00',        # NUL suffix
+])
+
+# ---------- print/compare exercise values ----------
+
+# Values designed to exercise print_value / print_number / print_string_ptr /
+# print_object / cJSON_Compare paths. Includes floats, negative numbers,
+# nested objects, arrays of strings, and duplicate keys for compare.
+_print_exercise = st.one_of(
+    st.builds(
+        lambda n: '{"n":' + n + ',"s":"x","a":[1,2,3],"o":{"k":"v"}}',
+        st.sampled_from([
+            "0", "-0", "1", "-1", "1.5", "-1.5",
+            "1e10", "-1e10", "1e-10", "3.141592653589793",
+            "1.7976931348623157e308", "5e-324",
+            "0.1", "0.2", "0.30000000000000004",
+            "123456789", "-987654321", "1.0", "-0.0",
+        ]),
+    ),
+    st.builds(
+        lambda a, b: '{"a":' + a + ',"a":' + b + '}',
+        st.sampled_from(["1", "1.0", "0", "-0", "true", "false", "null", '"x"', '"x"', '[]', '{}']),
+        st.sampled_from(["1", "1.0", "0", "-0", "true", "false", "null", '"x"', '"y"', '[]', '{}']),
+    ),
+    st.builds(
+        lambda s: '{"s":' + s + ',"t":' + s + '}',
+        _string(),
+    ),
+)
+
+# ---------- top-level combination ----------
+
+_ws_top = st.text(alphabet=" \t\n\r", max_size=4)
+
+def _with_ws(s):
+    return st.tuples(_ws_top, st.just(s), _ws_top).map(lambda t: t[0] + t[1] + t[2])
+
+strategy = st.one_of(
+    _value,
+    _deep_arrays,
+    _deep_objects,
+    _malformed,
+    _print_exercise,
+    # valid value with surrounding whitespace
+    st.tuples(_ws_top, _value, _ws_top).map(lambda t: t[0] + t[1] + t[2]),
+    # valid value followed by junk (accepted: parser stops)
+    st.tuples(_value, st.sampled_from(['abc', '\x00', ' 2', 'xyz', '\n'])).map(
+        lambda t: t[0] + t[1]
+    ),
+    # valid value with NUL after
+    st.tuples(_value, st.just("\x00")).map(lambda t: t[0] + t[1]),
+)

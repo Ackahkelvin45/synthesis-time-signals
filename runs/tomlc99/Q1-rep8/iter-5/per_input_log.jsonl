@@ -1,0 +1,350 @@
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = 1979-02-30", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "# only a comment", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [1]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = {}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: syntax error"}
+{"input": "a = [[[[[[[[[]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = {b = 1}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0F = \"\\u001f\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "AF = \"\\u001f\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "AA = \"\\u001f\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "a = [[[[[[1]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\\\u00c8M\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = \"\"\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0 = \"\"\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5 = '''\n'''\n#\u0099\u00d7\u0080\ud97e\udd08b\u001aA\n#\n['X']\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5 = '''\n'''\n#\u0099\u00d7\u0080\ud97e\udd08b\u001aA\n#\n['0']\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5 = '''\n'''\n['0']\n#\n['0']\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "0 = '''\n'''\n['0']\n#\n['0']\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "0 = '''\n'''\n['0']\n0 = '''\n'''\n['0']\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "6--5VF = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5--5VF = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5A-5VF = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5A-5-F = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-A-5-F = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "---5-F = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-0-5-F = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "2 = [-inf, \"\"\"\\\n\\\n\\U17F1C755\\\"\n\\U4778bFda\u00dc\\/\"\"\", \"\"\"\\\n\\\"\\ucc00\n3\\UC5D2c2AE\\UCC3bF0cF\\\n\"\"\", -inf, 0281-88-73]\n'\u00a3.g0[y' = 0774-16-06t09:14:55\n['\u00c6\u00ff-\u0104\u00fam<\u00e9no']\n\"\u000e\\b\\u9509\\UA5C55704\" = 123456789012345678901234567890", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "2 = [-inf, \"\"\"\\\n\\\n\\U17F1C755\\\"\n\\U4778bFda\u00dc\\/\"\"\", 0000-05-00]\n#cc00\n[AAAAAA]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "2 = [-inf, \"\"\"\\\n\\\n\\U17F1C755\\\"\n\\U4778bFda\u00dc\\/\"\"\", 0000-05-00]\n#17F1C755\n[AAAAAA]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "2 = [-inf, \"\"\"\\\n\\\n\\U17F1C755\\\"\n\\U4778bFda\u00dc\\/\"\"\", 0000-05-00]\n#17F1C755\n[2]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "2 = [-inf, \"\"\"\\\n\\\n\\U17F1C755\\\"\n\\U17F1C755\u00dc\\/\"\"\", 0000-05-00]\n#17F1C755\n[2]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: bad escape char"}
+{"input": "2 = [-inf, \"\"\"\\\n\\\n\\U17F1C755\\\"\n\\U17F1C755\u00dc\\/\"\"\", 0000-05-00]\n[2]\n[2]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: bad escape char"}
+{"input": "[2]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "K = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3PF3P-KTAJ- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3PF3P-KTPJ- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3PF3--KTPJ- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3PF3--KTP-- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3P33--KTP-- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3P3---KTP-- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3P3---K0P-- = \"\\b\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = 1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "YM9.'\u00cf\u00dd\u00d5\udbdb\udc94'.'\u00ef\u00ea\u0120\u011d\u0120U\u0095\ud860\udee8zg' = 3.14159", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "YM9.'\u00cf\u00dd\u00d5\udbdb\udc94'.'\u00ef\u00ea\u0120U\u0120U\u0095\ud860\udee8zg' = 3.14159", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A.A = \"\\\"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A.A = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"\\u91dE\\u5479\u0013\\Uc7FfE4Ac\\UCEB5C7d7<\\u6BE3\\u8e2d\\uC88B\u0017\".'\ud926\udea0]\ud9f3\udc03\u00a4'.-YB_WW-_L8G1 = -386", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\u91dE\\u5479\u0013\\UCEB5C7d7\\UCEB5C7d7<\\u6BE3\\u8e2d\\uC88B\u0017\".'\ud926\udea0]\ud9f3\udc03\u00a4'.-YB_WW-_L8G1 = -386", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\u91dE\\u5479\u0013\\UCEB5C7d7\\UCEB5C7d7<\\u6BE3\\u8e2d\\uC88B\u0017\".'00'.A = 0", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\u91dE\\u5479\u001f\".A = \"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\u91dE\\u91dE\u001f\".A = \"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\u91dE\\u91dE\u001f\".A = \"\u001f\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "#\u0100{\n[\"\u00c4\\\"\\U08020D8E\\u650f\\U44E1d121\u0006\".\"\\uFEea\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\u0004\\U9Db6a8eA\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "#\u0100{\n[\"\u00c4\\\"\\U08020D8E\\u650f\\U44E1d121\u0004\".\"\\uFEea\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\u0004\\U9Db6a8eA\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "#\u0100{\n[\"\u00c4\\/\\U08020D8E\\u650f\\U44E1d121\u0004\".\"\\uFEea\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\u0004\\U9Db6a8eA\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: bad escape char"}
+{"input": "#\u0100{\n[\"\u00c4\\/\\U08020D8E\\u650f\\U44E1d121\u0004\".\"\\uFEea\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\\UF5fc3835\\U9Db6a8eA\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: bad escape char"}
+{"input": "#\u0100{\n[\"\u00c4\\/\\U08020D8E\\u650f\\U44E1d121\u0004\".\"\\u650f\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\\UF5fc3835\\U9Db6a8eA\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: bad escape char"}
+{"input": "#\u0100{\n[\"\\r\\/\\U08020D8E\\u650f\\U44E1d121\u0004\".\"\\u650f\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\\UF5fc3835\\U9Db6a8eA\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: bad escape char"}
+{"input": "#\u0100{\n[\"\\r\\/\\U08020D8E\\u650f\\U44E1d121\u0004\".\"\\u650f\\t\\r\\rR\u001a\\UF5fc3835\u009f\u0006\\UB3FA1FCF\".\"\u00dd\\UdAf99Ab3\\UF5fc3835\u009f\"]\n\"(\\/\" = ", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: bad escape char"}
+{"input": "U7 = 0x_dB6B1a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "UU = 0x_dB6B1a", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5WZG__G-_8YZ = {_ = -1_000, F2 = 0b0, 9F_X_ = -nan, H2V72A_ = '\u00e9\uda4e\udee2\u00bc\u00ce'}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "5WZG__G-_8YZ = {_ = -1_000, F2 = 0b0, 9F_X_ = -nan, 9F_X_ = -nan}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "5WZG__G-_8YZ = {_ = -1_000, F2 = 0b0, 9F_X_ = -1_000, 9F_X_ = -nan}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "5WZG__G-_8YZ = {_ = -1_000, F2 = 0, 9F_X_ = -1_000, 9F_X_ = -nan}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "5WZG__G-_8Y0 = {_ = -1_000, F2 = 0, 9F_X_ = -1_000, 9F_X_ = -nan}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "5WZG__G-_8Y0 = {_ = -1_000, F2 = -1_000, 9F_X_ = -1_000, 9F_X_ = -nan}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "5WZG__G-_8Y0 = {_ = -1_000, F2 = -1_000, _ = -1_000, 9F_X_ = -nan}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "#ARRAY_END\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "S = 77:71:02.338273", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "S = 00:71:02.338273", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "S = 00:71:02.2", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "SS = 71:02:01", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "SS = 71:00:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "SS = 71:71:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"\\uC44f\u000b\\U8F5cE8Ca\"]]\n#\n#\u00fe\u0013\u008a\u00e7\u0089dA\u00e5\ud8be\udf5e\ud94f\udf40\uda45\udc70Z^\u00f1\u0091\u00c4|", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "[[\"\\uC44f\u000b\\U8F5cE8Ca\"]]\n#\u00fe\u0013\u008a\u00e7\u0089dA\u00e5\ud8be\udf5e\ud94f\udf40\uda45\udc70Z^\u00f1\u0091\u00c4|\n#\u00fe\u0013\u008a\u00e7\u0089dA\u00e5\ud8be\udf5e\ud94f\udf40\uda45\udc70Z^\u00f1\u0091\u00c4|", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "[[\"\\uC44f\u000b\\U00000000\"]]\n#\u00fe\u0013\u008a\u00e7\u0089dA\u00e5\ud8be\udf5e\ud94f\udf40\uda45\udc70Z^\u00f1\u0091\u00c4|\n#\u00fe\u0013\u008a\u00e7\u0089dA\u00e5\ud8be\udf5e\ud94f\udf40\uda45\udc70Z^\u00f1\u0091\u00c4|", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "[[\"\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[\"\"]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "E9 = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "EE = +nan", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "4G_U = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "UG_U = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-G_U = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-U_U = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AU_U = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AA_U = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AUAU = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9FOP_ = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "PFOP_ = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "PFOPP = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "PFOFP = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "PPOFP = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "PPOPP = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "PPOOP = +inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "__ = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"\\r\u001f\\ubA6D\\UBCACe54B\\n\\u3ABCf\\UA4D29d96\\t\\uFD8e\" = nan\n[''.\"\\UA4eBe84e\"]\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\r\u001f\\ubA6D\\UBCACe54B\\n\\u3ABCf\\UA4D29d96\\t\\uFD8e\" = nan\n[\"\".\"\\UA4eBe84e\"]\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\r\u001f\\ubA6D\\UBCACe54B\\n\\ubA6Df\\UA4D29d96\\t\\uFD8e\" = nan\n[\"\".\"\\UA4eBe84e\"]\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\r\u001f\\ubA6D\\UBCACe54B\\n\\ubA6Df\\UA4D29d96\\t\\uFD8e\" = nan\n[\"\u001f\u001f\"]\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\r\u001f\\ubA6D\\UBCACe54B\\n\\ubA6Df\\U00000000\\t\\uFD8e\" = nan\n[\"\u001f\u001f\"]\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\r\u001f\\ubA6D\\UBCACe54B\\n\\ubA6Df\\U00000000\\t\\ubA6D\" = nan\n[\"\u001f\u001f\"]\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "D8J = \"\"\"\\b\\UD36dF54D\\/\\\"\\r\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "D8J = \"\"\"\\b\\/\\/\\\"\\r\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: bad escape char"}
+{"input": "D8J = \"\"\"\\b\\/\\/\\\"\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: bad escape char"}
+{"input": "---- = \"\"\"\\b\\/\\/\\\"\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: bad escape char"}
+{"input": "#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30\n[N6F]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30\n[N6F0N6F]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30\n[N6F0N6F]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30\n[A]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30\n#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\u00d6\u001f\u001d\u000e\ud8cf\udfdb2\u00b0R`\u00d2\u00fe29\u009e\udb1a\udfec<\f\udb48\udd30", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "['\u00c7\u00f2\u023e\u010e']\n#g\u0085\ud94b\udc0b\udb43\udc51\u0000\u009d\n#\u0084\u00e3\u0088\n#\uda0c\udeda\ud8a6\udfd1$\u00f3\n", "outcome": "skip", "exit_code": 10, "signal": null, "timed_out": false, "detail": "embedded-nul"}
+{"input": "['\u00c7\u00f2\u00f2\u010e']\n#g\u0085\ud94b\udc0b\udb43\udc51\u0000\u009d\n#\u0084\u00e3\u0088\n#\uda0c\udeda\ud8a6\udfd1$\u00f3\n", "outcome": "skip", "exit_code": 10, "signal": null, "timed_out": false, "detail": "embedded-nul"}
+{"input": "['\u00c7\u00f2\u00f2\u010e']\n#g\u0085\ud94b\udc0b\udb43\udc51\u0000\u009d\n['\u00c7\u00f2\u00f2\u010e']\n#\uda0c\udeda\ud8a6\udfd1$\u00f3\n", "outcome": "skip", "exit_code": 10, "signal": null, "timed_out": false, "detail": "embedded-nul"}
+{"input": "#\uda0c\udeda\ud8a6\udfd1$\u00f3\n#g\u0085\ud94b\udc0b\udb43\udc51\u0000\u009d\n['\u00c7\u00f2\u00f2\u010e']\n#\uda0c\udeda\ud8a6\udfd1$\u00f3\n", "outcome": "skip", "exit_code": 10, "signal": null, "timed_out": false, "detail": "embedded-nul"}
+{"input": "#\uda0c\udeda\ud8a6\udfd1$\u00f3\n#g\u0085\ud94b\udc0b\udb43\udc51\u0000\u009d\n['\u00c7\u00f2\u00f2\u010e']\n#g\u0085\ud94b\udc0b\udb43\udc51\u0000\u009d\n", "outcome": "skip", "exit_code": 10, "signal": null, "timed_out": false, "detail": "embedded-nul"}
+{"input": "#\u00e3{\u00bd\ud8eb\udd31\u00f6\"\u0014\u00d5Y\u00b2O\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "- = 0x6b3b73f", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[\"\".'\u0086\u00aa'.'\u008e\u0116\ud83c\udffb\u00b8']\n\"\u0014j\u0016\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-13t50:35:34z\n89J8 = 11:41:73\n\"\\f\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "[\"\".'\u0086\u00aa'.'\u008e\u0116\ud83c\udffb\u00b8']\n\"\u0014j\u0016\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-73t50:35:34z\n89J8 = 11:41:73\n\"\\f\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "\"\\f\" = +0xC6Ab\n\"\u0014j\u0016\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-73t50:35:34z\n89J8 = 11:41:73\n\"\\f\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "\"\\f\" = +0xC6Ab\n\"\u0014\u0014\u0016\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-73t50:35:34z\n89J8 = 11:41:73\n\"\\f\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "\"\\f\" = +0xC6Ab\n\"\u0014\u0014\u0014\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-73t50:35:34z\n89J8 = 11:41:73\n\"\\f\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "\"\\f\" = +0xC6Ab\n\"\u0014\u0014\u0005\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-73t50:35:34z\n89J8 = 11:41:73\n\"\\f\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "\"\\f\" = +0xC6Ab\n\"\u0014\u0014\u0005\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = 0063-13-73t50:35:34z\n89J8 = 11:41:73\n\"\u0014\u0014\u0005\ud862\udd2b\\b\u0005\ud766\\Ud94E05D9\\\\\\\"\" = +0xC6Ab\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "a = [[[[1]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-40S = 35:37:28", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-40S = 28:37:28", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-40S = 28:00:02", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "440S = 28:00:02", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "440S = 02:00:02", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "440S = 02:00:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "6 = [+0, 1091-77-43t57:04:81, 0246-93-27t80:25:26.8280, '', '=9\u00d5\ud9e4\udcc0\u0095'", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)"}
+{"input": "6 = [+0, 1091-77-43t57:04:81, 0246-93-27t80:25:26.8280, '', '=9\u00d5\ud9e4\udcc06'", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)"}
+{"input": "6 = [+0, 1091-77-43t57:04:81, 0246-00-00T00:00:00", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)"}
+{"input": "6 = [+0, 1091-77-43t57:04:81, 1091-77-43t57:04:81", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)"}
+{"input": "a = [[[[[[[1]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3 = 76:07:51", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3 = 76:07:76", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3 = 76:07:00.0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "3 = 76:00:00.0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "#\u00c4<r", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[1]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[R_8_T]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[P_JW-9M6._XZ.__35-31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\\uB6aB\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "[R_8_T]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[P_JW-9M6._XZ._-35-31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\\uB6aB\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "[R_8_T]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[P_JW-9M6._XZ._-35Z31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\\uB6aB\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "[R_8_T]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[P_JW-9M6._X6._-35Z31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\\uB6aB\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "[R_8_T]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[PAJW-9M6._X6._-35Z31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\\uB6aB\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "[R_8_T]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[PAJW-9M6._X6._-35Z31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\u001f\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "[PAJW-9M6]\n#\udbd1\udd6dc\udb85\udf54\ud91d\udc9a\n[PAJW-9M6._X6._-35Z31_7HL-]\n\"\\U96AeB6CD\\UBF8221F2\u001f\\b\\r\\\\\\u8f82\u000b\" = -nan\n", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: expect hex char"}
+{"input": "AX = -0xA", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AA = -0xA", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = 0x0", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"\\UDC1aFC6A\\u3df8\\udAFC\b\\f\\U3D5bdeF8\\\"\" = stray", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\UDC1aFC6A\\udAFC\\udAFC\b\\f\\U3D5bdeF8\\\"\" = stray", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\UDC1aFC6A\\udAFC\\udAFC\b\\\"\\U3D5bdeF8\\\"\" = stray", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\UDC1aFC6A\\udAFC\\UDC1aFC6A\b\\\"\\U3D5bdeF8\\\"\" = stray", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\UDC1aFC6A\\udAFC\\UDC1aFC6A\b\b\\U3D5bdeF8\\\"\" = stray", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\\UDC1aFC6A\\\"\\UDC1aFC6A\b\b\\U3D5bdeF8\\\"\" = stray", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "9_RK9XT = '''\ud800\ude1e\r\n\udbff\ude50\u00fc'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9_RK9XT = '''\ud800\ude1e\ud800\ude1e\udbff\ude50\u00fc'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9_RK9XT = '''\n0RK\nXT'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9_RK9XK = '''\n0RK\nXT'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9_RK0XK = '''\n0RK\nXT'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9_RK0X- = '''\n0RK\nXT'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0ARK0XT = '''\n0RK\nXT'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_81_-7 = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_810-7 = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_81007 = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_87007 = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "887007 = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "887707 = true", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9-V_Q0--D-U3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9-V-Q0--D-U3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9-V-Q0--D-A3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9-V-Q0--D--3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9-V-00--D--3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9---00--D--3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "9---00--D0-3 = 0b1_", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[_O]]\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[_-]]\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[__]]\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[_]]\n", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = 1}}}}}}}}}}}}}}}}}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[''.\"\\U6cFd91f2\u0118\\uEEbe\u001f\\U907E121f\\U60CAECaA\\/\\u7B86\\U57a9bdb1\\UDe125E5e\".\"\\U1699f357\\ua1be\\uEA96\\n\\UfefB2254\\u19c8\\U5C961c59\\ub7E9\u0092\"]\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['']\r\n#\u008e\r\nB = \"\u011d\\u5013\"\r\n[_]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "[''.\"\\U6cFd91f2\u0118\\uEEbe\u001f\\U907E121f\\U60CAECaA\\/\\u7B86\\U57a9bdb1\\UDe125E5e\".\"\\U1699f357\\ua1be\\uEA96\\n\\UfefB2254\\u19c8\\U5C961c59\\ub7E9\u0092\"]\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#\u008e\r\nB = \"\u011d\\u5013\"\r\n[_]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#\u008e\r\nB = \"\u011d\\u5013\"\r\n[_]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#\u008e\r\nB = \"\u011d\\u5013\"\r\n[B]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#\u008e\r\nB = \"\u011d\\u5013\"\r\n[B]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#\u008e\r\nAA = \"\u011d\\u5013\"\r\n[B]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "#\u008e\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#5\u001e\u009f\r\n['\ud992\ude1d\u01060\ud9fa\uddb8']\r\n#\u008e\r\nAA = \"\u011d\\u5013\"\r\n[B]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "\"\" = 1", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0_Q7-__ = 0191-92-17 20:97:59.29371-12:80", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0_Q7-__ = 0191-92-17 20:97:59.0z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0_QQ-__ = 0191-92-17 20:97:59.0z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0_Q0-__ = 0191-92-17 20:97:59.0z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0_Q0-__ = 0059-92-17 20:97:59.0z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0_A0-__ = 0059-92-17 20:97:59.0z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8-896DL-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8-89ADL-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8-8AADL-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8-8AAD8-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8-8ADD8-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0-8ADD8-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "0-8A-D8-A = inf", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "\"\u0010\\uc836\u0010\\U31c706C9\uda63\udd8c\\Uf1c5A5fC\u0107M\u00fd\" = 6.626e-34\n[_E5P-1N8-I_-]\n['\u008a\ud937\ude75\u009f\u00d4\u0101\u00c6M\u011a\u009a\ud981\udfe1'.'\u00d2\u00c3#\uda93\udd40r']\n'\u00c6'.S_ = -2490\n''._E.C = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\u0010\\uc836\u0010\\U31c706C9\uda63\udd8c\\Uf1c5A5fC\u0107M\u00fd\" = 6.626e-34\n[_E5P-108-I_-]\n['\u008a\ud937\ude75\u009f\u00d4\u0101\u00c6M\u011a\u009a\ud981\udfe1'.'\u00d2\u00c3#\uda93\udd40r']\n'\u00c6'.S_ = -2490\n''._E.C = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "\"\u0010\\uc836\u0010\\U31c706C9\uda63\udd8c\\Uf1c5A5fC\u0107M\u00fd\" = 6.626e-34\n[_E5P-108-I_-]\n[_E5P-108-I_-]\n'\u00c6'.S_ = -2490\n''._E.C = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "_E5P-108-I_- = 6.626e-34\n[_E5P-108-I_-]\n[_E5P-108-I_-]\n'\u00c6'.S_ = -2490\n''._E.C = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "_E5P-10--I_- = 6.626e-34\n[_E5P-108-I_-]\n[_E5P-108-I_-]\n'\u00c6'.S_ = -2490\n''._E.C = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "_E5P-10--I8- = 6.626e-34\n[_E5P-108-I_-]\n[_E5P-108-I_-]\n'\u00c6'.S_ = -2490\n''._E.C = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "_E5P-10--I8- = 6.626e-34\n[_E5P-108-I_-]\n[_E5P-108-I_-]\n'\u00c6'.S_ = -2490\n''._E.-A = 'unterminated", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: key exists"}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[369N]]\r\n[\"\u0001\\u3d55e\\U25AF6802\\u1bAf\u0006?\\\\\u001c\ud848\udff4\"]\r\n#\u00e1\u00f2\u00e7\u0010\r\n['.\u0087\uab92\u00ea']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "[[363N]]\r\n[\"\u0001\\u3d55e\\U25AF6802\\u1bAf\u0006?\\\\\u001c\ud848\udff4\"]\r\n#\u00e1\u00f2\u00e7\u0010\r\n['.\u0087\uab92\u00ea']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "[[3633]]\r\n[\"\u0001\\u3d55e\\U25AF6802\\u1bAf\u0006?\\\\\u001c\ud848\udff4\"]\r\n#\u00e1\u00f2\u00e7\u0010\r\n['.\u0087\uab92\u00ea']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "[[3633]]\r\n['.\u0087\uab92\u00ea']\r\n#\u00e1\u00f2\u00e7\u0010\r\n['.\u0087\uab92\u00ea']", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[[3633]]\r\n['.\u0087\uab92\u00ea']\r\n#\u00e1\u00f2\u00e7\u0010\r\n['\u0087\u0087\uab92\u00ea']", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "[[3633]]\r\n['.\u0087\uab92\u00ea']\r\n#\u00e1\u00f2\u00e7\u0010\r\n[3633]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 4: key exists"}
+{"input": "[[3]]\r\n[3]\r\n['.\u0087\uab92\u00ea']\r\n#\u00e1\u00f2\u00e7\u0010\r\n[3633]", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "52B = 88:48:09.34877", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "52B = 88:48:09.88", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "52B = 88:88:09.88", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "52 = 00:88:88", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "52 = 88:88:88", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "55 = 88:88:88", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7 = 20:52:11", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7 = 20:11:11", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7 = 00:01:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7 = 00:01:01", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "1 = false", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = 1}}}}}}}}}}}}}}}}}}}}}}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "2--_Q_0 = 0xA2ebC3CdF60C", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "2_-_Q_0 = 0xA2ebC3CdF60C", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-_-_Q_0 = 0xA2ebC3CdF60C", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-_-_A_0 = 0xA2ebC3CdF60C", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-_-___0 = 0xA2ebC3CdF60C", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW1I = 54:52:13.264307, -_-_2- = 6667-99-71, 11 = -2328}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW1I = 54:52:13.264307, ---_2- = 6667-99-71, 11 = -2328}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW1I = 54:52:13.0, ---_2- = 6667-99-71, 11 = -2328}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW1I = 54:54:13.0, ---_2- = 6667-99-71, 11 = -2328}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW1I = 54:54:13.0, ---_2_ = 6667-99-71, 11 = -2328}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW-I = 54:54:13.0, ---_2_ = 6667-99-71, 11 = -2328}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_H__5TQ = {GNOW-I = 54:54:13.0, ---_2_ = 6667-99-71, GNOW-I = -2328}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: key exists"}
+{"input": "_ = \"\"\"\\u1F65\\\n\\u767d\\uB8bc\\\"\u00a9\\/.\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "_ = \"\"\"\\\\\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: unterminated triple-d-quote"}
+{"input": "_T-H5C-3_V_- = 0366-32-58T99:24:56-87:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_T-H5C-5_V_- = 0366-32-58T99:24:56-87:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_T_H5C-5_V_- = 0366-32-58T99:24:56-87:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_T_H5C-5_V_- = 0366-32-58T99:00:02.0Z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "___H5C-5_V_- = 0366-32-58T99:00:02.0Z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "___H5C-5_V_- = 0002-32-58T99:00:02.0Z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "___H5C-5_V_- = 0002-32-58T99:00:02.2Z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H45 = 3903-22-77t33:73:26.294+25:43", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H45 = 3903-22-33t33:73:26.294+25:43", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H55 = 3903-22-33t33:73:26.294+25:43", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H55 = 3903-22-33t33:73:26.22+25:43", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H55 = 3903-22-33t33:73:26.22+25:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H50 = 3903-22-33t33:73:26.22+25:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "7H = 0000-01-00T00:22:33.33Z", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "'\ud87f\udd37i\u00adr\u011cM\u00d8' = 0b0\n[\"u\u00cf\\UE2146d23\\uBAEd\\/\\f\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: expect hex char"}
+{"input": "\"0\" = \"\"\nMA = \"\"\nA = \"\\UE2146d23\\uBAEd\\/\\f\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: expect hex char"}
+{"input": "\"0\" = \"\"\nMA = \"\"\nA = \"\\UE2146d23\\uBAEd0\\f\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: expect hex char"}
+{"input": "\"0\" = \"\"\nMA = \"\"\nA = \"\\UE2146d23\\uBAEd0A\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 3: expect hex char"}
+{"input": "MA = \"\"\nMA = \"\"\nA = \"\\UE2146d23\\uBAEd0A\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "MA = \"\"\nMA = \"\"\nA = \"\\U00000000\\uBAEd0A\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "MA = \"\\U00000000\\uBAEd0A\"\nMA = \"\"\nA = \"\\U00000000\\uBAEd0A\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "_Y = 40:05:75", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "YY = 40:05:75", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "YY = 40:75:75", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "YY = 75:75:75", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "YY = 75:00:00", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-_T98J = {-H71 = 0145-70-57}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "T_T98J = {-H71 = 0145-70-57}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "T_T98J = {_H71 = 0145-70-57}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "T_T98J = {_H71 = 0145-00-00}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "T_T98J = {T_T98J = 0145-00-00}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J_T98J = {T_T98J = 0145-00-00}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "Q = \"\"\"\\Ueb145625\u0088\u00a2\\\"\\t\\\n\\\n\\uF4e5\"\"\"", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 1: expect hex char"}
+{"input": "AAAA = \"\"\"\"\"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AAA = \"\"\"\"\"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_ = ''''''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_ = '''0'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = '''0'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = '''A'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A = ''''''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LG__ = 0704-99-34 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LG__ = 0034-99-34 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LG__ = 0034-99-21 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LGA_ = 0034-99-21 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LLA_ = 0034-99-21 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LLAA = 0034-99-21 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "LLAA = 0034-21-21 28:21:34+16:48", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = 1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "'a'._3_5O9__I511 = \"\"\"\"\"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AA.A = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "AA.A.A = \"\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "A.A = \"0\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_ = {- = '''\r\n\n\ud83c\udffb\uda0d\udcb8-\r\n\u0117\r\n''', _2 = false, _ = 27:72:26.173, 1 = 1.}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_ = {- = '''\r\n\n\ud83c\udffb\uda0d\udcb8-\r\n\u0117\r\n''', _2 = false, _ = 27:72:00.173, 1 = 1.}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_ = {- = '''\r\n\n\ud83c\udffb\uda0d\udcb8-\r\n\u0117\r\n''', _2 = false, _ = 27:72:00.173, 1 = true}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "_ = {- = '''\r\n\n\ud83c\udffb\uda0d\udcb8-\r\n\u0117\r\n''', _ = 27:72:00.173, _ = 27:72:00.173, 1 = true}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "_ = {- = '''\r\n\n\ud83c\udffb\uda0d\udcb8-\r\n\u0117\r\n''', _ = 27:72:00.173, _ = 27:72:00.173, _ = 27:72:00.173}", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 5: key exists"}
+{"input": "a = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = {b = 1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8 = 53:82:44", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8 = 53:44:44", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "8 = 44:44:44", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "-Y3-D = '''J\r\n\u011f\r\n\n\u00af\n\u0085'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J0A00A0A = '''J\r\n\u011f\r\n\n\u00af\n\u0085'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J0A00A0A = '''\n\r\n\u011f\r\n\n\u00af\n\u0085'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J0A00A0A = '''\n\r\n\u011f\r\n\n\u00af\n\n'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J0A00A0A = '''\n\r\n\u011f\r\n\n\n\n\n'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "00A00000 = '''\n\r\n\u011f\r\n\n\n\n\n'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "00A00000 = '''\n\r\n\u011f\r\n\n\n\r\n\n'''", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "a = [[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "4 = 0xe4", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "E___-JF-6_R_ = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "E___-JF-6_RR = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "E-__-JF-6_RR = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J-__-JF-6_RR = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J-_--JF-6_RR = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J-_--JF-6JRR = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "J-_--JF-0JRR = \"\\u0001\"", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "'*\u00dfLO' = 4719017\n0 = '\u00f9\u00ae\u00e0'\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w\n[\"\\f\"]\n#\u0005", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "'*\u00dfLO' = 4719017\n0 = '\u00f9\u00ae\u00e0'\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w\n[\"\\f\"]\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}
+{"input": "'*\u00dfLO' = 4719017\n'*\u00dfLO' = 4719017\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w\n[\"\\f\"]\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w", "outcome": "reject", "exit_code": 2, "signal": null, "timed_out": false, "detail": "", "reject_reason": "line 2: key exists"}
+{"input": "'*\u00dfLO' = 4719017\n'*\u00df*O' = 4719017\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w\n[\"\\f\"]\n#\u008b\uda65\udeac \u00a2\ud812\ude4a\u00cbF\\\u0088\u00a2w", "outcome": "valid", "exit_code": 0, "signal": null, "timed_out": false, "detail": ""}

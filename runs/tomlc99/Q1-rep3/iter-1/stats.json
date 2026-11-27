@@ -1,0 +1,188 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.7443333333333334,
+  "summary": {
+    "outcomes": {
+      "valid": 216,
+      "reject": 134
+    },
+    "acceptance_rate": 0.617,
+    "max_nesting_depth": 2047,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.019,
+    "novelty": 55,
+    "divergences": 59,
+    "divergence_examples": [
+      "b'#\\xf1\\x90\\x8f\\x9anH\\xf2\\xb2\\xbf\\x82\\xc3\\xbai\\x06tg\\xf1\\x94\\xac\\xbe\\n'",
+      "b'a = .'",
+      "b'#G\\xc3\\xac\\xf0\\xbb\\x82\\xb1\\xc3\\x97k\\xf1\\x89\\x8b\\x84\\x06E\\xc2\\xaf\\xc3\\x9fw\\xc3\\x87\\xf2\\xbd\\xbe\\x95\\xc3\\x96\\x1b\\xf0\\x98\\xb8\\x98\\xc3\\x8eH\\xc2\\x9f\\xf3\\x87\\x95\\x9b\\n'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expect hex char",
+        49
+      ],
+      [
+        "line 2: expect hex char",
+        38
+      ],
+      [
+        "line 3: expect hex char",
+        9
+      ],
+      [
+        "line 3: bad escape char",
+        7
+      ],
+      [
+        "line 2: invalid char U+007f",
+        6
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 216,
+      "reject": 134
+    },
+    "acceptance_rate": 0.617,
+    "max_nesting_depth": 2047,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.019,
+    "novelty": 55,
+    "divergences": 59,
+    "divergence_examples": [
+      "b'#\\xf1\\x90\\x8f\\x9anH\\xf2\\xb2\\xbf\\x82\\xc3\\xbai\\x06tg\\xf1\\x94\\xac\\xbe\\n'",
+      "b'a = .'",
+      "b'#G\\xc3\\xac\\xf0\\xbb\\x82\\xb1\\xc3\\x97k\\xf1\\x89\\x8b\\x84\\x06E\\xc2\\xaf\\xc3\\x9fw\\xc3\\x87\\xf2\\xbd\\xbe\\x95\\xc3\\x96\\x1b\\xf0\\x98\\xb8\\x98\\xc3\\x8eH\\xc2\\x9f\\xf3\\x87\\x95\\x9b\\n'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 245.38,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 245.38
+}

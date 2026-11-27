@@ -1,0 +1,172 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.333,
+  "summary": {
+    "outcomes": {
+      "valid": 120,
+      "reject": 230
+    },
+    "acceptance_rate": 0.343,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "DEC_INT",
+      "LITERAL_STRING",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "UNQUOTED_KEY",
+      "comment",
+      "document",
+      "expression",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "dotted_key",
+      "floating_point",
+      "bool_",
+      "date_time",
+      "array_",
+      "array_values",
+      "comment_or_nl",
+      "nl_or_comment",
+      "array_table",
+      "NL",
+      "COMMENT",
+      "BOOLEAN",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 14,
+    "divergences": 14,
+    "divergence_examples": [
+      "b'a = \"\"\"\\xc3\\x9c\\xc3\\x9c\\xc3\\x89\\x0cV\\n\\xc3\\x9c\\xc3\\x9c\\xc3\\x89\\x0cV\"\"\"'",
+      "b'a = \"\"\"\\xf2\\xb9\\xa3\\xbd\\xf3\\xb4\\xad\\x93\\xf2\\x85\\xb9\\x96\\x02\\xc4\\x82?\\xc3\\xab\\xc2\\x93\"\"\"'",
+      "b'a = \"\"\"\\xf1\\x84\\xa9\\xb6\\xf3\\xac\\xad\\x8e\\xc2\\x81\\x0b\\xf3\\x95\\x90\\x91\\n\\xf1\\x84\\xa9\\xb6\\xf3\\xac\\xad\\x8e\\xc2\\x81\\x0b\\xf3\\x95\\x90\\x91\"\"\"'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: missing =",
+        120
+      ],
+      [
+        "line 1: bad escape char",
+        30
+      ],
+      [
+        "line 1: syntax error",
+        15
+      ],
+      [
+        "line 2: missing =",
+        13
+      ],
+      [
+        "line 1: unterminated triple-d-quote",
+        9
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "branch_coverage_pct": 47.72,
+    "region_coverage_pct": 53.43,
+    "least_covered_functions": [
+      "toml_utf8_to_ucs (0% of branches)",
+      "toml_rtots (0% of branches)",
+      "toml_rtod_ex (0% of branches)",
+      "toml_parse_file (0% of branches)",
+      "norm_lit_str (0% of branches)"
+    ]
+  },
+  "coverage_in_loop": {
+    "branch_pct": 47.72,
+    "region_pct": 53.43,
+    "line_pct": 56.51,
+    "branch_pct_file": 38.11,
+    "region_pct_file": 42.42,
+    "least_covered_functions": [
+      {
+        "name": "toml_utf8_to_ucs",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 72
+      },
+      {
+        "name": "toml_rtots",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 56
+      },
+      {
+        "name": "toml_rtod_ex",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 56
+      },
+      {
+        "name": "toml_parse_file",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 44
+      },
+      {
+        "name": "norm_lit_str",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 43
+      }
+    ],
+    "functions_total": 82
+  },
+  "proxy_score": 124.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 47.72
+}

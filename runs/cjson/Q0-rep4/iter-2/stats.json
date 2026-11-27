@@ -1,0 +1,93 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.733,
+  "summary": {
+    "outcomes": {
+      "valid": 237,
+      "reject": 113
+    },
+    "acceptance_rate": 0.677,
+    "max_nesting_depth": 393,
+    "productions_accepted": [
+      "NUMBER",
+      "STRING",
+      "arr",
+      "false",
+      "json",
+      "null",
+      "obj",
+      "pair",
+      "true",
+      "value"
+    ],
+    "productions_gap": [],
+    "cap_distance_mass": 0.0,
+    "novelty": 39,
+    "divergences": 76,
+    "divergence_examples": [
+      "b'[{\"k\":[-1e309, {\"\\xc3\\xbe\":{}}]}, [\"\\xed\\xa0\\x80\", \"\\x00\\x00\"]]'",
+      "b'{\"k\":[-.5]}'",
+      "b'[{\"k\":\"\\xed\\xa0\\x80\"}, {\"k\":\"\\xc3\\xb8\\xc3\\x95\\\\uf3a1\\\\\\\\\\r\\\\uaf1F0\\\\u8D84\"}]'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "parse error at byte 2 of 10",
+        4
+      ],
+      [
+        "parse error at byte 38 of 76",
+        4
+      ],
+      [
+        "parse error at byte 98 of 126",
+        3
+      ],
+      [
+        "parse error at byte 6 of 14",
+        2
+      ],
+      [
+        "parse error at byte 1 of 16",
+        2
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 89.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 0.5,
+      "oracle": 0.625
+    },
+    "deep_nesting": {
+      "target": 0.0,
+      "oracle": 1.0
+    },
+    "duplicate_keys": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {
+    "deep_nesting": {
+      "target": 0.0,
+      "oracle": 1.0
+    }
+  },
+  "new_crash": false,
+  "score": 89.0
+}

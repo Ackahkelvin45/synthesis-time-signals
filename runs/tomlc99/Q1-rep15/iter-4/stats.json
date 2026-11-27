@@ -1,0 +1,188 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.19999999999999998,
+  "summary": {
+    "outcomes": {
+      "valid": 44,
+      "reject": 306
+    },
+    "acceptance_rate": 0.126,
+    "max_nesting_depth": 7,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NL",
+      "OCT_INT",
+      "OFFSET_DATE_TIME",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "NAN",
+      "BIN_INT"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 30,
+    "divergences": 13,
+    "divergence_examples": [
+      "b'[\\'\\t\\']\\n[\\'\\xc3\\xa6\\t\\'.f.\\'\\xc3\\xa6\\t\\']\\n\\'\\xc3\\x90\\t\\x1f\\' = {\"\\\\r\" = false}\\n[[su9Pf]]\\n#\\xc2\\x9eP\\xf2\\xad\\x9c\\xad'",
+      "b'[\\'\\t\\']\\n[\\'\\xc3\\xa6\\t\\'.f.\\'\\xc3\\xa6\\t\\']\\n\\'\\xc3\\xa6\\t\\x1f\\' = {\"\\\\r\" = false}\\n[[su9Pf]]\\n#\\xc2\\x9eP\\xf2\\xad\\x9c\\xad'",
+      "b'[\\'\\xc3\\xa6\\t\\x1f\\']\\n[\\'\\xc3\\xa6\\t\\'.f.\\'\\xc3\\xa6\\t\\']\\n\\'\\xc3\\xa6\\t\\x1f\\' = {\"\\\\r\" = false}\\n[[su9Pf]]\\n#\\xc2\\x9eP\\xf2\\xad\\x9c\\xad'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expect hex char",
+        83
+      ],
+      [
+        "line 1: extra chars after value",
+        60
+      ],
+      [
+        "line 1: unterminated s-quote",
+        30
+      ],
+      [
+        "line 1: syntax error",
+        23
+      ],
+      [
+        "line 1: unterminated quote",
+        19
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 44,
+      "reject": 306
+    },
+    "acceptance_rate": 0.126,
+    "max_nesting_depth": 7,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_DATE_TIME",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NL",
+      "OCT_INT",
+      "OFFSET_DATE_TIME",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "NAN",
+      "BIN_INT"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 30,
+    "divergences": 13,
+    "divergence_examples": [
+      "b'[\\'\\t\\']\\n[\\'\\xc3\\xa6\\t\\'.f.\\'\\xc3\\xa6\\t\\']\\n\\'\\xc3\\x90\\t\\x1f\\' = {\"\\\\r\" = false}\\n[[su9Pf]]\\n#\\xc2\\x9eP\\xf2\\xad\\x9c\\xad'",
+      "b'[\\'\\t\\']\\n[\\'\\xc3\\xa6\\t\\'.f.\\'\\xc3\\xa6\\t\\']\\n\\'\\xc3\\xa6\\t\\x1f\\' = {\"\\\\r\" = false}\\n[[su9Pf]]\\n#\\xc2\\x9eP\\xf2\\xad\\x9c\\xad'",
+      "b'[\\'\\xc3\\xa6\\t\\x1f\\']\\n[\\'\\xc3\\xa6\\t\\'.f.\\'\\xc3\\xa6\\t\\']\\n\\'\\xc3\\xa6\\t\\x1f\\' = {\"\\\\r\" = false}\\n[[su9Pf]]\\n#\\xc2\\x9eP\\xf2\\xad\\x9c\\xad'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 240.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 240.0
+}

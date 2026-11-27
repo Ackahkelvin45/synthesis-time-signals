@@ -1,0 +1,188 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.09966666666666668,
+  "summary": {
+    "outcomes": {
+      "valid": 31,
+      "reject": 319
+    },
+    "acceptance_rate": 0.089,
+    "max_nesting_depth": 6,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "DEC_INT",
+      "LITERAL_STRING",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "dotted_key",
+      "expression",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "floating_point",
+      "bool_",
+      "date_time",
+      "BOOLEAN",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 17,
+    "divergences": 19,
+    "divergence_examples": [
+      "b'[[\\'\\x01\\xf2\\xb3\\x8e\\x97\\'.\\'\\x07\\'.t-]]\\n\"\" = [[+0, 0o626], 0o206, {I0 = 0o0}]\\n[[0]]'",
+      "b'[[\\'\\x01\\xf2\\xb3\\x8e\\x97\\'.\\'\\x07\\'.t-]]\\n\"\" = [[+0, 0o626], 0o206, {I0 = 0o0}]\\n[[626]]'",
+      "b\"[['\\x01\\xf2\\xb3\\x8e\\x97'.0]]\""
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expect hex char",
+        106
+      ],
+      [
+        "line 1: extra chars after value",
+        61
+      ],
+      [
+        "line 2: expect hex char",
+        31
+      ],
+      [
+        "line 1: unterminated quote",
+        24
+      ],
+      [
+        "line 1: bad escape char",
+        23
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 31,
+      "reject": 319
+    },
+    "acceptance_rate": 0.089,
+    "max_nesting_depth": 6,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "DEC_INT",
+      "LITERAL_STRING",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NL",
+      "OCT_INT",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "dotted_key",
+      "expression",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "floating_point",
+      "bool_",
+      "date_time",
+      "BOOLEAN",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 17,
+    "divergences": 19,
+    "divergence_examples": [
+      "b'[[\\'\\x01\\xf2\\xb3\\x8e\\x97\\'.\\'\\x07\\'.t-]]\\n\"\" = [[+0, 0o626], 0o206, {I0 = 0o0}]\\n[[0]]'",
+      "b'[[\\'\\x01\\xf2\\xb3\\x8e\\x97\\'.\\'\\x07\\'.t-]]\\n\"\" = [[+0, 0o626], 0o206, {I0 = 0o0}]\\n[[626]]'",
+      "b\"[['\\x01\\xf2\\xb3\\x8e\\x97'.0]]\""
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 172.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 172.0
+}

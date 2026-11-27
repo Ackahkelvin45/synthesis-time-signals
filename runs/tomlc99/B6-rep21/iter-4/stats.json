@@ -1,0 +1,123 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.39999999999999997,
+  "summary": {
+    "outcomes": {
+      "valid": 220,
+      "reject": 130
+    },
+    "acceptance_rate": 0.629,
+    "max_nesting_depth": 2,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_TIME",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "NL",
+      "OCT_INT",
+      "OFFSET_DATE_TIME",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "bool_",
+      "array_values",
+      "nl_or_comment",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "INF",
+      "LOCAL_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 91,
+    "divergences": 57,
+    "divergence_examples": [
+      "b'[\"b0b\"] #:c-Z,Z11_\\t\\n[[P35rnGw3h-Bl]]\\n[mI7O7YQ] #;_1-\\n#XY00, #Z:1,Y:\\x01 .-\\n[[\"Y00cX'",
+      "b'[\"b0b\"] #:c-Z,Z11_\\t\\n[[P35rnGw3h-Bl]]\\n[mI7O7YQ] #;_1-\\n#XY00, #Z:1,Y:\\x01 .-\\n[[\"Y00cX'",
+      "b'[\"b0b\"] #:c-Z,Z11_\\t\\n[[P35rnGw3h-Bl]]\\n[mI7O7YQ] #;_1-\\n#XY00, #Z:1,Y:\\x01 .-\\n[[\"Y00cX'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 2: key exists",
+        20
+      ],
+      [
+        "line 1: expects ]]",
+        14
+      ],
+      [
+        "line 3: key exists",
+        14
+      ],
+      [
+        "line 6: key exists",
+        12
+      ],
+      [
+        "line 1: extra chars after ] or ]]",
+        10
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 276.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 276.0
+}

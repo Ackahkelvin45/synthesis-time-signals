@@ -1,0 +1,123 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.3446666666666667,
+  "summary": {
+    "outcomes": {
+      "valid": 69,
+      "reject": 281
+    },
+    "acceptance_rate": 0.197,
+    "max_nesting_depth": 2047,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "LITERAL_STRING",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "dotted_key",
+      "expression",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "integer",
+      "floating_point",
+      "bool_",
+      "date_time",
+      "BOOLEAN",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "DEC_INT",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.058,
+    "novelty": 25,
+    "divergences": 27,
+    "divergence_examples": [
+      "b'deep = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[['",
+      "b'vwut6 = {\"\".\"\\t\\\\t\\\\U0000054B\\\\\\\\\\xc4\\x8d\".\\'\\x08\\xc6\\xb0\\x05??\\t\\t\\'.\"\" = [\\t[\\r\\n\"\",],\\'\\', # c\\n\"\",], A = [\\t[\\r'",
+      "b'vwut6 = {\"\".\"\\t\\\\t\\\\U0000054B\\\\\\\\\\xc4\\x8d\".\\'\\x08\\xc6\\xb0\\x05??\\t\\t\\'.\"\" = [\\t[\\r\\n\"\",],\\'\\', # c\\n\"\",], A = [\\t[ '"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: missing =",
+        29
+      ],
+      [
+        "line 1: syntax error",
+        26
+      ],
+      [
+        "line 1: expects ]]",
+        21
+      ],
+      [
+        "line 2: invalid char U+0016",
+        11
+      ],
+      [
+        "line 2: syntax error",
+        8
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 166.16,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 166.16
+}

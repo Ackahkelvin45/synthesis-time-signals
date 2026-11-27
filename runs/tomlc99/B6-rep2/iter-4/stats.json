@@ -1,0 +1,123 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.45566666666666666,
+  "summary": {
+    "outcomes": {
+      "valid": 113,
+      "reject": 237
+    },
+    "acceptance_rate": 0.323,
+    "max_nesting_depth": 1765,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "BOOLEAN",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_TIME",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "NAN",
+      "NL",
+      "OFFSET_DATE_TIME",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "bool_",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "OCT_INT",
+      "LOCAL_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.018,
+    "novelty": 66,
+    "divergences": 52,
+    "divergence_examples": [
+      "b'a = {b = 1,}'",
+      "b'[[\\'@4\\xc3\\xbbB\"\\x13\\xc3\\xab\\']] #\\xc3\\xa2\\xc3\\xa1\\xc3\\xbf=\\xf1\\x95\\xb7\\xa3.\\x03\\xf3\\xa0\\xbe\\xb3\\xf2\\x95\\x85\\xbf\\nbT7_RliKcx8l = true #03\\x1d\\x1d\\n# \\x01 control'",
+      "b'\\'\\'.\"\" = 1979-02-30T07:32:00+23:59 #\\x01|\\xc3\\x85\\xc2\\x90c\\xf1\\x8f\\x84\\x9eS\\xc2\\x83V\\xc2\\xa2]'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: extra chars after value",
+        49
+      ],
+      [
+        "line 1: syntax error",
+        26
+      ],
+      [
+        "line 1: missing =",
+        22
+      ],
+      [
+        "line 1: unterminated triple-s-quote",
+        22
+      ],
+      [
+        "line 1: unterminated quote",
+        19
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 276.36,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 276.36
+}

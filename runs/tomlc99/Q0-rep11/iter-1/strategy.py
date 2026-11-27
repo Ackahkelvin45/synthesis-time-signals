@@ -1,0 +1,483 @@
+from hypothesis import strategies as st
+import json
+
+# ---------------------------------------------------------------------------
+# Basic lexical building blocks
+# ---------------------------------------------------------------------------
+
+# Characters that can appear raw inside a basic string (no NUL, no quote,
+# no backslash, no newline).  Include control chars deliberately.
+_basic_raw = st.characters(
+    blacklist_categories=(), blacklist_characters='"\n\\'
+).filter(lambda c: c != '\x00')
+
+# Characters for literal strings (no single quote, no newline, no NUL).
+_literal_raw = st.characters(
+    blacklist_categories=(), blacklist_characters="'\n"
+).filter(lambda c: c != '\x00')
+
+# Characters for multiline strings (allow newlines).
+_ml_basic_raw = st.characters(
+    blacklist_categories=(), blacklist_characters='"\\'
+).filter(lambda c: c != '\x00')
+_ml_literal_raw = st.characters(
+    blacklist_categories=(), blacklist_characters="'"
+).filter(lambda c: c != '\x00')
+
+_hex = st.sampled_from('0123456789abcdefABCDEF')
+_hex4 = st.tuples(*([_hex] * 4)).map(lambda t: ''.join(t))
+_hex8 = st.tuples(*([_hex] * 8)).map(lambda t: ''.join(t))
+
+_esc_simple = st.sampled_from(['"', '\\', '/', 'b', 'f', 'n', 'r', 't'])
+_esc_unicode = st.tuples(st.just('u'), _hex4).map(lambda t: t[0] + t[1])
+_esc_exunicode = st.tuples(st.just('U'), _hex8).map(lambda t: t[0] + t[1])
+_escapes = st.one_of(_esc_simple, _esc_unicode, _esc_exunicode).map(
+    lambda e: '\\' + e
+)
+
+_basic_atom = st.one_of(_basic_raw, _escapes)
+_ml_basic_atom = st.one_of(_ml_basic_raw, _escapes,
+                           st.just('\\\n'), st.just('\\\r\n'))
+
+# ---------------------------------------------------------------------------
+# Strings (all four quoting forms)
+# ---------------------------------------------------------------------------
+
+_basic_string = st.tuples(
+    st.just('"'),
+    st.lists(_basic_atom, max_size=12).map(''.join),
+    st.just('"'),
+).map(''.join)
+
+_literal_string = st.tuples(
+    st.just("'"),
+    st.lists(_literal_raw, max_size=12).map(''.join),
+    st.just("'"),
+).map(''.join)
+
+_ml_basic_string = st.tuples(
+    st.just('"""'),
+    st.lists(_ml_basic_atom, max_size=12).map(''.join),
+    st.just('"""'),
+).map(''.join)
+
+_ml_literal_string = st.tuples(
+    st.just("'''"),
+    st.lists(_ml_literal_raw, max_size=12).map(''.join),
+    st.just("'''"),
+).map(''.join)
+
+_string = st.one_of(
+    _basic_string, _literal_string, _ml_basic_string, _ml_literal_string
+)
+
+# ---------------------------------------------------------------------------
+# Numbers
+# ---------------------------------------------------------------------------
+
+_digit = st.sampled_from('0123456789')
+_digit19 = st.sampled_from('123456789')
+_hex_digit = st.sampled_from('0123456789abcdefABCDEF')
+_oct_digit = st.sampled_from('01234567')
+_bin_digit = st.sampled_from('01')
+
+# decimal integer: optional sign, digits, optional underscores
+_dec_digits = st.tuples(_digit, st.lists(_digit, max_size=20)).map(
+    lambda t: t[0] + ''.join(t[1])
+)
+_dec_int = st.tuples(
+    st.sampled_from(['', '+', '-']), _dec_digits
+).map(lambda t: t[0] + t[1])
+
+# leading zeros variant (parser accepts)
+_dec_leading_zero = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.just('0'),
+    st.lists(_digit, min_size=1, max_size=6).map(''.join),
+).map(lambda t: t[0] + t[1] + t[2])
+
+_hex_int = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.just('0x'),
+    st.lists(_hex_digit, min_size=1, max_size=16).map(''.join),
+).map(lambda t: t[0] + t[1] + t[2])
+
+_oct_int = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.just('0o'),
+    st.lists(_oct_digit, min_size=1, max_size=16).map(''.join),
+).map(lambda t: t[0] + t[1] + t[2])
+
+_bin_int = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.just('0b'),
+    st.lists(_bin_digit, min_size=1, max_size=16).map(''.join),
+).map(lambda t: t[0] + t[1] + t[2])
+
+_integer = st.one_of(_dec_int, _dec_leading_zero, _hex_int, _oct_int, _bin_int)
+
+# floats
+_exp_part = st.tuples(
+    st.sampled_from(['e', 'E']),
+    st.sampled_from(['', '+', '-']),
+    st.lists(_digit, min_size=1, max_size=4).map(''.join),
+).map(lambda t: t[0] + t[1] + t[2])
+
+_frac_part = st.tuples(
+    st.just('.'),
+    st.lists(_digit, min_size=0, max_size=10).map(''.join),
+).map(lambda t: t[0] + t[1])
+
+_float_normal = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.lists(_digit, min_size=1, max_size=10).map(''.join),
+    _frac_part,
+    st.one_of(st.just(''), _exp_part),
+).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+_float_no_lead = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    _frac_part,
+    st.one_of(st.just(''), _exp_part),
+).map(lambda t: t[0] + t[1] + t[2])
+
+_float_no_frac = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.lists(_digit, min_size=1, max_size=10).map(''.join),
+    _exp_part,
+).map(lambda t: t[0] + t[1] + t[2])
+
+_float_big_exp = st.tuples(
+    st.sampled_from(['', '+', '-']),
+    st.lists(_digit, min_size=1, max_size=6).map(''.join),
+    st.just('.'),
+    st.lists(_digit, min_size=0, max_size=6).map(''.join),
+    st.sampled_from(['e', 'E']),
+    st.sampled_from(['', '+', '-']),
+    st.sampled_from(['309', '400', '999', '1000', '2147483648']),
+).map(lambda t: t[0] + t[1] + t[2] + t[3] + t[4] + t[5] + t[6])
+
+_float_special = st.sampled_from(
+    ['inf', '+inf', '-inf', 'nan', '+nan', '-nan']
+)
+
+_floating = st.one_of(
+    _float_normal, _float_no_lead, _float_no_frac, _float_big_exp,
+    _float_special,
+)
+
+# ---------------------------------------------------------------------------
+# Booleans and date-times
+# ---------------------------------------------------------------------------
+
+_boolean = st.sampled_from(['true', 'false'])
+
+_two = st.tuples(_digit, _digit).map(lambda t: t[0] + t[1])
+_four = st.tuples(*([_digit] * 4)).map(lambda t: ''.join(t))
+
+_full_date = st.tuples(
+    _four, st.just('-'), _two, st.just('-'), _two
+).map(lambda t: t[0] + t[1] + t[2] + t[3] + t[4])
+
+_partial_time = st.tuples(
+    _two, st.just(':'), _two, st.just(':'), _two,
+    st.one_of(st.just(''), st.tuples(st.just('.'), st.lists(_digit, min_size=1, max_size=6).map(''.join)).map(lambda t: t[0] + t[1])),
+).map(lambda t: t[0] + t[1] + t[2] + t[3] + t[4] + t[5])
+
+_offset = st.one_of(
+    st.just('Z'),
+    st.tuples(
+        st.sampled_from(['+', '-']), _two, st.just(':'), _two
+    ).map(lambda t: t[0] + t[1] + t[2] + t[3]),
+)
+
+_delim = st.sampled_from(['T', 't', ' '])
+
+_offset_date_time = st.tuples(
+    _full_date, _delim, _partial_time, _offset
+).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+_local_date_time = st.tuples(
+    _full_date, _delim, _partial_time
+).map(lambda t: t[0] + t[1] + t[2])
+
+_local_date = _full_date
+_local_time = _partial_time
+
+_date_time = st.one_of(
+    _offset_date_time, _local_date_time, _local_date, _local_time
+)
+
+# ---------------------------------------------------------------------------
+# Keys
+# ---------------------------------------------------------------------------
+
+_unquoted_key = st.text(
+    alphabet=st.sampled_from(
+        'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'
+    ),
+    min_size=1,
+    max_size=10,
+)
+
+_quoted_key = st.one_of(_basic_string, _literal_string)
+
+_simple_key = st.one_of(_unquoted_key, _quoted_key)
+
+_dotted_key = st.lists(_simple_key, min_size=2, max_size=4).map('.'.join)
+
+_key = st.one_of(_simple_key, _dotted_key)
+
+# ---------------------------------------------------------------------------
+# Recursive values: arrays and inline tables
+# ---------------------------------------------------------------------------
+
+def _value_strategy(depth):
+    if depth <= 0:
+        return st.one_of(
+            _string, _integer, _floating, _boolean, _date_time
+        )
+    scalar = st.one_of(
+        _string, _integer, _floating, _boolean, _date_time
+    )
+    array = _array_strategy(depth - 1)
+    inline = _inline_table_strategy(depth - 1)
+    return st.one_of(scalar, array, inline)
+
+
+def _array_strategy(depth):
+    if depth <= 0:
+        elem = st.one_of(_string, _integer, _floating, _boolean, _date_time)
+    else:
+        elem = _value_strategy(depth - 1)
+    # array elements separated by commas, optional trailing comma,
+    # optional whitespace/newlines/comments.
+    ws = st.sampled_from(['', ' ', '\t', '\n', ' \n ', '\n#c\n'])
+    elems = st.lists(
+        st.tuples(ws, elem, ws), max_size=5
+    ).map(lambda xs: ','.join(a + b + c for (a, b, c) in xs))
+    return st.tuples(
+        st.just('['),
+        st.one_of(st.just(''), elems),
+        st.one_of(st.just(''), st.just(',')),
+        st.just(']'),
+    ).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+
+def _inline_table_strategy(depth):
+    if depth <= 0:
+        val = st.one_of(_string, _integer, _floating, _boolean, _date_time)
+    else:
+        val = _value_strategy(depth - 1)
+    pair = st.tuples(_key, st.just(' = '), val).map(
+        lambda t: t[0] + t[1] + t[2]
+    )
+    body = st.lists(pair, max_size=4).map(', '.join)
+    return st.tuples(
+        st.just('{'),
+        body,
+        st.one_of(st.just(''), st.just(',')),
+        st.just('}'),
+    ).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+
+_value = st.recursive(
+    st.one_of(_string, _integer, _floating, _boolean, _date_time),
+    lambda children: st.one_of(
+        st.tuples(
+            st.just('['),
+            st.lists(children, max_size=5).map(
+                lambda xs: ', '.join(xs)
+            ),
+            st.one_of(st.just(''), st.just(',')),
+            st.just(']'),
+        ).map(lambda t: t[0] + t[1] + t[2] + t[3]),
+        st.tuples(
+            st.just('{'),
+            st.lists(
+                st.tuples(_key, st.just(' = '), children).map(
+                    lambda t: t[0] + t[1] + t[2]
+                ),
+                max_size=4,
+            ).map(', '.join),
+            st.one_of(st.just(''), st.just(',')),
+            st.just('}'),
+        ).map(lambda t: t[0] + t[1] + t[2] + t[3]),
+    ),
+    max_leaves=40,
+)
+
+# ---------------------------------------------------------------------------
+# Deep nesting stress: arrays nested 1500-2048 deep
+# ---------------------------------------------------------------------------
+
+_deep_depth = st.integers(min_value=1500, max_value=2048)
+
+
+def _deep_array(depth):
+    inner = st.one_of(_string, _integer, _boolean)
+    return st.tuples(
+        st.just('[' * depth),
+        inner,
+        st.just(']' * depth),
+    ).map(lambda t: t[0] + t[1] + t[2])
+
+
+_deep_nested = _deep_depth.flatmap(_deep_array)
+
+_deep_inline = _deep_depth.filter(lambda d: d <= 1800).flatmap(
+    lambda d: st.tuples(
+        st.just('{a = ' * d),
+        st.one_of(_string, _integer),
+        st.just('}' * d),
+    ).map(lambda t: t[0] + t[1] + t[2])
+)
+
+# ---------------------------------------------------------------------------
+# Document structure
+# ---------------------------------------------------------------------------
+
+_comment = st.tuples(
+    st.just('#'),
+    st.lists(
+        st.characters(
+            blacklist_categories=(), blacklist_characters='\n'
+        ).filter(lambda c: c != '\x00'),
+        max_size=20,
+    ).map(''.join),
+).map(lambda t: t[0] + t[1])
+
+_nl = st.sampled_from(['\n', '\r\n', '\n\n', '\r\n\r\n'])
+
+_key_value_line = st.tuples(
+    _key, st.just(' = '), _value, st.one_of(st.just(''), _comment)
+).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+_standard_table = st.tuples(
+    st.just('['), _key, st.just(']'), st.one_of(st.just(''), _comment)
+).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+_array_table = st.tuples(
+    st.just('[['), _key, st.just(']]'), st.one_of(st.just(''), _comment)
+).map(lambda t: t[0] + t[1] + t[2] + t[3])
+
+_line = st.one_of(_key_value_line, _standard_table, _array_table, _comment,
+                  st.just(''))
+
+_document = st.lists(_line, max_size=8).map(lambda ls: '\n'.join(ls))
+
+# ---------------------------------------------------------------------------
+# Malformed / near-valid inputs
+# ---------------------------------------------------------------------------
+
+_malformed = st.one_of(
+    # unterminated string
+    st.tuples(st.just('a = "'), st.text(max_size=5)).map(lambda t: t[0] + t[1]),
+    st.tuples(st.just("a = '"), st.text(max_size=5)).map(lambda t: t[0] + t[1]),
+    st.just('a = """unterminated'),
+    st.just("a = '''unterminated"),
+    # missing closing bracket
+    st.just('[t'),
+    st.just('[[t]'),
+    st.just('a = [1, 2'),
+    st.just('a = {b = 1'),
+    # doubled delimiters
+    st.just('[[t]]]'),
+    st.just('a = ]'),
+    st.just('a = [1,,2]'),
+    st.just('a = {b = 1,, c = 2}'),
+    st.just('a == 1'),
+    st.just('a = = 1'),
+    # stray tokens
+    st.just('a = 1 b = 2'),
+    st.just('='),
+    st.just('a'),
+    st.just('a = '),
+    st.just('a = \n'),
+    st.just('[]'),
+    st.just('[[]]'),
+    # invalid escape
+    st.just('a = "\\q"'),
+    st.just('a = "\\u12"'),
+    # bare key with non-ASCII
+    st.just('ключ = 1'),
+    st.just('a = "x" y'),
+    # duplicate keys (parser rejects)
+    st.just('a = 1\na = 2'),
+    st.just('[t]\n[t]'),
+    st.just('[[a]]\n[a]'),
+    # newline inside inline table
+    st.just('a = {b = 1,\nc = 2}'),
+)
+
+# ---------------------------------------------------------------------------
+# Edge-case specific documents
+# ---------------------------------------------------------------------------
+
+_edge_documents = st.one_of(
+    # empty / comment-only documents
+    st.just(''),
+    st.just('\n'),
+    st.just('# only a comment'),
+    st.just('# c1\n# c2\n'),
+    # empty containers
+    st.just('a = []'),
+    st.just('a = {}'),
+    st.just('[t]'),
+    st.just('[[a]]'),
+    st.just('a = [[]]'),
+    st.just('a = {b = {}}'),
+    st.just('"" = 1'),
+    # extreme numbers
+    st.just('a = 007'),
+    st.just('a = 1.'),
+    st.just('a = .5'),
+    st.just('a = 1e309'),
+    st.just('a = -1e309'),
+    st.just('a = 99999999999999999999999999999999999999'),
+    st.just('a = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'),
+    st.just('a = 1_000_000'),
+    st.just('a = inf'),
+    st.just('a = nan'),
+    st.just('a = -inf'),
+    # calendar-invalid date
+    st.just('a = 1979-02-30'),
+    st.just('a = 9999-99-99'),
+    # escapes / non-ASCII
+    st.just('a = "\\u0000"'),
+    st.just('a = "\\u00e9"'),
+    st.just('a = "\\U0001F600"'),
+    st.just('a = "caf\u00e9"'),
+    st.just('a = "tab\there"'),
+    st.just('a = "raw\x01ctrl"'),
+    st.just('# comment with \x01 control'),
+    # CRLF / tabs
+    st.just('a = 1\r\nb = 2\r\n'),
+    st.just('\ta = 1\n'),
+    # long key
+    st.just('a' * 10000 + ' = 1'),
+    # super-table after sub-table
+    st.just('[a.b]\nx = 1\n[a]\ny = 2'),
+    # dotted keys
+    st.just('a.b.c = 1'),
+    st.just('"a b".c = 1'),
+    # multiline strings
+    st.just('a = """line1\nline2"""'),
+    st.just("a = '''line1\nline2'''"),
+    # no trailing newline
+    st.just('a = 1'),
+)
+
+# ---------------------------------------------------------------------------
+# Final strategy
+# ---------------------------------------------------------------------------
+
+strategy = st.one_of(
+    _document,
+    _edge_documents,
+    _malformed,
+    _deep_nested.map(lambda s: 'a = ' + s),
+    _deep_inline.map(lambda s: 'a = ' + s),
+    _line,
+    _value,
+)

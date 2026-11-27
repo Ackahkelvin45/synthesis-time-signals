@@ -1,0 +1,123 @@
+{
+  "mode": "deepseek-chat",
+  "validate_acceptance": 0.7666666666666666,
+  "summary": {
+    "outcomes": {
+      "valid": 140,
+      "reject": 210
+    },
+    "acceptance_rate": 0.4,
+    "max_nesting_depth": 1626,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "COMMENT",
+      "DEC_INT",
+      "HEX_INT",
+      "INF",
+      "LITERAL_STRING",
+      "LOCAL_DATE",
+      "LOCAL_TIME",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "bool_",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "FLOAT",
+      "NAN",
+      "OCT_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME"
+    ],
+    "cap_distance_mass": 0.007,
+    "novelty": 34,
+    "divergences": 37,
+    "divergence_examples": [
+      "b'#\\xf0\\xaf\\x88\\xb2\\xf1\\xbc\\xa6\\x98Y\\xc2\\x8b\\xc2\\xad\\xc3\\xbeV\\xf3\\x92\\xbd\\xa2~\\x11EU\\xc2\\x80\\xc2\\x8b\\xc3\\x9a\\xc3\\xa2\\xc3\\xbc|\\xc3\\x9e\\t\\n[4QRm3CStz]\\n'",
+      "b'#\\xf0\\xaf\\x88\\xb2\\xf1\\xbc\\xa6\\x98Y\\xc2\\x8b\\xc2\\xad\\xc3\\xbeV\\xf3\\x92\\xbd\\xa2~\\x11EU\\xc2\\x80\\xc2\\x8b\\xc3\\x9a\\xc3\\xa2\\xc3\\xbc|\\xc3\\x9e\\t\\n[4QCm3CStz]\\n'",
+      "b'#\\xf0\\xaf\\x88\\xb2\\xf1\\xbc\\xa6\\x98Y\\xc2\\x8b\\xc2\\xad\\xc3\\xbeV\\xf3\\x92\\xbd\\xa2~\\x11EU\\xc2\\x80\\xc2\\x8b\\xc3\\x9a\\xc3\\xa2\\xc3\\xbc|\\xc3\\x9e\\t\\n[4QC33CStz]\\n'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expect hex char",
+        61
+      ],
+      [
+        "line 2: expect hex char",
+        22
+      ],
+      [
+        "line 1: invalid char U+007f",
+        20
+      ],
+      [
+        "line 1: invalid char U+0001",
+        17
+      ],
+      [
+        "line 3: invalid char U+007f",
+        10
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 209.14,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 209.14
+}
