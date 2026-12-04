@@ -10,6 +10,14 @@ Unit: replicate pair on a shared draft. Statistic: mean over parson, tomlc99, cj
 | H2 | proxy summary minus no feedback | 30 | +0.49 [-2.60, +5.55] | [-2.39, +4.97] | +5.65 (3/7/0) | -3.73 (1/9/0) | -0.44 (3/7/0) | 0.5001 | 1.0000 | not supported |
 | H3 | coverage numbers minus no feedback | 30 | -1.12 [-8.54, +5.77] | [-7.67, +5.06] | +0.67 (6/4/0) | -5.64 (4/6/0) | +1.61 (7/3/0) | 0.4812 | 1.0000 | not supported (equivalence within ±2.0) |
 
+## Secondary (not pre-registered): pairs with neither final collapsed
+
+| hypothesis | contrast | pairs | pooled mean [95% CI] | parson | tomlc99 | cjson | two-sided p |
+|---|---|---|---|---|---|---|---|
+| H1 | numbers and names minus numbers | 28 | -2.55 [-3.60, -1.45] | -1.07 (2/6/1) | -4.29 (2/7/0) | -2.30 (2/8/0) | 0.0003 |
+| H2 | proxy summary minus no feedback | 29 | -1.82 [-2.87, -0.80] | -1.29 (2/7/0) | -3.73 (1/9/0) | -0.44 (3/7/0) | 0.0033 |
+| H3 | coverage numbers minus no feedback | 27 | +1.17 [+0.11, +2.24] | +1.32 (5/3/0) | +0.58 (4/5/0) | +1.61 (7/3/0) | 0.0460 |
+
 ## Bridge (secondary): current backend B5 against September A5, unpaired
 
 | target | what | September A5 mean (n) | B5 mean (n) | B5 minus A5 [95% CI] | A12 (B5 vs A5) |

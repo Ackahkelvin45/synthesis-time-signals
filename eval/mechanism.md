@@ -50,3 +50,23 @@ A5 replicates with any gate event: 7/30; iteration-1 gated: 4/30; collapsed: 0.
 ## Cross-arm collapse rate
 
 C2 4/30 vs A5 0/30; Fisher exact two-sided p = 0.1124.
+
+## T3. Edits that broke a working generator, by arm group
+
+Denominator: refinements whose previous iteration passed every guard (so the edit started from a working generator). Numerator: those whose own iteration did not, split by how it failed. Steered = C2, C3s, C3n; no steering = A5.
+
+| arm group | replicates | refinements from a working generator | broke it | build rejected | mid-run error | gated |
+|---|---|---|---|---|---|---|
+| steered (C2, C3s, C3n) | 120 | 404 | 18 | 14 | 2 | 2 |
+| no steering (A5) | 40 | 151 | 5 | 3 | 0 | 2 |
+
+## T4. Iteration-1 outcome by arm group
+
+One row per replicate, classified by its iteration-1 guard outcome. The gate and a build rejection are distinguished: a rejected draft never reached the gate. Fisher exact two-sided on gated vs not gated.
+
+| arm group | replicates | ok | gated | build rejected | mid-run error |
+|---|---|---|---|---|---|
+| steered (C2, C3s, C3n) | 120 | 85 | 14 | 19 | 2 |
+| no steering (A5) | 40 | 35 | 0 | 5 | 0 |
+
+First drafts that failed the gate: steered 14/120 vs no steering 0/40; Fisher exact two-sided p = 0.0219 (uncorrected; one of several post hoc tests).

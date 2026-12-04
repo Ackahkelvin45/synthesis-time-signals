@@ -24,23 +24,23 @@ Primary outcome `auc_branch_reach` (10^4 inputs x 20 fresh draw seeds per replic
 
 ### Confirmatory family
 
-- H1: C2 vs A5: Δmean (C2 − A5) = -12.73; A12 = 0.36 [0.14, 0.63] → practical, favouring A5; permutation p = 0.2375; n = 10 vs 10; Holm-adjusted p = 0.7126
-- H2s: C3s vs C2: Δmean (C3s − C2) = -2.11; A12 = 0.36 [0.11, 0.62] → practical, favouring C2; permutation p = 0.6714; n = 10 vs 10; Holm-adjusted p = 1.0000
-- H2n: C3n vs C2: Δmean (C3n − C2) = +3.94; A12 = 0.36 [0.12, 0.63] → practical, favouring C2; permutation p = 0.9637; n = 10 vs 10; Holm-adjusted p = 1.0000
+- H1: C2 vs A5: Δmean (C2 − A5) = -12.73 [-31.00, +0.92] (descriptive bootstrap); A12 = 0.36 [0.14, 0.63] → practical, favouring A5; permutation p = 0.2375; n = 10 vs 10; Holm-adjusted p = 0.7126
+- H2s: C3s vs C2: Δmean (C3s − C2) = -2.11 [-25.10, +19.25] (descriptive bootstrap); A12 = 0.36 [0.11, 0.62] → practical, favouring C2; permutation p = 0.6714; n = 10 vs 10; Holm-adjusted p = 1.0000
+- H2n: C3n vs C2: Δmean (C3n − C2) = +3.94 [-15.42, +23.66] (descriptive bootstrap); A12 = 0.36 [0.12, 0.63] → practical, favouring C2; permutation p = 0.9637; n = 10 vs 10; Holm-adjusted p = 1.0000
 
 ### Follow-up: C2R (repair by re-seed)
 
-- C2R vs C2: Δmean (C2R − C2) = +12.98; A12 = 0.58 [0.32, 0.83] → small, favouring C2R; permutation p = 0.1936; n = 10 vs 10
-- C2R vs A5: Δmean (C2R − A5) = +0.25; A12 = 0.46 [0.20, 0.74] → negligible; permutation p = 0.8688; n = 10 vs 10
+- C2R vs C2: Δmean (C2R − C2) = +12.98 [-0.49, +31.51] (descriptive bootstrap); A12 = 0.58 [0.32, 0.83] → small, favouring C2R; permutation p = 0.1936; n = 10 vs 10
+- C2R vs A5: Δmean (C2R − A5) = +0.25 [-2.04, +2.93] (descriptive bootstrap); A12 = 0.46 [0.20, 0.74] → negligible; permutation p = 0.8688; n = 10 vs 10
 
 ### Exploratory contrasts
 
 - C2 vs A5, healthy only (exploratory): 63.7 (n 8) vs 63.7 (n 10); A12 = 0.45 [0.19, 0.72] → negligible; p = 0.9973
 - C3s vs C2, healthy only (exploratory): 61.1 (n 8) vs 63.7 (n 8); A12 = 0.28 [0.05, 0.56] → practical, favouring C2; p = 0.1978
 - C3n vs C2, healthy only (exploratory): 61.0 (n 9) vs 63.7 (n 8); A12 = 0.24 [0.04, 0.50] → practical, favouring C2; p = 0.0991
-- C3s vs A5 (context): Δmean (C3s − A5) = -14.84; A12 = 0.25 [0.05, 0.50] → practical, favouring A5; permutation p = 0.0555; n = 10 vs 10
-- C3n vs A5 (context): Δmean (C3n − A5) = -8.79; A12 = 0.23 [0.04, 0.48] → practical, favouring A5; permutation p = 0.0702; n = 10 vs 10
-- C3n vs C3s (context): Δmean (C3n − C3s) = +6.05; A12 = 0.53 [0.27, 0.79] → negligible; permutation p = 0.6128; n = 10 vs 10
+- C3s vs A5 (context): Δmean (C3s − A5) = -14.84 [-32.17, -1.19] (descriptive bootstrap); A12 = 0.25 [0.05, 0.50] → practical, favouring A5; permutation p = 0.0555; n = 10 vs 10
+- C3n vs A5 (context): Δmean (C3n − A5) = -8.79 [-21.97, -0.31] (descriptive bootstrap); A12 = 0.23 [0.04, 0.48] → practical, favouring A5; permutation p = 0.0702; n = 10 vs 10
+- C3n vs C3s (context): Δmean (C3n − C3s) = +6.05 [-12.89, +25.26] (descriptive bootstrap); A12 = 0.53 [0.27, 0.79] → negligible; permutation p = 0.6128; n = 10 vs 10
 
 ### Data integrity
 
@@ -102,27 +102,27 @@ Primary outcome `auc_branch_reach` (10^4 inputs x 20 fresh draw seeds per replic
 
 ### Confirmatory family
 
-- H1: C2 vs A5: Δmean (C2 − A5) = -5.46; A12 = 0.59 [0.32, 0.84] → small, favouring C2; permutation p = 0.8972; n = 10 vs 10; Holm-adjusted p = 1.0000
-- H2s: C3s vs C2: Δmean (C3s − C2) = +8.25; A12 = 0.76 [0.52, 0.96] → practical, favouring C3s; permutation p = 0.0441; n = 10 vs 10; Holm-adjusted p = 0.1324
-- H2n: C3n vs C2: Δmean (C3n − C2) = +5.09; A12 = 0.33 [0.09, 0.59] → practical, favouring C2; permutation p = 0.9562; n = 10 vs 10; Holm-adjusted p = 1.0000
+- H1: C2 vs A5: Δmean (C2 − A5) = -5.46 [-19.79, +2.65] (descriptive bootstrap); A12 = 0.59 [0.32, 0.84] → small, favouring C2; permutation p = 0.8972; n = 10 vs 10; Holm-adjusted p = 1.0000
+- H2s: C3s vs C2: Δmean (C3s − C2) = +8.25 [+0.36, +22.40] (descriptive bootstrap); A12 = 0.76 [0.52, 0.96] → practical, favouring C3s; permutation p = 0.0441; n = 10 vs 10; Holm-adjusted p = 0.1324
+- H2n: C3n vs C2: Δmean (C3n − C2) = +5.09 [-2.89, +19.23] (descriptive bootstrap); A12 = 0.33 [0.09, 0.59] → practical, favouring C2; permutation p = 0.9562; n = 10 vs 10; Holm-adjusted p = 1.0000
 
 ### RQ5: the three-way under the second model (gpt-5-mini; exploratory, outside the family)
 
-- M2 H1, M2C2 vs M2A5: Δmean (M2C2 − M2A5) = +2.77; A12 = 0.79 [0.56, 0.96] → practical, favouring M2C2; permutation p = 0.0222; n = 10 vs 10
-- M2 H2s, M2C3s vs M2C2: Δmean (M2C3s − M2C2) = -0.92; A12 = 0.35 [0.12, 0.61] → practical, favouring M2C2; permutation p = 0.2162; n = 10 vs 10
-- M2C3s vs M2A5 (context): Δmean (M2C3s − M2A5) = +1.85; A12 = 0.69 [0.42, 0.91] → practical, favouring M2C3s; permutation p = 0.1033; n = 10 vs 10
-- cross-model, same arm: C2 vs M2C2: Δmean (C2 − M2C2) = -2.05; A12 = 0.87 [0.65, 1.00] → practical, favouring C2; permutation p = 1.0000; n = 10 vs 10
-- cross-model, same arm: A5 vs M2A5: Δmean (A5 − M2A5) = +6.18; A12 = 0.97 [0.88, 1.00] → practical, favouring A5; permutation p = 0.0001; n = 10 vs 10
-- cross-model, same arm: C3s vs M2C3s: Δmean (C3s − M2C3s) = +7.12; A12 = 1.00 [1.00, 1.00] → practical, favouring C3s; permutation p = 0.0000; n = 10 vs 10
+- M2 H1, M2C2 vs M2A5: Δmean (M2C2 − M2A5) = +2.77 [+0.75, +4.78] (descriptive bootstrap); A12 = 0.79 [0.56, 0.96] → practical, favouring M2C2; permutation p = 0.0222; n = 10 vs 10
+- M2 H2s, M2C3s vs M2C2: Δmean (M2C3s − M2C2) = -0.92 [-2.25, +0.38] (descriptive bootstrap); A12 = 0.35 [0.12, 0.61] → practical, favouring M2C2; permutation p = 0.2162; n = 10 vs 10
+- M2C3s vs M2A5 (context): Δmean (M2C3s − M2A5) = +1.85 [-0.16, +3.81] (descriptive bootstrap); A12 = 0.69 [0.42, 0.91] → practical, favouring M2C3s; permutation p = 0.1033; n = 10 vs 10
+- cross-model, same arm: C2 vs M2C2: Δmean (C2 − M2C2) = -2.05 [-16.24, +5.87] (descriptive bootstrap); A12 = 0.87 [0.65, 1.00] → practical, favouring C2; permutation p = 1.0000; n = 10 vs 10
+- cross-model, same arm: A5 vs M2A5: Δmean (A5 − M2A5) = +6.18 [+3.92, +8.43] (descriptive bootstrap); A12 = 0.97 [0.88, 1.00] → practical, favouring A5; permutation p = 0.0001; n = 10 vs 10
+- cross-model, same arm: C3s vs M2C3s: Δmean (C3s − M2C3s) = +7.12 [+5.90, +8.37] (descriptive bootstrap); A12 = 1.00 [1.00, 1.00] → practical, favouring C3s; permutation p = 0.0000; n = 10 vs 10
 
 ### Exploratory contrasts
 
 - C2 vs A5, healthy only (exploratory): 67.7 (n 9) vs 66.3 (n 10); A12 = 0.66 [0.38, 0.89] → practical, favouring C2; p = 0.2134
 - C3s vs C2, healthy only (exploratory): 69.1 (n 10) vs 67.7 (n 9); A12 = 0.73 [0.47, 0.94] → practical, favouring C3s; p = 0.0894
 - C3n vs C2, healthy only (exploratory): 66.0 (n 10) vs 67.7 (n 9); A12 = 0.26 [0.04, 0.50] → practical, favouring C2; p = 0.0821
-- C3s vs A5 (context): Δmean (C3s − A5) = +2.79; A12 = 0.87 [0.68, 1.00] → practical, favouring C3s; permutation p = 0.0038; n = 10 vs 10
-- C3n vs A5 (context): Δmean (C3n − A5) = -0.37; A12 = 0.39 [0.14, 0.66] → small, favouring A5; permutation p = 0.6855; n = 10 vs 10
-- C3n vs C3s (context): Δmean (C3n − C3s) = -3.16; A12 = 0.09 [0.00, 0.26] → practical, favouring C3s; permutation p = 0.0012; n = 10 vs 10
+- C3s vs A5 (context): Δmean (C3s − A5) = +2.79 [+1.23, +4.37] (descriptive bootstrap); A12 = 0.87 [0.68, 1.00] → practical, favouring C3s; permutation p = 0.0038; n = 10 vs 10
+- C3n vs A5 (context): Δmean (C3n − A5) = -0.37 [-2.01, +1.35] (descriptive bootstrap); A12 = 0.39 [0.14, 0.66] → small, favouring A5; permutation p = 0.6855; n = 10 vs 10
+- C3n vs C3s (context): Δmean (C3n − C3s) = -3.16 [-4.53, -1.76] (descriptive bootstrap); A12 = 0.09 [0.00, 0.26] → practical, favouring C3s; permutation p = 0.0012; n = 10 vs 10
 
 ### Data integrity
 
@@ -198,32 +198,32 @@ Primary outcome `auc_branch_reach` (10^4 inputs x 20 fresh draw seeds per replic
 
 ### Confirmatory family
 
-- H1: C2 vs A5: Δmean (C2 − A5) = -7.25; A12 = 0.39 [0.14, 0.66] → small, favouring A5; permutation p = 0.2881; n = 10 vs 10; Holm-adjusted p = 0.8643
-- H2s: C3s vs C2: Δmean (C3s − C2) = +2.20; A12 = 0.60 [0.35, 0.86] → small, favouring C3s; permutation p = 0.6468; n = 10 vs 10; Holm-adjusted p = 1.0000
-- H2n: C3n vs C2: Δmean (C3n − C2) = +4.46; A12 = 0.47 [0.21, 0.74] → negligible; permutation p = 0.7106; n = 10 vs 10; Holm-adjusted p = 1.0000
+- H1: C2 vs A5: Δmean (C2 − A5) = -7.25 [-20.48, +1.90] (descriptive bootstrap); A12 = 0.39 [0.14, 0.66] → small, favouring A5; permutation p = 0.2881; n = 10 vs 10; Holm-adjusted p = 0.8643
+- H2s: C3s vs C2: Δmean (C3s − C2) = +2.20 [-13.73, +18.87] (descriptive bootstrap); A12 = 0.60 [0.35, 0.86] → small, favouring C3s; permutation p = 0.6468; n = 10 vs 10; Holm-adjusted p = 1.0000
+- H2n: C3n vs C2: Δmean (C3n − C2) = +4.46 [-4.61, +18.09] (descriptive bootstrap); A12 = 0.47 [0.21, 0.74] → negligible; permutation p = 0.7106; n = 10 vs 10; Holm-adjusted p = 1.0000
 
 ### Follow-up: C2R (repair by re-seed)
 
-- C2R vs C2: Δmean (C2R − C2) = +6.37; A12 = 0.54 [0.28, 0.81] → negligible; permutation p = 0.4140; n = 10 vs 10
-- C2R vs A5: Δmean (C2R − A5) = -0.87; A12 = 0.40 [0.15, 0.68] → small, favouring A5; permutation p = 0.6471; n = 10 vs 10
+- C2R vs C2: Δmean (C2R − C2) = +6.37 [-2.22, +19.40] (descriptive bootstrap); A12 = 0.54 [0.28, 0.81] → negligible; permutation p = 0.4140; n = 10 vs 10
+- C2R vs A5: Δmean (C2R − A5) = -0.87 [-4.17, +2.78] (descriptive bootstrap); A12 = 0.40 [0.15, 0.68] → small, favouring A5; permutation p = 0.6471; n = 10 vs 10
 
 ### RQ5: the three-way under the second model (gpt-5-mini; exploratory, outside the family)
 
-- M2 H1, M2C2 vs M2A5: Δmean (M2C2 − M2A5) = -0.73; A12 = 0.46 [0.20, 0.74] → negligible; permutation p = 0.7404; n = 10 vs 10
-- M2 H2s, M2C3s vs M2C2: Δmean (M2C3s − M2C2) = -12.97; A12 = 0.39 [0.14, 0.66] → small, favouring M2C2; permutation p = 0.1428; n = 10 vs 10
-- M2C3s vs M2A5 (context): Δmean (M2C3s − M2A5) = -13.70; A12 = 0.41 [0.16, 0.68] → small, favouring M2A5; permutation p = 0.1222; n = 10 vs 10
-- cross-model, same arm: C2 vs M2C2: Δmean (C2 − M2C2) = +1.16; A12 = 0.76 [0.50, 0.97] → practical, favouring C2; permutation p = 0.9512; n = 10 vs 10
-- cross-model, same arm: A5 vs M2A5: Δmean (A5 − M2A5) = +7.68; A12 = 0.85 [0.65, 0.98] → practical, favouring A5; permutation p = 0.0050; n = 10 vs 10
-- cross-model, same arm: C3s vs M2C3s: Δmean (C3s − M2C3s) = +16.33; A12 = 0.84 [0.62, 1.00] → practical, favouring C3s; permutation p = 0.1028; n = 10 vs 10
+- M2 H1, M2C2 vs M2A5: Δmean (M2C2 − M2A5) = -0.73 [-5.03, +3.21] (descriptive bootstrap); A12 = 0.46 [0.20, 0.74] → negligible; permutation p = 0.7404; n = 10 vs 10
+- M2 H2s, M2C3s vs M2C2: Δmean (M2C3s − M2C2) = -12.97 [-28.13, -0.04] (descriptive bootstrap); A12 = 0.39 [0.14, 0.66] → small, favouring M2C2; permutation p = 0.1428; n = 10 vs 10
+- M2C3s vs M2A5 (context): Δmean (M2C3s − M2A5) = -13.70 [-29.26, -0.32] (descriptive bootstrap); A12 = 0.41 [0.16, 0.68] → small, favouring M2A5; permutation p = 0.1222; n = 10 vs 10
+- cross-model, same arm: C2 vs M2C2: Δmean (C2 − M2C2) = +1.16 [-11.98, +10.17] (descriptive bootstrap); A12 = 0.76 [0.50, 0.97] → practical, favouring C2; permutation p = 0.9512; n = 10 vs 10
+- cross-model, same arm: A5 vs M2A5: Δmean (A5 − M2A5) = +7.68 [+3.25, +11.62] (descriptive bootstrap); A12 = 0.85 [0.65, 0.98] → practical, favouring A5; permutation p = 0.0050; n = 10 vs 10
+- cross-model, same arm: C3s vs M2C3s: Δmean (C3s − M2C3s) = +16.33 [-1.57, +34.18] (descriptive bootstrap); A12 = 0.84 [0.62, 1.00] → practical, favouring C3s; permutation p = 0.1028; n = 10 vs 10
 
 ### Exploratory contrasts
 
 - C2 vs A5, healthy only (exploratory): 58.8 (n 9) vs 60.2 (n 10); A12 = 0.43 [0.16, 0.71] → small, favouring A5; p = 0.5782
 - C3s vs C2, healthy only (exploratory): 61.2 (n 9) vs 58.8 (n 9); A12 = 0.63 [0.36, 0.89] → small, favouring C3s; p = 0.3277
 - C3n vs C2, healthy only (exploratory): 57.4 (n 10) vs 58.8 (n 9); A12 = 0.41 [0.16, 0.70] → small, favouring C2; p = 0.5780
-- C3s vs A5 (context): Δmean (C3s − A5) = -5.05; A12 = 0.49 [0.23, 0.76] → negligible; permutation p = 0.6967; n = 10 vs 10
-- C3n vs A5 (context): Δmean (C3n − A5) = -2.79; A12 = 0.35 [0.12, 0.62] → practical, favouring A5; permutation p = 0.2289; n = 10 vs 10
-- C3n vs C3s (context): Δmean (C3n − C3s) = +2.26; A12 = 0.36 [0.13, 0.64] → practical, favouring C3s; permutation p = 0.9548; n = 10 vs 10
+- C3s vs A5 (context): Δmean (C3s − A5) = -5.05 [-18.90, +3.92] (descriptive bootstrap); A12 = 0.49 [0.23, 0.76] → negligible; permutation p = 0.6967; n = 10 vs 10
+- C3n vs A5 (context): Δmean (C3n − A5) = -2.79 [-6.97, +1.41] (descriptive bootstrap); A12 = 0.35 [0.12, 0.62] → practical, favouring A5; permutation p = 0.2289; n = 10 vs 10
+- C3n vs C3s (context): Δmean (C3n − C3s) = +2.26 [-6.78, +15.83] (descriptive bootstrap); A12 = 0.36 [0.13, 0.64] → practical, favouring C3s; permutation p = 0.9548; n = 10 vs 10
 
 ### Data integrity
 
@@ -292,18 +292,18 @@ Primary outcome `auc_branch_reach` (10^4 inputs x 20 fresh draw seeds per replic
 
 ### Confirmatory family
 
-- H1: C2 vs A5: Δmean (C2 − A5) = -8.49; A12 = 0.25 [0.06, 0.49] → practical, favouring A5; permutation p = 0.0455; n = 10 vs 10; Holm-adjusted p = 0.1366
-- H2s: C3s vs C2: Δmean (C3s − C2) = +2.44; A12 = 0.78 [0.52, 0.98] → practical, favouring C3s; permutation p = 0.4856; n = 10 vs 10; Holm-adjusted p = 0.9712
-- H2n: C3n vs C2: Δmean (C3n − C2) = +4.80; A12 = 0.54 [0.28, 0.80] → negligible; permutation p = 0.7358; n = 10 vs 10; Holm-adjusted p = 0.9712
+- H1: C2 vs A5: Δmean (C2 − A5) = -8.49 [-23.04, -0.30] (descriptive bootstrap); A12 = 0.25 [0.06, 0.49] → practical, favouring A5; permutation p = 0.0455; n = 10 vs 10; Holm-adjusted p = 0.1366
+- H2s: C3s vs C2: Δmean (C3s − C2) = +2.44 [-18.19, +22.62] (descriptive bootstrap); A12 = 0.78 [0.52, 0.98] → practical, favouring C3s; permutation p = 0.4856; n = 10 vs 10; Holm-adjusted p = 0.9712
+- H2n: C3n vs C2: Δmean (C3n − C2) = +4.80 [-5.40, +20.19] (descriptive bootstrap); A12 = 0.54 [0.28, 0.80] → negligible; permutation p = 0.7358; n = 10 vs 10; Holm-adjusted p = 0.9712
 
 ### Exploratory contrasts
 
 - C2 vs A5, healthy only (exploratory): 68.7 (n 9) vs 70.3 (n 10); A12 = 0.28 [0.07, 0.53] → practical, favouring A5; p = 0.0923
 - C3s vs C2, healthy only (exploratory): 71.4 (n 9) vs 68.7 (n 9); A12 = 0.84 [0.60, 1.00] → practical, favouring C3s; p = 0.0168
 - C3n vs C2, healthy only (exploratory): 66.6 (n 10) vs 68.7 (n 9); A12 = 0.49 [0.22, 0.77] → negligible; p = 0.5351
-- C3s vs A5 (context): Δmean (C3s − A5) = -6.05; A12 = 0.62 [0.35, 0.88] → small, favouring C3s; permutation p = 0.8314; n = 10 vs 10
-- C3n vs A5 (context): Δmean (C3n − A5) = -3.69; A12 = 0.31 [0.09, 0.58] → practical, favouring A5; permutation p = 0.1007; n = 10 vs 10
-- C3n vs C3s (context): Δmean (C3n − C3s) = +2.36; A12 = 0.28 [0.04, 0.54] → practical, favouring C3s; permutation p = 0.9866; n = 10 vs 10
+- C3s vs A5 (context): Δmean (C3s − A5) = -6.05 [-21.12, +2.58] (descriptive bootstrap); A12 = 0.62 [0.35, 0.88] → small, favouring C3s; permutation p = 0.8314; n = 10 vs 10
+- C3n vs A5 (context): Δmean (C3n − A5) = -3.69 [-8.63, +0.09] (descriptive bootstrap); A12 = 0.31 [0.09, 0.58] → practical, favouring A5; permutation p = 0.1007; n = 10 vs 10
+- C3n vs C3s (context): Δmean (C3n − C3s) = +2.36 [-8.46, +18.19] (descriptive bootstrap); A12 = 0.28 [0.04, 0.54] → practical, favouring C3s; permutation p = 0.9866; n = 10 vs 10
 
 ### Data integrity
 
