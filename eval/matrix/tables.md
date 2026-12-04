@@ -70,7 +70,7 @@ Primary outcome at 10^4 inputs, draw seeds 0..19. Fixed generators: mean over th
 
 ## T5. Which refinement instruction the loop issued, iterations 2 to 5, per target and arm
 
-Counts over ten replicates x four refinements = 40 per cell, read from each run's evolution log. crash = "mutate structurally around the crashing input" (issued whenever the previous iteration saw a new crash signature, in every arm); signal = the arm's own edit (C2: add or up-weight a production, generate deeper, broaden, fix a feature; C3s: increase branch coverage; C3n: cover function F); improve = "make it a better fuzzer" (A5's only edit); revert = roll back the last edit; repair = the previous iteration was gated or its build was rejected, so the next prompt is a repair or a re-seed, not a refinement.
+Counts over ten replicates x four refinements = 40 per cell, read from each run's evolution log. crash = "mutate structurally around the crashing input" (issued in the steered arms whenever the previous iteration's run produced any crash, new signature or not); signal = the arm's own edit (C2: add or up-weight a production, generate deeper, broaden, fix a feature; C3s: increase branch coverage; C3n: cover function F); improve = "make it a better fuzzer" (A5's only edit); revert = roll back the last edit; repair = the previous iteration was gated or its build was rejected, so the next prompt is a repair or a re-seed, not a refinement.
 
 | target | arm | crash | signal | improve | revert | repair |
 |-----------|--------------------|-----|------|-------|------|------|
