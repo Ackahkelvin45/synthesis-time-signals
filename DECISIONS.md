@@ -1435,3 +1435,26 @@ invocations was found. The campaign was therefore run directly with the
 same argv and the full 30-minute budget and its row appended; this is
 disclosed here rather than hidden in a rerun count. The scheduler's other
 212 rows had passing controls.
+
+## Correction note (2026-12-04): two statements above that the loop logs contradict
+
+Found while checking the paper's threats section against the batch logs.
+Neither entry is edited in place; both are left as written so the record of
+what was believed at the time stays intact.
+
+- D25 states that the 2026-09-12 DNS outage "failed eight runs at the first
+  API call (no spend)". runs/_batches/stage1a/loop.log, segment
+  "=== 2026-09-12T14:13:42Z json-parser C2-rep7", shows that attempt
+  completing iteration 1 (strategy rejected), running iteration 2 to a score
+  with a crash triaged, and only then failing on the resolver. That attempt
+  made paid calls.
+- D30 states that day2-cjson's 93 failed attempts included "none of which
+  spent tokens". runs/_batches/day2-cjson/loop.log, segment
+  "=== 2026-09-14T11:50:57Z cjson C3n-rep3", shows that attempt completing
+  iteration 1 before failing on the resolver.
+- Across all batches, 24 of the 1 340 failing log segments certainly
+  completed at least one paid iteration before failing. Partial run
+  directories are deleted under the pre-specified rule, so their token
+  records are gone and the spend is not recoverable; `served_models` is empty
+  on every failed manifest row by construction and cannot stand in for it.
+- The paper's threats section is corrected to state this.
