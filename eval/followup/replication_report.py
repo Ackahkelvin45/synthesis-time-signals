@@ -32,6 +32,7 @@ EXPLORATORY = [("R4", "R3", "numbers, names and source minus numbers and names")
 
 def load(paths, alias):
     v = defaultdict(lambda: defaultdict(dict))  # (target, arm, rep, what) -> seed -> value
+    errs = defaultdict(int)                     # (target, arm, rep, what) -> errored cells
     for src in paths:
         for line in Path(src).read_text().splitlines():
             if not line.strip(): continue
@@ -39,7 +40,24 @@ def load(paths, alias):
             if not pr: continue
             arm, k, what = pr; arm = alias.get(arm, arm)
             v[(r["target"], arm, k, what)][r["seed"]] = 0.0 if "error" in r else r["auc_branch_reach"]
-    return v
+            if "error" in r: errs[(r["target"], arm, k, what)] += 1
+    return v, errs
+
+
+def final_collapsed(errs, t, arm, k):
+    """A final is collapsed when any of its 20 measured cells errors; it scores 0."""
+    return errs.get((t, arm, k, "final"), 0) > 0
+
+
+def diffs_nocollapse(v, errs, x, y):
+    """Paired differences over pairs in which neither arm's final collapsed."""
+    out = {}
+    for t in TARGETS:
+        ks = [k for k in range(1, 11)
+              if rep_value(v, t, x, k) is not None and rep_value(v, t, y, k) is not None
+              and not final_collapsed(errs, t, x, k) and not final_collapsed(errs, t, y, k)]
+        out[t] = [rep_value(v, t, x, k) - rep_value(v, t, y, k) for k in ks]
+    return out
 
 
 def rep_value(v, t, arm, k, what="final"):
@@ -85,7 +103,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--inputs", nargs="+", required=True)
     ap.add_argument("--alias", default="", help="code check only, e.g. SF0=R0,SF1=R1")
     a = ap.parse_args(); alias = dict(x.split("=") for x in a.alias.split(",") if x)
-    v = load(a.inputs, alias)
+    v, errs = load(a.inputs, alias)
     print("# Pre-registered replication: results\n")
     if alias: print(f"**CODE CHECK ON ALIASED DATA ({a.alias}); not the replication.**\n")
     print(f"Unit: replicate pair on a shared draft. Statistic: mean over {', '.join(TARGETS)} of the per-target mean paired difference, coverage points. "
@@ -107,6 +125,16 @@ def main():
         lo, hi = boot(d); l9, h9 = boot(d, 0.90)
         dec = ("supported" if q < ALPHA else "not supported") + (f" (equivalence within ±{MARGIN})" if h == "H3" else "")
         print(f"| {h} | {label} | {sum(map(len, d.values()))} | {stat(d):+.2f} [{lo:+.2f}, {hi:+.2f}] | [{l9:+.2f}, {h9:+.2f}] | {fmt(d)} | {p:.4f} | {q:.4f} | {dec} |")
+    print("\n## Secondary (not pre-registered): pairs with neither final collapsed\n")
+    print("| hypothesis | contrast | pairs | pooled mean [95% CI] | " + " | ".join(TARGETS) + " | two-sided p |")
+    print("|---|---|---|---|" + "---|" * len(TARGETS) + "---|")
+    for h, x, y, side, label in FAMILY:
+        d = diffs_nocollapse(v, errs, x, y)
+        if not any(d.values()):
+            print(f"| {h} | {label} | 0 | no pairs | " + " | " * len(TARGETS) + " | |"); continue
+        lo, hi = boot(d)
+        p2 = min(1.0, 2 * min(flip_p(d, "less"), flip_p(d, "greater")))
+        print(f"| {h} | {label} | {sum(map(len, d.values()))} | {stat(d):+.2f} [{lo:+.2f}, {hi:+.2f}] | {fmt(d)} | {p2:.4f} |")
     print("\n## Bridge (secondary): current backend B5 against September A5, unpaired\n")
     print("| target | what | September A5 mean (n) | B5 mean (n) | B5 minus A5 [95% CI] | A12 (B5 vs A5) |\n|---|---|---|---|---|---|")
     for t in TARGETS:

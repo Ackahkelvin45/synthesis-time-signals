@@ -201,6 +201,67 @@ def main() -> int:
     L += ["## Cross-arm collapse rate", "",
           f"C2 {a2}/{len(c2)} vs A5 {c2n}/{len(a5)}; Fisher exact two-sided p = {fisher_exact(a2, b2, c2n, d2):.4f}.", ""]
 
+    # T3: did an edit break a generator that was working? All arms, all targets.
+    L += ["## T3. Edits that broke a working generator, by arm group", "",
+          "Denominator: refinements whose previous iteration passed every guard (so the edit "
+          "started from a working generator). Numerator: those whose own iteration did not, "
+          "split by how it failed. Steered = C2, C3s, C3n; no steering = A5.", "",
+          "| arm group | replicates | refinements from a working generator | broke it | build rejected | mid-run error | gated |",
+          "|---|---|---|---|---|---|---|"]
+    for name, arms in (("steered (C2, C3s, C3n)", ("C2", "C3s", "C3n")), ("no steering (A5)", ("A5",))):
+        den = reps = 0
+        kinds = {"rejected": 0, "midrun-error": 0, "gated": 0}
+        for t in ("json-parser", "parson", "tomlc99", "cjson"):
+            for c in arms:
+                for k in range(1, 11):
+                    rd = runs_dir(t) / f"{c}-rep{k}"
+                    ev = rd / "evolution.md"
+                    if not ev.exists():
+                        continue
+                    reps += 1
+                    evo = ev.read_text()
+                    g = [gate_of(d, evo) for d in iter_dirs(rd)]
+                    for i in range(1, len(g)):
+                        if g[i - 1] == "ok":
+                            den += 1
+                            if g[i] != "ok":
+                                kinds[g[i]] = kinds.get(g[i], 0) + 1
+        broke = sum(kinds.values())
+        L.append(f"| {name} | {reps} | {den} | {broke} | {kinds['rejected']} | "
+                 f"{kinds['midrun-error']} | {kinds['gated']} |")
+    L += [""]
+
+    # T4: did the FIRST draft pass the guards? All arms, all targets.
+    L += ["## T4. Iteration-1 outcome by arm group", "",
+          "One row per replicate, classified by its iteration-1 guard outcome. The gate and a "
+          "build rejection are distinguished: a rejected draft never reached the gate. Fisher "
+          "exact two-sided on gated vs not gated.", "",
+          "| arm group | replicates | ok | gated | build rejected | mid-run error |",
+          "|---|---|---|---|---|---|"]
+    g1 = {}
+    for name, arms in (("steered (C2, C3s, C3n)", ("C2", "C3s", "C3n")), ("no steering (A5)", ("A5",))):
+        kinds = {"ok": 0, "gated": 0, "rejected": 0, "midrun-error": 0}
+        reps = 0
+        for t in ("json-parser", "parson", "tomlc99", "cjson"):
+            for c in arms:
+                for k in range(1, 11):
+                    rd = runs_dir(t) / f"{c}-rep{k}"
+                    ev = rd / "evolution.md"
+                    if not ev.exists():
+                        continue
+                    ds = iter_dirs(rd)
+                    if not ds:
+                        continue
+                    reps += 1
+                    kinds[gate_of(ds[0], ev.read_text())] += 1
+        g1[name] = (kinds["gated"], reps)
+        L.append(f"| {name} | {reps} | {kinds['ok']} | {kinds['gated']} | "
+                 f"{kinds['rejected']} | {kinds['midrun-error']} |")
+    (ga, na), (gb, nb) = g1["steered (C2, C3s, C3n)"], g1["no steering (A5)"]
+    L += ["", f"First drafts that failed the gate: steered {ga}/{na} vs no steering {gb}/{nb}; "
+              f"Fisher exact two-sided p = {fisher_exact(ga, na - ga, gb, nb - gb):.4f} "
+              "(uncorrected; one of several post hoc tests).", ""]
+
     out = ROOT / args.out
     out.write_text("\n".join(L))
     print("\n".join(L))

@@ -84,6 +84,20 @@ def bootstrap_a12(a: list[float], b: list[float], iters: int = 5000, seed: int =
     return vals[int(0.025 * iters)], vals[min(iters - 1, int(0.975 * iters))]
 
 
+def bootstrap_mean_diff(a: list[float], b: list[float], iters: int = 5000, seed: int = 0) -> tuple[float, float]:
+    """Percentile bootstrap 95% CI of the difference of means (resampling replicates
+    within groups, as for A12). Descriptive: the frozen plan fixed the permutation
+    test for the mean difference, not an interval on it."""
+    rng = _random.Random(seed)
+    vals = []
+    for _ in range(iters):
+        ra = [rng.choice(a) for _ in a]
+        rb = [rng.choice(b) for _ in b]
+        vals.append(mean(ra) - mean(rb))
+    vals.sort()
+    return vals[int(0.025 * iters)], vals[min(iters - 1, int(0.975 * iters))]
+
+
 def perm_two_sample(a: list[float], b: list[float], iters: int = 20000, seed: int = 0) -> float:
     """Two-sided permutation test on the difference of means (label shuffling)."""
     if not a or not b:

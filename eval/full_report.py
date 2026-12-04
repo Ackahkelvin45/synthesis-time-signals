@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "eval"), str(ROOT / "fuzz")]
 from experiment import ci95, paired_perm_test  # noqa: E402
-from report import a12, bootstrap_a12, perm_two_sample, parse_run_cond, holm  # noqa: E402
+from report import a12, bootstrap_a12, bootstrap_mean_diff, perm_two_sample, parse_run_cond, holm  # noqa: E402
 from cell import runs_dir  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -115,8 +115,10 @@ def compare(d, a, b):
     x, y = [fa[k] for k in sorted(fa)], [fb[k] for k in sorted(fb)]
     eff = a12(x, y)
     lo, hi = bootstrap_a12(x, y)
+    mlo, mhi = bootstrap_mean_diff(x, y)
     p = perm_two_sample(x, y)
-    return (f"Δmean ({a} − {b}) = {st.mean(x) - st.mean(y):+.2f}; A12 = {eff:.2f} [{lo:.2f}, {hi:.2f}] → {band(eff, a, b)}; "
+    return (f"Δmean ({a} − {b}) = {st.mean(x) - st.mean(y):+.2f} [{mlo:+.2f}, {mhi:+.2f}] (descriptive bootstrap); "
+            f"A12 = {eff:.2f} [{lo:.2f}, {hi:.2f}] → {band(eff, a, b)}; "
             f"permutation p = {p:.4f}; n = {len(x)} vs {len(y)}"), p
 
 
