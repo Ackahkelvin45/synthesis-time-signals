@@ -1458,3 +1458,26 @@ what was believed at the time stays intact.
   records are gone and the spend is not recoverable; `served_models` is empty
   on every failed manifest row by construction and cannot stand in for it.
 - The paper's threats section is corrected to state this.
+
+## Correction note (2026-12-05): D21's rationale names a baseline G2Fuzz does not use
+
+D21 justifies the Grammarinator baseline with "ELFuzz and G2Fuzz benchmark
+against Grammarinator on the same ANTLR grammar". That is true of ELFuzz and
+false of G2Fuzz.
+
+- ELFuzz (arXiv 2506.10323v5) does compare against Grammarinator on the
+  ANTLR4 grammars, in its Table 4, alongside ISLa, ISLearn and GLADE.
+- G2Fuzz (arXiv 2501.19282) does not. Its baselines are four AFL++
+  configurations on UNIFUZZ, the FuzzBench fuzzer set, five fuzzers on MAGMA
+  (AFL++, MOPT, AFLFast, LibFuzzer, Entropic), and FormatFuzzer and WEIZZ for
+  the structure-aware comparison. Grammarinator appears only in its
+  reference list, and the paper does not mention ANTLR.
+
+The decision itself stands: ELFuzz alone supports the rationale, and the
+baseline answers the confound D21 names, that "LLM seed vs random text"
+conflates having a grammar with LLM authorship. Only the second name in the
+rationale is wrong.
+
+The paper's related-work section states G2Fuzz's baselines correctly
+("compares against AFL++ configurations and format-aware fuzzers"), so no
+reported result or claim depends on this error; it is confined to this log.
