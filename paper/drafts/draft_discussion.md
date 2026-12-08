@@ -1,0 +1,86 @@
+# Draft: Section 7 Discussion, third draft (2026-09-15), revised to the blueprint. No em-dashes.
+
+**What the heterogeneity says.** Gentoo's thesis is that a generator which
+encodes the target's structure needs little help from the fuzzer that runs
+it (Vikram and Padhye 2026). Seen from below, with a cheap model that never reads the parser, the same thesis appears at synthesis time. The analysis plan listed four possible outcomes and this is the fourth, a result that differs by target. The same policies, in the same loop, with the same model, produced a detectable gain, before correction,
+on one held-out parser (parson, under measured coverage), a gain against
+the proxy by effect size but not by the pre-specified test, and none
+against no steering, on a second (cJSON), nothing on the
+third (tomlc99), and nothing attributable to any signal on the development
+target. A second author model changed the ordering again: on parson
+gpt-5-mini's proxy arm beat no steering and its coverage arm did not beat
+the proxy, the reverse of the first model, while tomlc99 stayed null
+(Section 5.10). That reading has a
+sharp limit on tomlc99, where a mechanical expansion of the same grammar
+beat every LLM condition at the seed and after refinement, so the first
+attempt is most of the result only where the model's first attempt is
+good.
+
+Three readings are consistent with the heterogeneity, and the study
+separates them only partly. The first is headroom. The seed already
+reaches 50 to 70% of reachable branches, and the branches left may need
+inputs a grammar-derived generator does not naturally produce. parson is the one
+target where the oracle found something to do, and 40 of its 144
+functions are parse-reachable; tomlc99, where no signal did anything, has
+the largest reachable region of the four (53 functions), so the count of
+reachable functions does not order the gains. tomlc99's remaining
+branches may lie on paths a TOML grammar does not describe. The second is
+the author: the model failed a guard in 44 of 180 first drafts, and on
+tomlc99 its seeds lose to a mechanical generator, so on that target the
+author rather than the signal may be what binds. The third is the signal's form:
+the scalar helped on parson and the named-function variant did not, which
+suggests the model can act on "do better" with a number attached but not
+on "cover function X" when X is a name whose body it has never seen
+(the direction recurred in Section 5.11 and, among pairs whose finals
+drew, in Section 5.12, but was confirmed under neither frozen plan). The
+second model bears on the second reading and complicates it: it is by effect size
+the weaker author on every arm run, and yet on parson it is the model under which
+the proxy helped, so author quality alone does not say which signal a loop
+can use. A larger budget tests the first reading. For the third, showing the
+function's source, tried in Section 5.12, did not help.
+
+**The proxy is not vindicated.** It never detectably beat no steering on any
+target under the first model, and on cJSON sat detectably below it
+before correction, while beating it on one target under the second (A12 0.79,
+exploratory), so it does not earn its place as a general component. But it is also not the reason refinement fails: on tomlc99 the
+oracle does no better, and on parson the oracle's gain is one to two
+points, so the ceiling the proxy was meant to approximate is itself low. What the proxy arm did have, uniquely, was the empty
+ExceptionGroup repair message; it also holds five of the ten collapses,
+and Section 6 shows both to be properties of the repair path rather than
+of the signal. In the one frozen comparison run under the stated fallback rule, the proxy summary did slightly worse than no feedback, by 0.9 points (Section 5.13); the earlier frozen test of the same direction was reversed by three gate-failed finals (Section 5.12), so a loop like this one has no reason to include it.
+
+**What the prompt did, not the loop.** The generators' clearest advantage over the grammar's own expansion was the bug campaigns, and the follow-up baseline shows why: the prompt asked for near-valid malformed inputs, and a grammar expansion given a one-step truncation mutator reaches every bug any LLM arm reached, and on json-parser's over-reads in a median of 2 to 86 inputs against the arms' 513 to 5 286 (Section 5.6). What a cheap model adds to a grammar is therefore small and nameable, here a habit of emitting cut-off values, and it belongs to the prompt rather than to any round of refinement. Evaluations that set an LLM-written generator against a grammar-only baseline, as ELFuzz and this paper's first version do, should include the cheapest mutation stage that the prompt's wording implies.
+
+**Repair policy as the most promising lead.** Every agentic loop that lets a
+model fix its own code has a repair path, and ours shows a clean,
+replicated failure of the "here is your code, change one thing" pattern:
+the model resubmits its own output, and an explicit error message does not
+stop it. Whether seeing its own code or the one-change rule drives this,
+the design cannot say. Re-seeding with the failure text, which removes
+both, stops the resubmission, and a loop that always re-seeds produced no unusable generator on
+two targets (0 of 20 against 3 of 20, not significant). This is exploratory in the pre-specified sense and the
+collapse-count difference is not established at ten replicates per cell,
+but the three-path table is over 80 replicates, it replicates under the
+oracle arms, and its direction is not subtle. The paths were assigned by the loop's rules rather than at random, so what is shown is stagnation under one path and recovery under another, not yet the cause. Keeping the last working generator, as Sections 5.11 and 5.13 do, ends no loop on a gate-failed generator once any generator works, but it protects the loop, not the measurement: three of the second study's 240 finals passed the gate and failed at 10 000 inputs (Section 5.13). In Section 5.12 the rule was not applied to gate failures, an implementation error, and seven finals failed for that reason. For loop design the implication is that the repair path is the first thing to test, before the signal and before any instrumentation.
+
+**The development target.** Designing the proxy on a parser whose default build crashes on any object with at least one member was a mistake with a benefit: no signal ever acted there, so its rows test nothing about signals, but it shows that an event priority above the signal, crash first, can silently turn every steered condition into one, a confound found only by tabulating the loop's instructions across every replicate (Section 5.1). The same priority exists in every loop that treats a crash as its objective.
+
+**Implications for practice.** For someone who has a grammar and a parser
+binary and wants a generator, the evidence orders the work.
+
+- **Invest in the first draft.** The grammar, the adaptation note and a seed
+  prompt that asks for near-valid malformed inputs fix most of the
+  generator's reach; four refinement rounds rarely changed it by more than
+  two coverage points (Section 5.3).
+- **Try re-seeding before repairing in place.** Repaired in place, the model resubmitted its code; re-seeded from the grammar, it recovered (Section 6, exploratory and not randomised).
+- **Add a synthesis-time signal only where it can pay.** That requires an
+  instrumented build and a first draft that leaves headroom; no signal beat
+  no steering in the pre-specified family after correction (Section 5.2). Twenty first drafts cost less than one refinement campaign of a source-reading agent and, on one of our four targets, would have been better spent on the grammar than on any refinement; under an oracle selection the best of three first drafts beat a random refined final in 10 of 12 held-out cells, an upper bound a real selector would not reach (Section 5.8).
+
+**Implications for research.** For researchers evaluating agentic loops: treat the replicate as the unit and pre-specify the outcome and the correction, since a single run cannot separate a signal from the author's variance; check the loop's event priorities before any signal claim (Section 5.1); and test a signal under more than one author model (Section 5.10).
+
+**What would change the conclusion.** A practical effect that this design
+missed would need to be below about A12 0.9 under the family correction (Section 5.9). A larger
+budget, parsers with more unreached branches, and a stronger author are the three cheapest ways to look for it; a claim that a particular signal helps needs more than one author model before it generalises (Section 5.10). The AFL++ row (Section 5.8) shows that the branches the
+generators leave unreached are reachable, so headroom in the region is
+not what limits them.
