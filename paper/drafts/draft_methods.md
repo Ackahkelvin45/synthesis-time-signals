@@ -22,14 +22,14 @@ marks loop conditions and A ablations; A5 is the only ablation run.
 
 ![The refinement loop. Every arm shares the seed prompt, the guards, the repair paths and the budget; the arms differ only in the signal: what the run summary contains, the edit instruction chosen from it and the score used for rollback.](figures/f0_loop.pdf)
 
-**Table 1. The four arms and the follow-up condition.** Everything not listed is identical: the seed prompt, the adaptation note, the AST screen, the acceptance gate, the in-iteration repair, five iterations under a cap of 500 harness executions each, of which 350 go to the measured run, temperature 0.7 on the deepseek-flash runs; the gpt-5-mini runs of Section 5.10 sent no temperature field and are recorded as default.
+**Table 1. The four arms and the follow-up condition.** Everything not listed is identical: the seed prompt, the adaptation note, the AST screen, the acceptance gate, one in-iteration repair per iteration under the same gate and budget (its prompt differs for C2', last column), five iterations under a cap of 500 harness executions each, of which 350 go to the measured run, or 260 when that repair ran, temperature 0.7 on the deepseek-flash runs; the gpt-5-mini runs of Section 5.10 sent no temperature field and are recorded as default.
 
 | arm | what the model sees after a run | next-edit instruction | rollback and best iteration | repair after a gate failure |
 |-----------|----------------------------|------------------------|------------------------|-------------------|
 | A5 no steering | nothing ("no run feedback is provided") | "make it a better fuzzer for this grammar" | the generator it last held; no score | in place |
 | C2 proxy | the structural summary of its own outputs and the parser's exit codes | one of: add or up-weight a production, generate deeper, fix a feature, broaden, revert | by proxy score | in place |
 | C3s coverage | branch and region coverage of the reachable region, two numbers | one of: "increase branch coverage", revert | by measured coverage | in place |
-| C3n coverage+names | the two numbers and the five least-covered reachable functions by name | one of: "cover function F", revert | by measured coverage | in place |
+| C3n coverage+names | the two numbers and the five least-covered functions of the target source by name | one of: "cover function F", revert | by measured coverage | in place |
 | C2' re-seed repair (follow-up) | as C2 proxy | as C2 proxy | as C2 proxy | re-seed from the grammar with the failure text |
 
 ### 3.1 The shared loop
@@ -62,13 +62,15 @@ test the input), its own generated inputs, and the feedback the arm
 supplies. In the two oracle arms the refinement prompt replaces that
 summary with measured branch and region coverage, so those arms see no
 outcome counts at all, and under C3n the names of the five
-least-covered functions taken from the source, un-anonymised, which the
-anonymiser rewrites everywhere else (Section 3.4). Five iterations: one
+least-covered functions taken from the source, un-anonymised, where the
+anonymiser otherwise rewrites the library's name, its parse entry
+function's and its source file's, along with CVE and issue numbers
+(Section 3.4). Five iterations: one
 first draft and four refinements. A cap of 500 harness executions per
 iteration: 90 to the acceptance gate under three PRNG seeds, a second 90
 when the in-iteration repair runs, 60 to the six single-feature probes,
 and the remaining 350, or 260 when the repair ran, to the measured run from
-which every proxy term and every in-loop coverage figure is computed. A crash ends the measured run
+which every scored proxy term and every in-loop coverage figure is computed. A crash ends the measured run
 early, and its shrink attempts also execute the harness and are not
 budgeted, so a crashing iteration ran anywhere from 11 to 849 inputs; nine
 iterations overran their allowance, one of them reaching 999 executions.
@@ -88,8 +90,9 @@ which fails at import or partway through a run. An AST screen parses the
 module first, so an unparseable module is rejected there, and it rejects
 disallowed imports, attribute access and banned builtin names before the
 module is executed. An acceptance gate draws 90 inputs under three PRNG
-seeds and rejects a generator that raises on any seed or has fewer than 5%
-of its inputs accepted by the parser. One in-iteration repair re-prompt
+seeds and rejects a generator that raises on any seed or whose mean
+acceptance rate over the three seeds, counting only inputs the harness
+could test, is below 5%. One in-iteration repair re-prompt
 carries either the exception text or the acceptance rate; the repaired
 generator is re-gated under the same three seeds and replaces the original
 only if its acceptance rate is at least as high, which a repair that still
@@ -119,8 +122,9 @@ exception text or the measured acceptance rate, and instructs it to make
 exactly one change to fix the named error and change nothing else. The
 replicate of Section 1.1 took that third path five times. After a gate
 failure the next prompt can also carry the previous completed run's
-summary, which happened in 26 prompts across 17 committed runs, two of them
-in the confirmatory arms (the coverage arm on cJSON and on tomlc99).
+summary, which happened in 26 prompts across 17 committed runs, two of those
+runs being in the confirmatory arms and contributing three prompts (the
+coverage arm on cJSON and on tomlc99).
 
 One more rule matters for reading the results. In the steered arms a crash
 outranks every content edit: when an iteration's run produced any crash at
@@ -199,7 +203,7 @@ iteration 2 was "generate nesting toward the cap, target depth 1500 to
 16, the score fell to 66.5, below the tolerance band around 74.4, and the
 loop rolled back to the first draft. The proxy has no access to the parser's coverage; Section 5.5 measures how well it tracks it.
 
-The weights 5, 1 and 20 were set on the development target's pilot and frozen with the plan, and so were the thresholds, named individually here because three distinct constants have the value 0.05: the cap-mass target of 0.05, the acceptance-revert margin of 0.05, the acceptance gate of 0.05, the novelty-revert margin of 4, the probe-repair threshold of 20% and the rollback tolerance max(2, 10% of the best score). Section 5.5 reports the proxy's validity under these values and under a sweep of alternatives. The novelty term has a per-run standard deviation of the order of 1 to 3 points, so a rollback decision rests on a difference with roughly twice that spread; the revert margins were widened for this reason, and averaging over seeds was deferred.
+The weights 5, 1 and 20 were set on the development target's pilot and frozen with the plan, and so were the thresholds, named individually here because three distinct constants have the value 0.05: the cap-mass target of 0.05, the acceptance-revert margin of 0.05, the acceptance gate of 0.05, the novelty-revert margin of 4, the probe-repair threshold of 20% and the rollback tolerance max(2, 10% of the best score). Section 5.5 reports the proxy's validity under these values and under a sweep of alternatives. The novelty term has a per-run standard deviation of the order of 1 to 3 points, so a rollback decision rests on a difference whose spread is about 1.4 times that, the square root of two; the revert margins were widened for this reason, and averaging over seeds was deferred.
 
 **What the proxy costs to set up.** The API price of Section 5.8 is not the whole cost, so the pieces are listed by how far they transfer. Generic, written once for any ANTLR grammar: the production, depth and fingerprint extractor, which parses each generated input with the same .g4 file the model receives (258 lines of Python over the ANTLR runtime), and the decision procedure above. Per format: six single-feature probes with their expected verdicts (139 lines for JSON and TOML together) and a strict reference parser (Python's json, and tomllib for TOML), used to score the probes, to write the note and, inside the loop, as a differential channel: every accepted or rejected input of the measured run is replayed through it, and the number of disagreements with up to three example inputs enters the proxy summary. Per target: the C harness (62 to 77 lines) and the adaptation note (52 to 87 lines), produced by running the probes through the harness against the reference parser and writing down the differences. The per-format and per-target pieces are a few hours of hand work each; every arm receives the note and the harness, so only the probes are a cost of the proxy alone.
 
@@ -223,10 +227,23 @@ at all under an oracle, so the quiet-failure guardrail has no counterpart
 there. Under C3s the model sees two numbers, branch and region coverage,
 and the instruction "increase branch coverage; reach parser code the current
 inputs never execute". Under C3n it additionally sees the five
-least-covered reachable functions by name and the instruction "cover
-function F", which names the least-covered reachable function and its
-branch coverage; that coverage was 0% in every one of the 129 issued
-instructions, although the instruction does not guarantee it. Names are
+least-covered functions of the target source by name and the instruction
+"cover function F", which names the least-covered of them and its branch
+coverage. The list is not restricted to the parse-reachable region the two
+numbers are measured on, and ties are broken toward the function with the
+most regions. In every one of the 142 iterations in which a C3n run on a
+held-out parser produced a list, all five names stood at 0% of branches and
+0% of regions, and the function named first lay outside the reachable
+region in 140 of them. All 104 "cover function F"
+instructions the loop issued in the confirmatory C3n replicates, which
+Table 4 counts, named one function per parser: json_serialize_string on
+parson (39), cJSON_Compare on cJSON (38) and toml_utf8_to_ucs on tomlc99
+(27), none of them in its target's reachable list. On
+parson and cJSON none of the five names was ever reachable; tomlc99's list
+also held reachable functions. The instruction this arm adds over C3s was
+therefore, on each held-out parser, the same function no input of that
+parser's runs ever entered, which is a property of this implementation
+rather than of a coverage-plus-names signal in general. Names are
 not anonymised, so this arm is white-box in the smallest possible way. Both arms record the proxy summary
 as well, which yields the RQ3 validity data at no extra cost.
 
@@ -553,7 +570,7 @@ are different binaries of the same source; a generator is measured on the
 latter only. The served model differed from the requested alias on every call and was constant within each model family across all batches; the two pilots that informed the design
 recorded only the alias. Infrastructure failures, never the loop, failed 498 run attempts in eleven of the seventeen batches, 113 in the main study's batches and 385 in the follow-ups, across 350 distinct runs. Almost all were name-resolution failures on the machine's phone-hotspot resolver; the rest were an unauthenticated API key the loop picked up during the cJSON batch, an exhausted provider balance during the shared-seed batches, a missing shared-draft file in the second study's arms batch, and isolated provider 503s and read timeouts (decision log D25, D28, D30; eval/followup/DEVIATIONS_replication2.md). Every affected run was discarded and rerun from the start under the pre-specified rule, every attempt is a row in the batch manifests, every one of the 350 later completed, and no failure touched a completed run; at least 24 attempts had completed one or more paid iterations before failing, and because partial run directories are deleted rather than reconstructed their spend is not recoverable from the records, the decision log costing the two cases it identified at about 0.03 USD.
 
-The treatment is a policy, not a signal alone (Section 3.5): the proxy arm's edit vocabulary is richer than the oracle arms' and in the other direction the oracle arms' prompt replaces the outcome summary instead of adding to it (Section 3.1), so those arms gained coverage and lost acceptance, novelty and deviation counts in the same step, and a null between them is consistent with either effect, with both, and with neither; the first drafts of the four arms are independent draws rather than one seed branched four ways, so the between-arm contrasts carry the seed's variance as well as the policy's. Section 5.11 holds both fixed and finds no benefit of the information either. It is exploratory, ran on a later backend of the same served model, and gives every arm one plain edit instruction, so it says what the information does under that instruction, not under the proxy's richer vocabulary. Section 5.12 replicates it under a frozen plan on the same later backend; its confirmatory result rests on three finals that had failed the acceptance gate and were kept by an implementation error, and its bridge arm shows that backend writing weaker generators than the September one. Section 5.13 repeats two directions with the error fixed. Its draft rule was computed from the earliest drawing iteration, not iteration 1 as written (seven of 60 pairs start from a failed draft); its seven deviations changed no measured value; and its fixed collapse rule zeroes two finals in which only 4 and 6 of 20 seeds timed out, which decides the names contrast's sign on tomlc99.
+Two implementation defects were found after the study was frozen and are left in place. The coverage+names arm's instruction was unsatisfiable as implemented: the least-covered-function list is built over the whole target source with no reachability filter and tie-broken toward the function with the most regions, so all 104 issued "cover function F" instructions named, on each held-out parser, one function that no input of any recorded run entered, and that arm's null is evidence about this instruction rather than about coverage-plus-names signals in general (Section 3.4). And the repair prompt sent when acceptance falls below the gate asks for "mostly VALID JSON" whatever the format, which reached the TOML target in 14 of the study's 26 low-acceptance repairs, across eight runs, three of them in the second model's replicates; the prompt text is not written to the artifact, so only the code path and its count are recoverable. The treatment is a policy, not a signal alone (Section 3.5): the proxy arm's edit vocabulary is richer than the oracle arms' and in the other direction the oracle arms' prompt replaces the outcome summary instead of adding to it (Section 3.1), so those arms gained coverage and lost acceptance, novelty and deviation counts in the same step, and a null between them is consistent with either effect, with both, and with neither; the first drafts of the four arms are independent draws rather than one seed branched four ways, so the between-arm contrasts carry the seed's variance as well as the policy's. Section 5.11 holds both fixed and finds no benefit of the information either. It is exploratory, ran on a later backend of the same served model, and gives every arm one plain edit instruction, so it says what the information does under that instruction, not under the proxy's richer vocabulary. Section 5.12 replicates it under a frozen plan on the same later backend; its confirmatory result rests on three finals that had failed the acceptance gate and were kept by an implementation error, and its bridge arm shows that backend writing weaker generators than the September one. Section 5.13 repeats two directions with the error fixed. Its draft rule was computed from the earliest drawing iteration, not iteration 1 as written (seven of 60 pairs start from a failed draft); its seven deviations changed no measured value; and its fixed collapse rule zeroes two finals in which only 4 and 6 of 20 seeds timed out, which decides the names contrast's sign on tomlc99.
 
 The repair-path comparison of Section 6 is confounded by design. The
 in-place prompt shows the model its failed code and also restricts it to

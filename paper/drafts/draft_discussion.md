@@ -32,7 +32,11 @@ the scalar helped on parson and the named-function variant did not, which
 suggests the model can act on "do better" with a number attached but not
 on "cover function X" when X is a name whose body it has never seen
 (the direction recurred in Section 5.11 and, among pairs whose finals
-drew, in Section 5.12, but was confirmed under neither frozen plan). The
+drew, in Section 5.12, but was confirmed under neither frozen plan).
+Section 3.4 gives a second reading of the same result: X lay outside the
+harness-reachable region on every held-out parser, which accounts for the
+direction without appealing to the model's limits, and accounts too for
+showing X's body not helping (R4, Section 5.12). The
 second model bears on the second reading and complicates it: it is by effect size
 the weaker author on every arm run, and yet on parson it is the model under which
 the proxy helped, so author quality alone does not say which signal a loop

@@ -102,7 +102,9 @@ model which functions were least covered never beat the proxy (A12 0.33 to
 scalar oracle, A12 0.09 [0.00, 0.26], p 0.001, in an exploratory contrast
 outside the family. A cheap model can apparently act on "do better" with a
 number attached, but not on "cover function F" when F is a name whose body
-it has never seen; Section 7 takes this reading further.
+it has never seen; the F it was given was, on each held-out parser, a
+function no input ever entered (Section 3.4), so this is one of two
+readings, and Section 7 takes it further.
 
 **Finding 1.** No comparison in the pre-specified family survives correction
 on any of four targets, and under the first model the proxy
@@ -536,7 +538,7 @@ may depend on the author. The second model is by effect size the weaker author o
 | H2 proxy − none < 0 | +0.5 [-2.6, +5.6] | 1.00 | +5.7 / -3.7 / -0.4 | -1.8 [-2.9, -0.8] (29) |
 | H3 numbers − none, ±2 | -1.1 [-8.5, +5.8] | not equivalent | +0.7 / -5.6 / +1.6 | +1.2 [+0.1, +2.2] (27) |
 
-**Results.** None of the three hypotheses was supported (Table 10), and H3's equivalence bound was not met. Seven of the 210 arm finals did not draw at the measurement size (R0 one, R2 two, R4 one, E0 three, none in the 90 proxy-summary or names runs), and three of them reverse the pooled signs of H1 and H2. With the pairs containing a collapse dropped, which the plan did not specify, names fell below numbers and the proxy summary below no feedback on all three parsers. The bridge put the current backend 7.7 to 16.9 points below September's no-steering finals (interval excluding zero on parson only). The function's source did not help (-2.2 against names alone, p 0.63); under the menu, the proxy summary sat 6.8 points above no feedback [+0.1, +14.1], p 0.14.
+**Results.** None of the three hypotheses was supported (Table 10), and H3's equivalence bound was not met. Seven of the 210 arm finals did not draw at the measurement size (R0 one, R2 two, R4 one, E0 three, none in the 90 proxy-summary or names runs), and three of them reverse the pooled signs of H1 and H2. With the pairs containing a collapse dropped, which the plan did not specify, names fell below numbers and the proxy summary below no feedback on all three parsers. The bridge put the current backend 7.7 to 16.9 points below September's no-steering finals (interval excluding zero on parson only). The function's source did not help (-2.2 against names alone, p 0.63); the function whose source it showed lay outside the parse-reachable region in 135 of the 136 R4 iterations that recorded a list (Section 3.4); under the menu, the proxy summary sat 6.8 points above no feedback [+0.1, +14.1], p 0.14.
 
 **Correction.** Version 18 said these seven finals passed the loop's guards. They had not. In the frozen code the fallback to the last working generator applied only to build failures; a generator still below the acceptance gate after its in-iteration repair was kept and repaired in place in the next round. 15 of the 210 runs had such a round, and all seven collapsed finals are round-5 generators that had failed the gate. None of the 116 runs of Section 5.11 had one. The result stands as run; Section 5.13 repeats two directions with the rule as stated.
 
