@@ -576,13 +576,24 @@ before it was run.
 ### 6.1 Most collapsed replicates resubmit their own code
 
 Ten replicates across the pre-specified arms ended with a generator that
-raised on every draw. In the proxy arm they are json-parser 7 and 10,
+completed none of its twenty input sets, so each scored zero (Section
+4.4). In six the draw raised on all three hundred attempts of
+every seed, and json-parser C3n-rep8's draw process died on every seed
+without producing an input; cJSON C2-rep1 completed 100 of the 10 000
+inputs on two of its twenty seeds and tomlc99 C3s-rep8 on one, nothing
+elsewhere; and json-parser C2-rep10 drew
+15% to 29% of the inputs on every seed without completing a set. In the
+proxy arm they are json-parser 7 and 10,
 parson 6, tomlc99 3 and cJSON 1; in the coverage-scalar arm json-parser 9
 and 10, tomlc99 8 and cJSON 8; in the named-function arm json-parser 8.
 The four proxy-arm cases on the Stage 1 targets were analysed first, and
 the example of Section 1.1 is one of them. The table gives, for each, the
 iteration-1 error and the similarity of every resubmitted module to the
-one before it.
+one before it. Similarity, here and throughout this section, is the
+difflib.SequenceMatcher character ratio on the module text, rounded to
+three decimals. A byte-identical module scores 1.000, but a value shown as
+1.000 can differ by a few characters, so every resubmission reported below
+as byte-identical was checked for exact equality instead.
 
 | replicate | iteration-1 error | similarity of iterations 2, 3, 4, 5 to the previous module |
 |---|---|---|
@@ -641,7 +652,7 @@ Where each replicate started and ended is tabulated first, because the counts in
 | json-parser | C3n cov.+names | 9 | 0 | 1 | 0 |
 | json-parser | C2' re-seed | 10 | 0 | 0 | 0 |
 
-Every collapse but one began with a seed that failed, and every seed that failed and later drew did so after a re-seed or a fallback. The one working seed that ended collapsed is json-parser C3n-rep8, broken by the crash-first edits of Section 5.1.
+Every collapse but one began with a seed that failed, but a failed seed did not decide the outcome: of the twenty-two replicates whose seed generator completed no input set, eleven ended with a usable final. Ten of those recovered on an in-place repair, two of them only after a re-seed had failed first; the eleventh, tomlc99 A5-rep10, had no failure event at all, every iteration passing the gate and the seed failing only at measurement. The one working seed that ended collapsed is json-parser C3n-rep8, whose iteration-5 generator passed the gate after four crash-first edits (Section 5.1) and then failed every measurement draw.
 
 After a failure event, a gate failure, a build rejection or a mid-run
 error, the loop takes one of three paths, decided by what the
@@ -652,11 +663,15 @@ no-steering replicates on the four targets:
 |---|---|---|---|
 | in place: the failed code with "make exactly one change" | 25 (C2 22, A5 3) | 2 of 25 | 0.98 (min 0.75) |
 | fallback: the last working generator | 4 (C2 3, A5 1) | 3 of 4 | 0.95 |
-| re-seed from the grammar with the failure text | 14 (C2 9, A5 5) | 12 of 14 | 0.07 (0.02 to 0.11) |
+| re-seed from the grammar with the failure text | 14 (C2 9, A5 5) | 12 of 14 | 0.06 (0.02 to 0.11) |
+
+The cases are the 43 of these replicates' 55 failure events that were followed by another iteration; the twelve that fell in iteration 5 had none, and similarity is undefined where the failed iteration wrote no module (2 of the fallback and 4 of the re-seed cases). They are also clustered: the 25 in-place cases come from nine replicates, 20 of them from the five proxy replicates whose five iterations all failed the gate, and the 14 re-seed cases from twelve replicates. Counting one event per replicate instead, the first in-place event recovered in 2 of 9 replicates against 11 of 12 for the first re-seed (Fisher p 0.002), so the association survives the clustering.
 
 The pattern holds under the oracle arms, pooled over their 80 replicates:
-in place 7 of 25 recovered at similarity 0.93 to 1.00, re-seed 11 of 15 at
-0.02 to 0.15, fallback 1 of 2. In-iteration repairs, which always show the
+in place 7 of 25 recovered at similarity 0.82 to 1.00, re-seed 11 of 15 at
+0.02 to 0.15, fallback 1 of 2, although declustered the same way these are
+6 of 12 against 9 of 12, the same direction at a sample too small to
+separate the paths (p 0.40). In-iteration repairs, which always show the
 failed code, resubmit near-identical code in every in-place arm (mean
 similarity 0.94 to 1.00). The two paths differ in what the model is shown and in what it is asked
 to do, not in what went wrong. The in-place prompt both shows the failed
@@ -665,11 +680,10 @@ so the design cannot say which of the two drives the resubmission. A build rejec
 first-draft errors of the classes in Table 6, and the loop's routing of a
 gate failure to an in-place repair, and of a build rejection to a fallback
 refine or, when it holds nothing, to a re-seed, is an accident of its
-design. The paths were assigned by that routing, not at random, so the table above is an association between path and recovery; a design that randomises the same failed generator to each path is stated in Section 10. Where a broken generator comes from is a separate question from whether it recovers. Nine of the ten collapsed replicates were broken in their
+design. The paths were assigned by that routing, not at random, so the table above is an association between path and recovery; a design that randomises the same failed generator to each path is stated in Section 10. The heading's "not by arm" rests on the prompt rather than on a test: the in-place repair prompt carries no arm-dependent term, and because a gated iteration records no run summary, 47 of the 50 in-place prompts across the four main arms told the model that no run feedback was provided, leaving the failed code as the only thing that differed between arms. The arms do not take the paths at comparable rates either (in-place C2 22 against A5 3), so a within-path comparison across arms is not available. Where a broken generator comes from is a separate question from whether it recovers. Nine of the ten collapsed replicates were broken in their
 first draft, before any signal had acted, and never produced a working
-iteration; the tenth, json-parser C3n-rep8, broke in iteration 5 after
-four crash-first edits (Section 5.1), after which its generator failed
-every measurement draw. Edits broke a working generator at similar rates
+iteration; the tenth, json-parser C3n-rep8, is the case above. Edits
+broke a working generator at similar rates
 with and without a signal (18 of 404 in the steered arms, 5 of 151 under
 no steering; mostly build rejections, 14 and 3, the rest mid-run errors and
 gate failures; artifact, eval/mechanism.md), and none of those breakages
@@ -698,15 +712,18 @@ final reached 63.9 ± 1.3; A12 0.58 [0.32, 0.83] against the proxy, 0.47
 among usable generators, 0.46 against no steering. On tomlc99 0 of 10
 collapsed (proxy 1 of 10); final 59.3 ± 2.4; A12 0.54 [0.28, 0.81] against
 the proxy, 0.40 against no steering. Over both targets, 0 collapses in 20
-runs against the proxy's 3 in 20 (0 of 20 against 3 of 20, not significant;
-Fisher p 0.23), and the in-iteration repair's similarity to the gated code
-fell from 0.96 to 0.04. Re-seeding removes the resubmission, as expected once the failed code is
+runs against the proxy's 3 in 20, pooled over the two targets (not
+significant; two-sided Fisher p 0.23), and the
+in-iteration repair's similarity to the gated code fell from 0.97 to 0.05. Re-seeding removes the resubmission, as expected once the failed code is
 no longer shown; whether it also
 removes unusable outputs is not established at this sample size, although
-none occurred. It adds no coverage on either target.
+none occurred, and a re-seed is not sufficient on its own: cJSON C3s-rep8
+was re-seeded twice after build rejections, recovered neither time and
+collapsed, though its collapse came on two later in-place gate repairs,
+the step this arm replaces. It adds no coverage on either target.
 The ExceptionGroup formatter was left unchanged, so the result isolates
 the repair path.
 
 ### 6.4 What this changes
 
-In this exploratory analysis, 9 of the 10 unusable generators were broken in the first draft and ended in the repair path, which every arm shares, while the signal, where it acted at all, moved coverage by rarely more than two points (Section 5.3). The practical lead for a loop of this shape is therefore the repair path before the signal: re-seeding with the failure text is the more promising alternative to in-place repair, pending a controlled comparison on the same failed generators. The discussion asks what the whole pattern, small signal effects and a repair path that separates recoveries, says about where a synthesis-time loop's leverage lies.
+In this exploratory analysis, 9 of the 10 unusable generators were broken in the first draft and ended in the repair path, which every arm shares, while the signal, where it acted at all, moved coverage by rarely more than two points (Section 5.3). The practical lead for a loop of this shape is therefore the repair path before the signal: re-seeding with the failure text is the more promising alternative to in-place repair, although the one arm that used it added no coverage on either target and its zero collapses in twenty runs were not significant (two-sided Fisher p 0.23, Section 6.3), pending a controlled comparison on the same failed generators. The discussion asks what the whole pattern, small signal effects and a repair path that separates recoveries, says about where a synthesis-time loop's leverage lies.
