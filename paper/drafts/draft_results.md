@@ -613,7 +613,7 @@ json-parser C3s-rep9 changed its module on every iteration (similarity
 0.89 to 0.96) without passing the gate, and json-parser C3n-rep8 passed
 the gate on every iteration and failed only when its final generator was
 drawn for measurement, so it never entered the repair path. Nine of the
-ten therefore ended in the in-place repair path. The empty ExceptionGroup message explains two of
+ten therefore entered the in-place repair path, and eight ended there. The empty ExceptionGroup message explains two of
 the four, but the other two received an explicit TypeError or
 AttributeError that names the construct, and still resubmitted. In the
 parson case the one change the model did make touched the right function in iteration 2's repair and left the strategy object where a string was needed. An
@@ -726,4 +726,4 @@ the repair path.
 
 ### 6.4 What this changes
 
-In this exploratory analysis, 9 of the 10 unusable generators were broken in the first draft and ended in the repair path, which every arm shares, while the signal, where it acted at all, moved coverage by rarely more than two points (Section 5.3). The practical lead for a loop of this shape is therefore the repair path before the signal: re-seeding with the failure text is the more promising alternative to in-place repair, although the one arm that used it added no coverage on either target and its zero collapses in twenty runs were not significant (two-sided Fisher p 0.23, Section 6.3), pending a controlled comparison on the same failed generators. The discussion asks what the whole pattern, small signal effects and a repair path that separates recoveries, says about where a synthesis-time loop's leverage lies.
+In this exploratory analysis, 9 of the 10 unusable generators were broken in the first draft and entered the repair path, which every arm shares, while the signal, where it acted at all, moved coverage by rarely more than two points (Section 5.3). The practical lead for a loop of this shape is therefore the repair path before the signal: re-seeding with the failure text is the more promising alternative to in-place repair, although the one arm that used it added no coverage on either target and its zero collapses in twenty runs were not significant (two-sided Fisher p 0.23, Section 6.3), pending a controlled comparison on the same failed generators. The discussion asks what the whole pattern, small signal effects and a repair path that separates recoveries, says about where a synthesis-time loop's leverage lies.

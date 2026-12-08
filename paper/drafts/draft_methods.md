@@ -272,7 +272,7 @@ The arms are not equally structured, and the design does not separate that from 
 before the first replicate and did not change them afterwards, because the
 design was frozen in the frozen plan. Two of them turned out to matter more
 than the signal: the crash rule turned every steered arm on the development
-target into the same loop (Section 5.1), and 9 of the 10 collapsed replicates ended in the in-place
+target into the same loop (Section 5.1), and 9 of the 10 collapsed replicates entered the in-place
 repair path, 8 of them resubmitting their own code (Section 6). We report both as
 findings rather than fixing them, and the one intervention we did run,
 C2', was specified after the mechanism analysis, before it was run, and is reported
