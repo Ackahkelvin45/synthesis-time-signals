@@ -28,7 +28,7 @@ def main():
     body = disc[disc.index("**The draft and the prompt, not the loop.**"):].rstrip() + "\n\n"
     out = [
         re.sub(r"^## Title[^\n]*\n\n", "# ", part(intro, "## Title", "## Abstract")),
-        part(intro, "## Abstract", "## 1. Introduction").replace("## Abstract (about 240 words)", "## Abstract"),
+        re.sub(r"^## Abstract[^\n]*", "## Abstract", part(intro, "## Abstract", "## 1. Introduction")),
         part(intro, "## 1. Introduction", "## 2. Background"),
         part(intro, "## 2. Background", "## 8. Related work"),
         part(methods, "## 3. Approach", "## 4. Experimental design"),

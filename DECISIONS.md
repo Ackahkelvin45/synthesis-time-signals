@@ -1481,3 +1481,94 @@ rationale is wrong.
 The paper's related-work section states G2Fuzz's baselines correctly
 ("compares against AFL++ configurations and format-aware fuzzers"), so no
 reported result or claim depends on this error; it is confined to this log.
+
+## D31 — Concurrent work found and cited; the paper reframed around the premise test (2026-12-09)
+
+A literature check on novelty and framing found a published preprint with a
+closely overlapping system that the manuscript did not cite:
+
+- Ibrahim, Z. M. M. "Coverage-Free Fuzzing: LLM-Guided Refinement of
+  Grammar-Based Test Generators." Zenodo preprint, publication date
+  2026-09-07, version DOI 10.5281/zenodo.22556343, concept DOI
+  ...22556342, software artifact DOI 10.5281/zenodo.22231288, code at
+  github.com/ziyadmansy/agentic-grammar-fuzzing. Single author,
+  independent researcher, CC-BY 4.0, nine pages, not peer reviewed.
+
+**What the archived preprint contains.** cJSON v1.7.19 only, the ANTLR
+grammars-v4 JSON grammar, a Hypothesis strategy, gpt-4.1-mini at
+temperature 0.2, an AST screen over model-authored code. Fifteen seeded
+runs per arm of up to five iterations of up to 500 examples. The only
+tested outcome is acceptance rate: 58.21% to 97.07%, complete rank
+separation, exact permutation p 1.29e-8. Zero crashes across all thirty
+runs, and the paper is explicit that the effect is generator validity, not
+bug finding. Budgets are unequal (baseline 500 inputs per run, refined
+1 533). Its RQ2 parson run used a human standing in for the model proposer.
+Its RQ3 is an ablation over which subset of its own feedback the proposer
+sees, four usable runs per mode, descriptive only. It has no coverage
+instrumentation anywhere, by design.
+
+**What is in the repository but not in the archived preprint.**
+
+- A pre-registered no-feedback arm, committed and run 2026-10-18 (commits
+  100511e1, 8d093668): 92.95% against the refined arm's 97.07%, exact
+  two-sided Mann-Whitney p 0.949, Cliff's delta -0.02, concluding the gain
+  comes from the model writing a valid generator from the grammar rather
+  than from the feedback.
+- A parson replication with the real LLM proposer, 2026-09-28: refinement
+  lowered acceptance, 95.61% to 92.41%, p 0.0235.
+- Its paper source was reframed around the no-feedback control on
+  2026-10-18, but the Zenodo deposit was last modified 2026-09-28 and does
+  not include it.
+
+**Dates.** His preprint predates our frozen plan (commit 4762bad,
+2026-09-12) by five days. Our frozen plan predates his no-feedback control
+by five weeks. We therefore claim independence, not priority, and make no
+priority claim in the paper.
+
+**Decision.** Cite the archived preprint, describe it accurately, and
+position this study on the one axis that separates them: it tests
+acceptance rate and has no coverage oracle by construction, so its central
+premise, that an instrumentation-free signal stands in for coverage, is
+argued rather than measured. Section 5.5 measures it. Do not frame the
+paper around his work; the framing stays on the assumption the field holds,
+with his preprint as the one instance that drops coverage entirely.
+
+**What changed in the manuscript.**
+
+1. Title replaced. Was "The first draft is most of the generator:
+   refinement, steering and a one-step mutator on four C parsers", whose
+   lead claim his repository also reports. Now "What should a refinement
+   loop tell the model? Four steering signals for LLM-written grammar
+   fuzzers, replicated on four C parsers".
+2. Two false claims corrected. Section 2.2 said every refinement loop's
+   signal is coverage and each needs an instrumented build; Ibrahim is the
+   exception. The Introduction said Gentoo was the only comparison of the
+   signal itself; there are two.
+3. Related work gained a paragraph on the work, including the
+   repository-only control, kept deliberately for the corroboration it
+   gives a negative result.
+4. The proxy-validity finding (Section 5.5) was promoted from the
+   "three limits" sentence to numbered result 3 of seven, and into the
+   abstract and the Conclusion. Results 3 to 6 renumbered 4 to 7; no
+   cross-reference anywhere uses contribution numbers.
+5. Abstract rewritten to open on the title's question, at 250 words
+   exactly, closing the outstanding trim.
+6. Contribution 1 notes the independent concordance on an acceptance-rate
+   outcome.
+7. A future-work item added: the parser's own rejection messages and
+   offsets, the one instrumentation-free signal this design never tested,
+   credited to Ibrahim 2026.
+8. Highlights v8 and cover letter v18 written. The letter records the
+   concurrent work, why 5.5 tests its premise rather than repeating its
+   result, and the concordance.
+
+**Not changed.** No measured value, table, figure, run or analysis script.
+No claim of priority. The overclaim sweep across all three drafts found no
+"first to" or "no prior work" claim needing withdrawal; the existing hedges
+("an assumption that has rarely been tested", "what is new is the
+combination") remain accurate with the citation in place.
+
+**Also fixed here.** eval/assemble_paper.py keyed the abstract heading on
+the stale literal "## Abstract (about 240 words)", so the built paper's
+heading read "## Abstract (250 words)" and would have gone to the editor
+that way. It now strips whatever follows "## Abstract".
