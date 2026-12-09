@@ -1,5 +1,7 @@
 # Draft: Section 7 Discussion, third draft (2026-09-15), revised to the blueprint. No em-dashes.
 
+**The draft and the prompt, not the loop.** Four refinement rounds rarely moved a working first draft by more than two coverage points, so what the loop delivers is mostly what the model wrote first. The generators' clearest advantage over the grammar's own expansion was the bug campaigns, and the follow-up baseline shows why: the prompt asked for near-valid malformed inputs, and a grammar expansion given a one-step truncation mutator reaches every bug any LLM arm reached, and on json-parser's over-reads in a median of 2 to 86 inputs against the arms' 513 to 5 286 (Section 5.6). What a cheap model adds to a grammar is therefore small and nameable, here a habit of emitting cut-off values, and it belongs to the prompt rather than to any round of refinement. Evaluations that set an LLM-written generator against a grammar-only baseline, as ELFuzz and this paper's first version do, should include the cheapest mutation stage that the prompt's wording implies.
+
 **What the heterogeneity says.** Gentoo's thesis is that a generator which
 encodes the target's structure needs little help from the fuzzer that runs
 it (Vikram and Padhye 2026). Seen from below, with a cheap model that never reads the parser, the same thesis appears at synthesis time. The analysis plan listed four possible outcomes and this is the fourth, a result that differs by target. The same policies, in the same loop, with the same model, produced a detectable gain, before correction,
@@ -52,8 +54,6 @@ points, so the ceiling the proxy was meant to approximate is itself low. What th
 ExceptionGroup repair message; it also holds five of the ten collapses,
 and Section 6 shows both to be properties of the repair path rather than
 of the signal. In the one frozen comparison run under the stated fallback rule, the proxy summary did slightly worse than no feedback, by 0.9 points (Section 5.13); the earlier frozen test of the same direction was reversed by three gate-failed finals (Section 5.12), so a loop like this one has no reason to include it.
-
-**What the prompt did, not the loop.** The generators' clearest advantage over the grammar's own expansion was the bug campaigns, and the follow-up baseline shows why: the prompt asked for near-valid malformed inputs, and a grammar expansion given a one-step truncation mutator reaches every bug any LLM arm reached, and on json-parser's over-reads in a median of 2 to 86 inputs against the arms' 513 to 5 286 (Section 5.6). What a cheap model adds to a grammar is therefore small and nameable, here a habit of emitting cut-off values, and it belongs to the prompt rather than to any round of refinement. Evaluations that set an LLM-written generator against a grammar-only baseline, as ELFuzz and this paper's first version do, should include the cheapest mutation stage that the prompt's wording implies.
 
 **Repair policy as the most promising lead.** Every agentic loop that lets a
 model fix its own code has a repair path, and ours shows a clean,

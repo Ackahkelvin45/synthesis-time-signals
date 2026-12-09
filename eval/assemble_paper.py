@@ -25,9 +25,9 @@ def main():
     methods = (D / "draft_methods.md").read_text()
     results = (D / "draft_results.md").read_text()
     disc = (D / "draft_discussion.md").read_text()
-    body = disc[disc.index("**What the heterogeneity says.**"):].rstrip() + "\n\n"
+    body = disc[disc.index("**The draft and the prompt, not the loop.**"):].rstrip() + "\n\n"
     out = [
-        part(intro, "## Title", "## Abstract").replace("## Title (frozen, neutral)\n\n", "# "),
+        re.sub(r"^## Title[^\n]*\n\n", "# ", part(intro, "## Title", "## Abstract")),
         part(intro, "## Abstract", "## 1. Introduction").replace("## Abstract (about 240 words)", "## Abstract"),
         part(intro, "## 1. Introduction", "## 2. Background"),
         part(intro, "## 2. Background", "## 8. Related work"),

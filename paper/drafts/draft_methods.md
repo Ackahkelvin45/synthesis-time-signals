@@ -304,10 +304,15 @@ exists.
 The frozen title was a neutral
 statement of the object of study that named three alternatives, grouping
 the two coverage-oracle arms as one;
-the title used here poses the question the study was designed to answer and
-counts the conditions as "four signals". The change is one of presentation,
-made after the results were known and recorded in the artifact; the
-question is the one the frozen plan states. Deviations are disclosed in Section
+the title used here names the study's
+largest effect rather than its question, because the pre-specified
+comparison between policies returned no effect that survived correction
+while the pre-specified per-replicate delta did bound what refinement adds.
+Both changes are of presentation, made after the results were known and
+recorded in the artifact; the question the study tested is the one the
+frozen plan states, and the status of every result is labelled where it is
+reported. The one-step mutator the title names is a baseline added after
+the first review and is exploratory (Sections 4.5 and 5.6). Deviations are disclosed in Section
 4.6.
 
 ### 4.2 Targets
