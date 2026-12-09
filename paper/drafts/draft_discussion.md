@@ -45,7 +45,15 @@ the proxy helped, so author quality alone does not say which signal a loop
 can use. A larger budget tests the first reading. For the third, showing the
 function's source, tried in Section 5.12, did not help.
 
-**The proxy is not vindicated.** It never detectably beat no steering on any
+**The proxy is not vindicated.** Section 5.5 shows why it was unlikely to:
+pooled over arms it orders different generators roughly as coverage does on
+two of the four targets and not on the other two, and within a single
+replicate, the granularity at which the loop picks a best iteration and
+decides a rollback, the median correlation with coverage runs from zero to
++0.35. A signal that cannot reliably order variants of one generator cannot
+reliably steer edits to one generator, so the proxy arm's nulls are
+evidence about this proxy rather than about instrumentation-free steering in
+general. Its outcomes match. It never detectably beat no steering on any
 target under the first model, and on cJSON sat detectably below it
 before correction, while beating it on one target under the second (A12 0.79,
 exploratory), so it does not earn its place as a general component. But it is also not the reason refinement fails: on tomlc99 the

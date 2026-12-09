@@ -1520,9 +1520,11 @@ instrumentation anywhere, by design.
   2026-10-18, but the Zenodo deposit was last modified 2026-09-28 and does
   not include it.
 
-**Dates.** His preprint predates our frozen plan (commit 4762bad,
-2026-09-12) by five days. Our frozen plan predates his no-feedback control
-by five weeks. We therefore claim independence, not priority, and make no
+**Dates.** The Zenodo record's publication date, 2026-09-07, predates our
+frozen plan (commit 4762bad, 2026-09-12) by five days. That five-day gap is
+about when the record was created, not about the content quoted above: the
+deposit was last modified 2026-09-28, so its n=15 material postdates our
+plan. Our frozen plan predates his no-feedback control by five weeks. We therefore claim independence, not priority, and make no
 priority claim in the paper.
 
 **Decision.** Cite the archived preprint, describe it accurately, and
@@ -1538,11 +1540,17 @@ with his preprint as the one instance that drops coverage entirely.
 1. Title replaced. Was "The first draft is most of the generator:
    refinement, steering and a one-step mutator on four C parsers", whose
    lead claim his repository also reports. Now "What should a refinement
-   loop tell the model? Four steering signals for LLM-written grammar
-   fuzzers, replicated on four C parsers".
+   loop tell the model? Four steering policies for LLM-written grammar
+   fuzzers, measured on four C parsers, three held out". The reason is that
+   the new title states the question the study put, where the old one named
+   one of seven results; the concordance on that result is a strength and
+   not a reason to demote it. Section 4.1's title rationale was rewritten to
+   match, having described the superseded title.
 2. Two false claims corrected. Section 2.2 said every refinement loop's
    signal is coverage and each needs an instrumented build; Ibrahim is the
-   exception. The Introduction said Gentoo was the only comparison of the
+   exception. "Instrumented build" was narrowed to
+   "coverage-instrumented build" in three places, since he does build the
+   target under ASan and UBSan; what he lacks is coverage instrumentation. The Introduction said Gentoo was the only comparison of the
    signal itself; there are two.
 3. Related work gained a paragraph on the work, including the
    repository-only control, kept deliberately for the corroboration it
@@ -1561,6 +1569,23 @@ with his preprint as the one instance that drops coverage entirely.
 8. Highlights v8 and cover letter v18 written. The letter records the
    concurrent work, why 5.5 tests its premise rather than repeating its
    result, and the concordance.
+
+**Corrections applied after the critical and validation passes (same day).**
+The first Related work draft claimed "an external fuzzer under a matched
+execution budget" among the future-work items this design covers, which
+contradicts Section 5.8's own statement that the AFL++ comparison is not at
+equal budget; the claim was withdrawn and the budget mismatch stated. The
+title's "four steering signals" was wrong, there being three signals and
+four policies, one of which is no steering. The Introduction attributed both
+of his counts to the generator's outputs, where the rejection-message count
+comes from the parser. The abstract's repair-path sentence had lost
+"(exploratory, not randomised)" and regained it. Result 3 and the abstract
+were narrowed to the signal this loop was given, the weight sweep's
+cap-mass exception was stated rather than implied, the coverage-arm
+correlations that cut against result 3 were added, result 3 was labelled
+RQ3 of the frozen plan, the lost inferential limit was restored as a third
+limit, and the Discussion's "proxy is not vindicated" paragraph gained the
+Section 5.5 evidence it had never cited.
 
 **Not changed.** No measured value, table, figure, run or analysis script.
 No claim of priority. The overclaim sweep across all three drafts found no

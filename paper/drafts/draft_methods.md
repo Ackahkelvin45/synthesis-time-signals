@@ -303,17 +303,12 @@ status line that anticipated an OSF registration; no public registration
 exists.
 The frozen title was a neutral
 statement of the object of study that named three alternatives, grouping
-the two coverage-oracle arms as one;
-the title used here names the study's
-largest effect rather than its question, because the pre-specified
-comparison between policies returned no effect that survived correction
-while the pre-specified per-replicate delta did bound what refinement adds.
-Both changes are of presentation, made after the results were known and
-recorded in the artifact; the question the study tested is the one the
-frozen plan states, and the status of every result is labelled where it is
-reported. The one-step mutator the title names is a baseline added after
-the first review and is exploratory (Sections 4.5 and 5.6). Deviations are disclosed in Section
-4.6.
+the two coverage-oracle arms as one; the title used here states the
+question the study put and counts the four policies separately, the three
+signals and no steering. Both changes are of presentation, made after the
+results were known and recorded in the artifact; the question the study
+tested is the one the frozen plan states, and the status of every result is
+labelled where it is reported. Deviations are disclosed in Section 4.6.
 
 ### 4.2 Targets
 

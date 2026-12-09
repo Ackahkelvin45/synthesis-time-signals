@@ -2,12 +2,12 @@
 
 ## Title
 
-What should a refinement loop tell the model? Four steering signals for
-LLM-written grammar fuzzers, replicated on four C parsers
+What should a refinement loop tell the model? Four steering policies for
+LLM-written grammar fuzzers, measured on four C parsers, three held out
 
 ## Abstract (250 words)
 
-A language model can write a grammar-based input generator, and a loop can ask it for changes. What should that loop tell the model? We compare four steering policies in one loop on four C parsers, three held out, in two formats: no steering, a structural proxy needing no instrumentation, and measured coverage, with and without least-covered function names. A plan frozen before the first run fixed one primary outcome and ten replicates per cell; a second model ran on two parsers. The first working draft carries most of the result: four refinement rounds rarely move it over two coverage points, and among held-out drafts that drew, the data exclude a gain above about four. The instrumentation-free signal carries less of the coverage it stands in for than its use assumes, ordering different generators roughly as coverage does on two targets but not variants of one generator, the job the loop gives it. No comparison in the pre-specified family survives correction; measured coverage helped on one parser uncorrected, and the second model reversed that ranking. Two frozen replications followed; one supported one hypothesis, that the proxy's summary left the final below no feedback. What the draft adds over the grammar is also narrow: Grammarinator with a one-step truncation mutator, added after review, reached every ground-truth bug ours did (exploratory). Recovery from a broken draft followed the repair path, not the signal: repaired in place, 2 in 25; re-seeded from the grammar, 12 in 14. Every run and script is released.
+A language model can write a grammar-based input generator, and a loop can ask it for changes. What should that loop tell the model? We compare four steering policies in one loop on four C parsers, three held out, in two formats: no steering, a structural proxy needing no instrumentation, and measured coverage, with and without least-covered function names. A plan frozen before the first run fixed one primary outcome and ten replicates per cell; a second model ran on two parsers. The first working draft carries most of the result: four refinement rounds rarely move it over two coverage points, and among held-out drafts that drew, the data exclude a gain above about four. The instrumentation-free signal this loop was given carries less of the coverage it stands in for than its use assumes, ordering different generators roughly as coverage does on two targets but not variants of one generator, the job the loop gives it. No comparison in the pre-specified family survives correction; measured coverage helped on one parser uncorrected, and the second model reversed that ranking. Of two frozen replications, one found the proxy's summary left the final below no feedback. What the draft adds over the grammar is narrow: Grammarinator with a one-step truncation mutator reached every ground-truth bug ours did (exploratory). Recovery from a broken draft followed the repair path, not the signal (exploratory, not randomised): repaired in place, 2 in 25; re-seeded from the grammar, 12 in 14. Every run and script is released.
 
 **Keywords.** fuzzing; grammar-based test generation; large language models; property-based testing; pre-specified analysis.
 
@@ -66,17 +66,19 @@ refinement produced here, where four rounds rarely moved the first draft by more
 than about two coverage points on a base of 50 to 66; a stronger agent, access to the source and weaker first drafts
 are possible reasons (Section 9). The other is Ibrahim (2026), who drops
 the coverage signal altogether and steers refinement of a JSON generator
-from the acceptance rate and two counts computed from the generator's own
-outputs; the comparison reported there is between subsets of that signal,
-and without an instrumented build the question of whether it approximates
-the coverage it replaces cannot be put. The question here is whether the choice of signal matters as little for a
+from the acceptance rate, a count of distinct structural shapes in the
+generator's own outputs and a count of the parser's distinct rejection
+messages; the comparison reported there is a descriptive ablation over
+subsets of that signal, at four usable runs per condition and with no test
+reported, and without a coverage-instrumented build the question of whether
+the signal approximates the coverage it replaces cannot be put. The question here is whether the choice of signal matters as little for a
 cheap model that never sees
 the parser's source and is steered only by what a practitioner can observe,
 with measured coverage as an oracle for comparison. We also ask whether the
 answer survives replication with a pre-specified outcome and a correction.
 
 The assumption matters in a regime many projects are plausibly in. They have
-a grammar and a parser binary, not an instrumented build and a ten-dollar
+a grammar and a parser binary, not a coverage-instrumented build and a ten-dollar
 agent. The generator is a short program written by a cheap model that never
 sees the parser's source, its error messages or its coverage. The loop has
 to steer it with whatever it can observe: whether the generator runs,
@@ -96,7 +98,7 @@ codes, designed for this setting (C2 proxy). Measured branch and region coverage
 coverage). Or those numbers with the
 names of the five least-covered functions (C3n coverage+names). The proxy is the signal under test; the coverage arms are the oracle it
 was designed to approximate, not a guaranteed ceiling.
-Ten independent replicates per arm on three held-out C parsers and one development parser give the design enough power to detect a large between-arm effect and to bound the paired refinement delta tightly; as analysed, with collapsed replicates entering at zero, the between-arm tests are less sensitive still, so every between-arm null reads "no large effect" (Section 5.9). The answer has four parts. The grammar-seeded first working draft
+Ten independent replicates per arm on three held-out C parsers and one development parser give the design enough power to detect a large between-arm effect and to bound the paired refinement delta tightly; as analysed, with collapsed replicates entering at zero, the between-arm tests are less sensitive still, so every between-arm null reads "no large effect" (Section 5.9). The answer has five parts. The grammar-seeded first working draft
 carries most of the result: under every signal, four refinement rounds rarely change it by more than
 two coverage points, and on the held-out parsers, among first drafts that drew, the data bound the gain at about four. What that draft adds over the grammar alone is narrower than it first appears: a baseline added after the first review, a grammar expansion given a one-step truncation mutator, reached every ground-truth bug that any of our arms reached, so the generators' one advantage was the truncated values the prompt asked for rather than anything a round of refinement produced (exploratory, Section 5.6). Between policies the design can detect only large effects, and none survives correction. And an exploratory analysis finds that 9 of the 10 unusable generators were
 broken in their first draft and entered the loop's in-place repair path,
@@ -150,7 +152,7 @@ grammar (Section 6).
 
 We investigate whether a synthesis-time refinement loop for LLM-authored generators needs a steering signal, and what a loop for a cheap, blind model can be told. The design gives a fixed loop four steering policies, varies the steering policy alone, and measures the final generator on fresh draws the loop never saw, ten replicates per cell, on three held-out C parsers and one development parser of two text formats, against random text, Grammarinator on the identical grammar and an hour of AFL++, with a second author model on two of the parsers. What is new is the combination: cheap models with no access to the parser's source, an instrumentation-free structural policy, of the kind recently proposed for targets that cannot be instrumented, set beside the coverage oracle needed to test whether such a policy carries the coverage it stands in for, a replicated comparison under a frozen analysis plan, and a diagnosis of the loop's repair and event-priority behaviour. The policies differ in their edit vocabulary as well as their signal, and each arm draws its own first draft; Sections 5.11 to 5.13 hold both fixed. Ten replicates rather than five strengthen the evidence; they are not themselves a contribution. Our evaluation yields seven results:
 
-1. Four refinement rounds rarely change the first draft by more than two coverage points in either direction, so the grammar-seeded first working draft is most of the generator the loop delivers. Whether that first draft beats Grammarinator on the identical grammar depends on the target: a tie on json-parser, ahead on parson, clearly ahead on cJSON, and clearly behind on tomlc99 (Sections 5.3 and 5.4). In bug campaigns, the generators reached known bugs, including a CVE, that grammar-only Grammarinator missed in up to ten million inputs; Grammarinator with a fixed one-step truncation and delimiter mutator reached every one of them on every seed, and sooner on json-parser, so the advantage came from the prompt's request for truncated inputs, not from the model (Section 5.6). Concurrent and independent work on a JSON parser reports the same mechanism on an acceptance-rate outcome (Related work).
+1. Four refinement rounds rarely change the first draft by more than two coverage points in either direction, so the grammar-seeded first working draft is most of the generator the loop delivers. Whether that first draft beats Grammarinator on the identical grammar depends on the target: a tie on json-parser, ahead on parson, clearly ahead on cJSON, and clearly behind on tomlc99 (Sections 5.3 and 5.4). In bug campaigns, the generators reached known bugs, including a CVE, that grammar-only Grammarinator missed in up to ten million inputs; Grammarinator with a fixed one-step truncation and delimiter mutator reached every one of them on every seed, and sooner on json-parser, so the advantage came from the prompt's request for truncated inputs, not from the model (Section 5.6). Concurrent and independent work on a JSON parser reports the same mechanism on an acceptance-rate outcome: its repository records a control arm whose prompts carry no feedback and which is indistinguishable from the refined arm (Section 9).
 
 2. What the draft adds over the grammar alone is narrow, and it belongs to
 the prompt rather than to the loop. A baseline added after the first review,
@@ -166,7 +168,7 @@ baseline should include the cheapest mutation stage that its own prompt
 implies. This baseline was not pre-specified and the comparison is
 exploratory (Sections 4.5 and 5.6).
 
-3. The instrumentation-free signal carries less of what it stands in for than its use assumes. Pooled across arms, Spearman rho between the proxy score and measured coverage is +0.08 on json-parser, +0.37 on parson, +0.41 on tomlc99 and +0.23 on cJSON, and under a bootstrap that resamples replicates the interval excludes zero on parson and tomlc99 only. Within one replicate, the granularity the loop actually uses when it picks a best iteration and decides a rollback, the median rho is +0.10, +0.00, +0.35 and +0.10, and fewer than two thirds of replicates are positive on any target. The frozen weights are not the cause: over 14 weight settings, including each component alone, the within-run relation stays weak under all but one, cap mass alone. The proxy therefore orders different generators roughly as coverage does on two of the four targets, and does not reliably order variants of one generator, which is the job the loop gives it (Section 5.5).
+3. The instrumentation-free signal this loop was given carries less of what it stands in for than its use assumes (RQ3 of the frozen plan). Pooled across arms, Spearman rho between the proxy score and measured coverage is +0.08 on json-parser, +0.37 on parson, +0.41 on tomlc99 and +0.23 on cJSON, and under a bootstrap that resamples replicates the interval excludes zero on parson and tomlc99 only. Within one replicate, the granularity the loop actually uses when it picks a best iteration and decides a rollback, the median rho is +0.10, +0.00, +0.35 and +0.10, and between 47 and 64% of replicates are positive. The frozen weights are not the cause: over 14 weight settings, including each component alone, the within-run relation stays weak under all but cap mass alone, which is +0.70 on tomlc99, −0.21 on parson and undefined on the other two. Pooled under the coverage arms alone, where the proxy is not itself steering, rho is higher than the all-arm figure on every target (+0.35, +0.53, +0.51 and +0.30). The proxy therefore orders different generators roughly as coverage does on two of the four targets, and does not reliably order variants of one generator, which is the job the loop gives it (Section 5.5).
 
 4. No comparison in the pre-specified family survives correction. Measured coverage was the only signal with a detectable advantage before correction, on one held-out parser, parson (A12 0.76 against the proxy, p 0.044 uncorrected, 0.13 after Holm; Vargha-Delaney A12, the probability that a random replicate of one arm scores above a random replicate of the other, where 0.5 is no effect, Section 2.3); on a second, cJSON, it sat in the pre-specified practical band against the proxy by A12 (0.78) but not by the pre-specified test (p 0.49), and not above no steering. Under the first model the proxy never detectably beat no steering, and on cJSON it sat detectably below it before correction (A12 0.25, p 0.046, 0.14 after Holm). On parson, naming the functions to cover did worse than giving the number (A12 0.09, exploratory), suggesting that a cheap model can act on "do better" with a number attached but not on the name of a function it has never seen, although the function named was one the harness never entered (Section 3.4), so the instruction may have been unsatisfiable rather than merely unusable (Section 5.2; two later frozen plans did not confirm this direction, Sections 5.12 and 5.13). Under the second model the ranking on parson reversed: the proxy beat no steering and measured coverage did not beat the proxy, while tomlc99 stayed null. One reversal on one parser is a hypothesis, not a law: it suggests that which signal helps may depend on the author, and it is labelled exploratory (Section 5.10).
 
@@ -178,7 +180,7 @@ exploratory (Sections 4.5 and 5.6).
 
 A failure taxonomy of the author's errors, the design's measured sensitivity, ground-truth bug campaigns, and an artifact with every run, prompt, input-set hash and script complete the study.
 
-Two limits are argued later. No steered loop found a known bug more often than the no-steering arm (Section 5.6). And every null is a null at this budget and with these two cheap models; Section 5.9 states what effect the design could detect.
+Three limits are argued later. No steered loop found a known bug more often than the no-steering arm (Section 5.6). The proxy arm's nulls are evidence about this proxy, whose validity result 3 reports, and not about instrumentation-free steering in general. And every null is a null at this budget and with these two cheap models; Section 5.9 states what effect the design could detect.
 
 ## 2. Background
 
@@ -241,13 +243,13 @@ predicates its inputs fail to satisfy, in two of its three configurations
 (Vikram and Padhye 2026). Once4All synthesises SMT-solver generators once, without a refinement
 loop (Sun et al. 2026), and FuzzAgent distributes a synthesise-and-evolve
 loop driven by coverage and crashes over several agents (Lyu et al. 2026).
-Each of these loops takes coverage in some form as its signal, and each
-requires an instrumented build of the target. The exception is Ibrahim
+Each of these refinement loops takes coverage in some form as its signal,
+and each requires a coverage-instrumented build of the target. The exception is Ibrahim
 (2026), who refines a Hypothesis strategy for a JSON parser from three
 signals a black-box harness computes for itself, the acceptance rate, a
 count of distinct structural shapes and a count of distinct parser
 rejection messages, and argues that these suffice to steer refinement
-where no instrumented build can be had. That is the premise our proxy arm
+where no coverage-instrumented build can be had. That is the premise our proxy arm
 implements, and Section 5.5 tests it against a coverage oracle.
 
 A loop has two other parts that decide what the model is told. When the
@@ -350,19 +352,25 @@ acceptance rose from 58.2 to 97.1% against a static baseline with complete
 rank separation; no crash occurred in either arm, and the paper is explicit
 that the effect concerns generator validity rather than bug finding. The
 design shares our object, our grammar, an AST screen over model-authored
-code, and two of our targets. It differs in what it measures. Acceptance
+code, and two of our targets, although the archived parson run substitutes a
+human for the model as proposer and the repository's later parson
+replication uses the model. It differs in what it measures. Acceptance
 rate is the tested outcome throughout and there is by construction no
 coverage oracle, so the premise that an instrumentation-free signal stands
 in for coverage is argued rather than measured, and the risk that a
 generator driven to a high acceptance rate stops exercising the
-accept-or-reject boundary is named there as a limitation. Section 5.5
-measures that premise against a coverage oracle, and Sections 5.11 to 5.13
-ask whether the signal is needed at all. Three extensions that paper leaves
-to future work are in the design reported here: a larger sample, a target
-in a second format, and an external fuzzer under a matched execution
-budget. The accompanying repository reports, after the archived preprint, a
-pre-registered arm whose prompts carry no feedback and which is
-indistinguishable from the refined arm on acceptance, and a replication on
+accept-or-reject boundary is named there as a limitation. Its own comparison of signals is an ablation over which subset of that
+feedback the proposer sees, reported descriptively at four usable runs per
+mode with no test claimed. Section 5.5 measures the premise against a
+coverage oracle, and Sections 5.11 to 5.13 ask whether the signal is needed
+at all. Two extensions that paper leaves to future
+work are in the design reported here: a target in a second format, and a
+comparison against an external fuzzer, although ours is not at a matched
+execution budget either (Section 5.8). A third, a larger-sample replication
+of that ablation, is exceeded by the ten replicates per cell here but not by
+the fifteen runs per arm of its own main comparison. The accompanying repository reports, after the archived preprint, a
+arm, which it calls pre-registered, whose prompts carry no
+feedback and which is indistinguishable from the refined arm on acceptance, and a replication on
 parson with the same proposer in which refinement lowered it; both are
 concordant with what we find on a different outcome.
 
@@ -471,7 +479,7 @@ generator should also be set against the cheapest mutation stage its own
 prompt implies, which here matched our generators on every bug they found
 (Section 5.6). A second author model,
 run on two of the parsers, did not settle which signal to use: it reversed
-the ranking on parson, left tomlc99 null, and by effect size was the weaker author on every arm run on those two parsers (Section 5.10). A second Stage 2 parser is pre-specified and costed but unrun; an oracle that also shows the body of the least-covered function was tried in Section 5.12 and did not help, the body shown being that of a function the harness never entered. A shared-seed follow-up was run after the review: with one first draft and one edit policy, no kind of feedback detectably beat none, and richer feedback did worse (Section 5.11), a replication under a frozen plan did not confirm those directions, decided by gate-failed finals that an implementation error kept (Section 5.12), and a second frozen study with the error fixed confirmed one of them: the proxy summary lowered the final below no feedback, by 0.9 points (Section 5.13). Two more follow from the limits above and have not been run. A repair experiment would randomise the same failed generator to in-place repair with the one-change rule, in-place repair without it, and re-seeding. And one instrumentation-free signal this design never tested is the parser's own refusal: every arm here was told about its generator's outputs or about the parser's coverage, never about why an input was rejected, and a summary of distinct rejection messages and offsets would cost no more than the proxy did (Ibrahim 2026). Everything needed to check these statements is in the artifact.
+the ranking on parson, left tomlc99 null, and by effect size was the weaker author on every arm run on those two parsers (Section 5.10). A second Stage 2 parser is pre-specified and costed but unrun; an oracle that also shows the body of the least-covered function was tried in Section 5.12 and did not help, the body shown being that of a function the harness never entered. A shared-seed follow-up was run after the review: with one first draft and one edit policy, no kind of feedback detectably beat none, and richer feedback did worse (Section 5.11), a replication under a frozen plan did not confirm those directions, decided by gate-failed finals that an implementation error kept (Section 5.12), and a second frozen study with the error fixed confirmed one of them: the proxy summary lowered the final below no feedback, by 0.9 points (Section 5.13). Two more have not been run. A repair experiment would randomise the same failed generator to in-place repair with the one-change rule, in-place repair without it, and re-seeding. And one instrumentation-free signal this design never tested is the parser's own refusal: every arm here was told about its generator's outputs or about the parser's coverage, never the parser's own rejection message, and a summary of distinct rejection messages and offsets would cost no more than the proxy did (Ibrahim 2026). Everything needed to check these statements is in the artifact.
 
 The use of large language models in this work is declared in Section 4.7.
 
