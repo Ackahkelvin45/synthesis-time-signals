@@ -504,8 +504,8 @@ per-iteration statistics, provenance), every measured cell with its
 input-set hash, the campaign rows, the analysis scripts that produce every
 table and figure, the three frozen analysis plans and their amendment history, and the
 vendored parser sources at their pinned commits are in the artifact
-repository, branch paper/multi-target, tag jss-submission-2026-11:
-https://github.com/Ackahkelvin45/synthesis-time-signals/tree/jss-submission-2026-11.
+repository, branch paper/multi-target, tag jss-submission-2026-12:
+https://github.com/Ackahkelvin45/synthesis-time-signals/tree/jss-submission-2026-12.
 Every attempt, including those that failed, is a row in the batch
 manifests; the batch driver's raw logs are not included. The git history
 is the timestamp of the plans, none of which was registered with a public

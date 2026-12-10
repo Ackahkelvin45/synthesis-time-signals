@@ -1691,9 +1691,12 @@ behind it are unchanged, so this is a regeneration gap in the artifact rather
 than an error in the paper, but Data availability claims the scripts produce
 every figure. Needs either a fix to the script or a note.
 
-**Still pending.** Tag jss-submission-2026-11 points at 30e3d508 and
-origin/paper/multi-target is at the same commit, so the whole Ibrahim pass,
-D31, D32 and the drafts directory are unpushed. A reviewer following the Data
-availability link today gets an artifact whose decision log predates the
-paper's account of its own last revision. Nothing in the statement is yet
-false; it needs a push and a re-tag before submission.
+**Pushed and re-tagged (2026-12-10).** origin/paper/multi-target was at
+30e3d508, the same commit as tag jss-submission-2026-11, so the whole
+Ibrahim pass, D31, D32 and the drafts directory were unpushed. The branch is
+now pushed. Following the repository's own convention (tags 2026-10, 2026-10b
+and 2026-11 were each added rather than moved), a new annotated tag
+jss-submission-2026-12 was created rather than force-moving a published
+citable ref; jss-submission-2026-11 stays where it is as the November
+pointer. Data availability now names the new tag and URL, and the tag points
+at the commit that names it, so the statement and the artifact agree.
