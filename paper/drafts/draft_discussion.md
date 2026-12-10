@@ -94,5 +94,8 @@ binary and wants a generator, the evidence orders the work.
 **What would change the conclusion.** A practical effect that this design
 missed would need to be below about A12 0.9 under the family correction (Section 5.9). A larger
 budget, parsers with more unreached branches, and a stronger author are the three cheapest ways to look for it; a claim that a particular signal helps needs more than one author model before it generalises (Section 5.10). The AFL++ row (Section 5.8) shows that the branches the
-generators leave unreached are reachable, so headroom in the region is
-not what limits them.
+generators leave unreached are reachable, so headroom in the region is not
+what limits them on three of the four targets; at a matched input budget
+that headroom is 1 to 9 points, and on parson, the one target where the
+oracle found something to do, the best arm already matches the fuzzer, so
+there a larger budget is the only one of the three that could help.

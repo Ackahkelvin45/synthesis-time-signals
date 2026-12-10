@@ -19,5 +19,5 @@ $PY eval/equal_time.py --inputs $INPUTS $M/fixed.jsonl --out $M/equal_time.md > 
 echo "[6/9] RQ3";                [ -f $M/rq3.jsonl ] && $PY eval/rq3_report.py --cells $M/rq3.jsonl --out $M/rq3_report.md > /dev/null || true
 echo "[7/9] RQ4";                $PY eval/rq4_report.py --in eval/campaigns/rq4.jsonl --out $M/rq4_report.md > /dev/null
 echo "[8/9] AFL++ row";          [ -f $M/afl_ref.jsonl ] && $PY eval/afl_ref.py report --in $M/afl_ref.jsonl --out $M/afl_ref.md > /dev/null || echo "    (no afl_ref.jsonl yet)"
-echo "[9/9] figures F1-F6";      $PY eval/figures.py --inputs $INPUTS $M/fixed.jsonl --rq3 $M/rq3.jsonl --rq4 eval/campaigns/rq4.jsonl --outdir paper/figures > /dev/null
+echo "[9/9] figures F1-F6";      $PY eval/figures.py --inputs $INPUTS $M/fixed.jsonl --rq3 $M/rq3.jsonl --rq4 eval/campaigns/rq4.jsonl,eval/campaigns/rq4_mut.jsonl --outdir paper/figures > /dev/null
 echo "done: $(ls paper/figures | wc -l | tr -d ' ') figure files; reports in $M"

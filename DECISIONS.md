@@ -1597,3 +1597,103 @@ combination") remain accurate with the citation in place.
 the stale literal "## Abstract (about 240 words)", so the built paper's
 heading read "## Abstract (250 words)" and would have gone to the editor
 that way. It now strips whatever follows "## Abstract".
+
+## D32. Full-manuscript validation pass: seven confirmed errors fixed (2026-12-10)
+
+An independent validation pass over the whole manuscript, the artifact and
+the cited preprint confirmed seven errors. All are fixed. No measured value,
+run or frozen plan was touched.
+
+**1. The AFL++ comparison was labelled with the wrong measure, and its
+headroom argument did not survive the correction.** Section 5.8 quoted 63.9,
+69.1, 70.3 and 60.2 as coverage "at 10 000 inputs". Section 4.4 stipulates
+that phrase to mean the curve's last point; those four numbers are the
+averaged primary outcome of Table 2. The artifact's own eval/matrix/afl_ref.md
+shares the looseness ("the loop arms' numbers at 10^4 inputs are in Table 2"),
+so the numbers were the intended ones and the defect was the label. The
+consequence was not cosmetic. Recomputing the last point from
+eval/matrix/*.jsonl (curve n = 10 000 branch_reach, mean over the 20 draw
+seeds then over replicates) gives, for the best arm per target: json-parser
+76.2 (C2'), parson 81.6 (C3s), cJSON 81.8 (A5), tomlc99 80.4 (A5), against
+AFL++'s 81.2, 81.5, 82.8 and 89.5. Like for like the fuzzer leads by 5.0, 1.0
+and 9.1 points and on parson TRAILS by 0.1. Section 8's external-validity
+argument ("a fuzzer reaches 81 to 90% of it where the generators reach 60 to
+70%, so branches remained for a signal to find") and the Discussion's "what
+would change the conclusion" both rested on comparing AFL's final queue
+against the generators' averaged outcome. Both now state the matched-budget
+figures: headroom of 1 to 9 points on three targets and none on parson, which
+is the one target where the oracle showed a detectable effect. Grammarinator's
+last points, 69.3, 71.2, 70.4 and 80.3, are given alongside.
+
+**2. "The answer has five parts" enumerated four.** The count was raised in
+04f93309 without the proxy-validity part being added to the paragraph. The
+part is now stated.
+
+**3. A dropped noun in Related work.** 3e66b168 rewrote "a pre-registered arm"
+into "a arm, which it calls pre-registered". Now "a no-feedback arm", which is
+what the repository calls it.
+
+**4. Numbered result 3 misnamed its own statistic.** The four figures +0.35,
++0.53, +0.51 and +0.30 are eval/matrix/rq3_report.md's in-loop pairing, proxy
+score against branch coverage on the iteration's own 500 inputs. Result 3
+described them as the pooled proxy-vs-outcome rho restricted to the coverage
+arms, which is far weaker (+0.06, +0.09, +0.21, -0.12 under C3s), so the
+wording made the proxy look better validated than the data support in the one
+result whose point is the opposite. Section 5.5 had it right; the result now
+matches it.
+
+**5. Seven versus eight pairs starting from a failed draft.** Section 4.6 said
+seven; Section 5.13 said eight and flagged the seven as an undercount reading
+the no-feedback run only; DEVIATIONS_replication2.md deviation 4 names eight
+(parson 4 and 16, tomlc99 4, 8, 12 and 15, cjson 6 and 12). Section 4.6 now
+says eight. Section 5.13's "in six of them in every arm" is now seven, taken
+from the same deviation ("in all but parson pair 4"); this was not re-derived
+from the per-run gate records.
+
+**6. "The generators' only advantage over the grammar-only baseline".** True
+of the bug campaigns, false of coverage: Table 3 has the LLM seeds ahead of
+Grammarinator on parson (A12 0.70) and cJSON (0.94), and numbered result 1
+says so. The Discussion and Section 8 already scoped it to the campaigns;
+Finding 5 and numbered result 2 did not, and now do.
+
+**7. Figure 4's caption described a line the code does not draw.** The dotted
+mean drops only the above-scale replicates (eval/figures.py, `any(d > YMAX)`
+over `[d for d in ds if d <= YMAX]`) and retains the collapsed finals. The
+caption and the in-figure footnote both said "without off-scale replicates".
+Both corrected and f3_deltas.pdf regenerated; the regenerated figure differs
+from the published one in that footnote alone.
+
+**Also recorded.**
+
+- Section 5.5's replicate-resampling bootstrap intervals are in no released
+  script; rq3_report.md gives the independent-points intervals only. Section
+  4.7 promises the paper says so where a number came from an interactive
+  session, so Section 5.5 now says so.
+- The mutation baseline's campaigns (eval/campaigns/rq4_mut.jsonl) reach
+  Figure 7 but not rq4_report.md, and regenerate_all.sh passed only rq4.jsonl
+  to both. The figure invocation now passes both, which reproduces the
+  published f6 exactly. The report invocation was deliberately left alone:
+  merging the mutation file into rq4_report.py flips bug-issue78's
+  "positive control passed" line to False, because the mutation file's own
+  control row fails, so merging would corrupt a generated report. Section 5.6
+  now states that the mutation column is tabulated separately.
+- The Abstract's "exclude a gain above four" is now "above about four"; the
+  bound recomputed from Table 3 is 4.13 (tomlc99 A5), so the flat "four" was
+  marginally outside it. Abstract is 249 words.
+- The tomlc99 mutator comparison is now labelled a median in both places; its
+  three seeds ran 443, 10 969 and 11 568 inputs.
+
+**Found and not fixed.** eval/figures.py no longer reproduces the published
+f4_rq1.pdf: the regenerated figure loses the x-axis tick labels ("random
+text", "Gram. default", "Gram. deep"), 172 characters of extracted text
+against the published 309. The published figure is correct and the data
+behind it are unchanged, so this is a regeneration gap in the artifact rather
+than an error in the paper, but Data availability claims the scripts produce
+every figure. Needs either a fix to the script or a note.
+
+**Still pending.** Tag jss-submission-2026-11 points at 30e3d508 and
+origin/paper/multi-target is at the same commit, so the whole Ibrahim pass,
+D31, D32 and the drafts directory are unpushed. A reviewer following the Data
+availability link today gets an artifact whose decision log predates the
+paper's account of its own last revision. Nothing in the statement is yet
+false; it needs a push and a re-tag before submission.

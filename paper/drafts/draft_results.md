@@ -125,7 +125,7 @@ Figure 4 plots every replicate's delta by target and arm, with the arm mean
 as a bar; Table 3 gives the means, the up and down counts and the sign-flip
 p. Replicates whose seed generator could not draw and whose final works are set aside, because their delta is the whole final level and says nothing about refinement; a replicate whose seed failed and whose final also collapsed enters as a zero delta. Table 3 counts both cases, and its up, down and zero counts say how many replicates entered each test. Every statement about refinement in this paper is therefore conditional on a first working draft that drew.
 
-![Per-replicate change of the primary outcome from seed to final, per target and arm; bar = arm mean, dotted = mean without the off-scale replicates (triangles: above, a delta inflated by a failed seed generator; below, a delta past -8 points, a collapsed final or, on cJSON, a final whose draws time out).](figures/f3_deltas.pdf)
+![Per-replicate change of the primary outcome from seed to final, per target and arm; bar = arm mean, dotted = mean without the above-scale replicates only (triangles: above, a delta inflated by a failed seed generator; below, a delta past -8 points, a collapsed final or, on cJSON, a final whose draws time out, which the dotted mean retains).](figures/f3_deltas.pdf)
 
 **Results.** On the three held-out targets every arm's mean
 delta lies between −3.3 and +1.8 points on a scale where the seeds sit at
@@ -221,7 +221,7 @@ monotone trend, and whether the points of one replicate do.
 Spearman rho between the proxy and the primary outcome is +0.08 [−0.06,
 +0.21] on json-parser (n 208), +0.37 [+0.23, +0.49] on parson (192),
 +0.41 [+0.28, +0.52] on tomlc99 (204) and +0.23 [+0.08, +0.36] on cJSON
-(175). Those intervals treat the points as independent, which they are not, since one replicate contributes up to five; a bootstrap that resamples replicates widens them to [−0.08, +0.24], [+0.12, +0.57], [+0.17, +0.60] and [−0.03, +0.45]. The relation is monotone on parson and tomlc99, not distinguishable from zero on cJSON once clustering is respected, and absent on the development target. Under the coverage arms the loop also recorded branch
+(175). Those intervals treat the points as independent, which they are not, since one replicate contributes up to five; a bootstrap that resamples replicates widens them to [−0.08, +0.24], [+0.12, +0.57], [+0.17, +0.60] and [−0.03, +0.45] (computed in an interactive session over the released per-iteration data, not by a released script; the report script gives the independent-points intervals only). The relation is monotone on parson and tomlc99, not distinguishable from zero on cJSON once clustering is respected, and absent on the development target. Under the coverage arms the loop also recorded branch
 coverage on the same inputs the proxy was computed from, which removes
 measurement noise: rho +0.35, +0.53, +0.51 and +0.30, above the pooled
 value on every target, though over the coverage arms only.
@@ -254,7 +254,7 @@ is unfixed upstream, the pinned HEAD;
 a campaign counts as triggered when an input's normalised crash signature
 matches the proof of concept's. Figure 7 shows, per bug, the fraction of an
 arm's campaigns that had triggered it after n inputs, with the fixed
-references dashed; the table counts triggered campaigns; the last column is the mutation baseline added after the review (Section 4.5), two variants on JSON and one on TOML, three seeds each, with the median inputs to trigger.
+references dashed; the table counts triggered campaigns; the last column is the mutation baseline added after the review (Section 4.5; its campaigns are in eval/campaigns/rq4_mut.jsonl and are tabulated separately from eval/matrix/rq4_report.md, which covers the arms and the pre-specified references only), two variants on JSON and one on TOML, three seeds each, with the median inputs to trigger.
 
 ![Fraction of an arm's campaigns that had triggered the bug after n inputs, per ground-truth bug; baselines dashed (Grammarinator), dotted (random text) and dash-dot (Grammarinator with mutation).](figures/f6_rq4.pdf)
 
@@ -330,7 +330,7 @@ first pass and were rerun by the Stage 1 rule; one control failed under
 the scheduler in every attempt and passed in every direct call, so that
 campaign was run directly with the same command (decision log, D30).
 
-**Finding 5.** No steered loop found a known bug more often than the no-steering arm, whose generators stay close to their first drafts, and no LLM arm found a bug that Grammarinator with a one-step truncation mutator does not also find. On the two bugs where the arms differed, json-parser and cJSON, the mutator reached them in a median of 2 to 2 973 inputs against the arms' hundreds to tens of thousands; on tomlc99 issue 50 the proxy and no-steering arms reached the bug in fewer inputs (6 361 and 3 693) than the mutator's 10 969. The generators' only advantage over the grammar-only baseline was the truncated values the prompt asked for. On the development target, where the crash-first rule acted, the proxy loop found the bugs less often than no steering did.
+**Finding 5.** No steered loop found a known bug more often than the no-steering arm, whose generators stay close to their first drafts, and no LLM arm found a bug that Grammarinator with a one-step truncation mutator does not also find. On the two bugs where the arms differed, json-parser and cJSON, the mutator reached them in a median of 2 to 2 973 inputs against the arms' hundreds to tens of thousands; on tomlc99 issue 50 the proxy and no-steering arms reached the bug in a median of fewer inputs (6 361 and 3 693) than the mutator's 10 969, whose three seeds ranged from 443 to 11 568. In the campaigns, then, the generators' only advantage over the grammar-only baseline was the truncated values the prompt asked for; on coverage they were ahead of Grammarinator on two of the four targets (Finding 3). On the development target, where the crash-first rule acted, the proxy loop found the bugs less often than no steering did.
 
 ### 5.7 RQ5: how the author fails
 
@@ -412,17 +412,23 @@ runs per target, and the final queue replayed in creation order through
 the study's coverage build. In one hour and about 5.9 to 6.2 million executions
 AFL++ reaches 81.2, 81.5, 82.8 and 89.5% of the reachable branches on
 json-parser, parson, cJSON and tomlc99, with under one point of spread
-across runs and no crash saved. That is above the best LLM arm's final on
-every target (63.9 on json-parser, counting the C2' follow-up, and 69.1,
-70.3 and 60.2 at 10 000 inputs) and above
-Grammarinator (63.9, 64.8, 65.0 and 65.1). The comparison is not at equal
-budget: the generators are measured on ten thousand inputs drawn once, the
-fuzzer on five hundred times as many executions with feedback. The row
-bounds what the region allows and shows that the branches the generators
-leave unreached are reachable; the margin is smallest on parson and cJSON,
-within a tenth of a point of each other, and largest
-on tomlc99, where the grammar-derived generators are furthest from the
-fuzzer.
+across runs and no crash saved. That is above the best LLM arm's primary
+outcome on every target (63.9 on json-parser, counting the C2' follow-up,
+and 69.1, 70.3 and 60.2) and above Grammarinator's (63.9, 64.8, 65.0 and
+65.1). Those are the averaged outcome of Section 4.4 rather than the
+curve's last point, and AFL's figure is its final queue, so the like-for-like
+comparison is against the generators' coverage at 10 000 inputs. There the
+best arm reaches 76.2, 81.6, 81.8 and 80.4 and Grammarinator 69.3, 71.2,
+70.4 and 80.3, so AFL++ leads by 5.0 points on json-parser, 1.0 on cJSON
+and 9.1 on tomlc99, and on parson it trails the coverage arm by 0.1. The
+comparison is not at equal budget either way: the generators are measured
+on ten thousand inputs drawn once, the fuzzer on five hundred times as many
+executions with feedback. The row still bounds what the region allows and
+shows that branches the generators leave unreached are reachable, but at a
+matched input budget the headroom it exposes is a few points on the JSON
+parsers rather than the twenty the averaged outcome would suggest. It is
+largest on tomlc99, where the grammar-derived generators are furthest from
+the fuzzer, and on parson there is none left at this budget.
 
 **Table 8.** AFL++ reference row: afl-clang-fast without sanitizers,
 afl-fuzz defaults, one valid seed, 3 600 s per run, five runs per target;
@@ -548,7 +554,7 @@ may depend on the author. The second model is by effect size the weaker author o
 
 **Design.** A policy, strict, discards a generator still below the gate after its one in-iteration repair, so the next round refines the last working generator; earlier policies are unchanged. A plan frozen with its code before any run (artifact commit c087c6c9, 5 November 2026) and pushed to the public repository before the first run fixed two one-sided hypotheses, Holm at 0.05: names below numbers (K1, Q3 minus Q2) and the proxy summary below no feedback (K2, Q1 minus Q0). From 24 new no-steering runs per parser (B6), the first twenty drafts that drew were branched into arms built as R0 to R3 under strict (Q0 to Q3): 60 pairs, twice Section 5.12. Statistic, test and collapse rule are as there: each cell still erroring after the one re-measurement scores 0 in its final's mean, and a final holding any such cell is labelled collapsed, which selects the pairs the secondary rows drop. Both contrasts over pairs with neither final collapsed were pre-specified as secondary, outside the family. The 312 retained runs ran from 5 to 13 November 2026 for 6.32 USD; the analysis was run once, after all 4 800 arm cells.
 
-**Deviations.** Seven, each recorded before the analysis (eval/followup/DEVIATIONS_replication2.md). Five are infrastructure (launcher failures, a balance gate, a host restart, sleep on battery) and changed no cell. Two touch the protocol. The draft rule's code accepts a draft when the earliest iteration with a generator draws, not iteration 1 as written, so eight pairs (parson 2, tomlc99 4, cJSON 2) begin by repairing a failed draft, in six of them in every arm; the arms of a pair still share the draft, and the gate-repair prompt carries no arm signal, so where the repair succeeded in one arm and not in another the two diverge by sampling alone. (The report's descriptive line counts 1, 4 and 2, reading the no-feedback run only.) And a 6 GB memory cap on draws was added after one final (parson Q3, replicate 16) restarted the host; it changes no value below the cap, and that final is collapsed either way; after the one re-measurement it errors on 19 of 20 seeds. Under the rule as written, tomlc99 would have yielded only 16 drawing drafts of 23 (parson 20, cJSON 21) and the study would have needed further no-steering replicates; the rule as computed was kept for the 59 pairs already run, and pair 19 of tomlc99 was taken from replicate 24, the only unused tomlc99 replicate whose iteration-1 cells all draw, after the code had accepted a replicate whose iteration 1 wrote no generator at all. Within a pair the four arms still share one draft, so the paired contrasts are unaffected; what the deviation changes is which pairs entered. Four of the eight affected pairs are tomlc99's, and tomlc99 is the parser whose cell runs against the pooled direction on K1, so K1's tomlc99 estimate is the figure in this study most sensitive to the rule.
+**Deviations.** Seven, each recorded before the analysis (eval/followup/DEVIATIONS_replication2.md). Five are infrastructure (launcher failures, a balance gate, a host restart, sleep on battery) and changed no cell. Two touch the protocol. The draft rule's code accepts a draft when the earliest iteration with a generator draws, not iteration 1 as written, so eight pairs (parson 2, tomlc99 4, cJSON 2) begin by repairing a failed draft, in seven of them in every arm; the arms of a pair still share the draft, and the gate-repair prompt carries no arm signal, so where the repair succeeded in one arm and not in another the two diverge by sampling alone. (The report's descriptive line counts 1, 4 and 2, reading the no-feedback run only.) And a 6 GB memory cap on draws was added after one final (parson Q3, replicate 16) restarted the host; it changes no value below the cap, and that final is collapsed either way; after the one re-measurement it errors on 19 of 20 seeds. Under the rule as written, tomlc99 would have yielded only 16 drawing drafts of 23 (parson 20, cJSON 21) and the study would have needed further no-steering replicates; the rule as computed was kept for the 59 pairs already run, and pair 19 of tomlc99 was taken from replicate 24, the only unused tomlc99 replicate whose iteration-1 cells all draw, after the code had accepted a replicate whose iteration 1 wrote no generator at all. Within a pair the four arms still share one draft, so the paired contrasts are unaffected; what the deviation changes is which pairs entered. Four of the eight affected pairs are tomlc99's, and tomlc99 is the parser whose cell runs against the pooled direction on K1, so K1's tomlc99 estimate is the figure in this study most sensitive to the rule.
 
 **Table 11. Second frozen study: pooled mean paired difference in coverage points [95% CI], erroring cells at 0; per parser, mean (pairs up/down). Holm over K1 and K2; secondary rows uncorrected.**
 

@@ -188,7 +188,7 @@ def f3(loop, outdir):
         ax.grid(True, axis="y")
     axes[0].set_ylabel("final minus seed (AUC points)")
     fig.text(0.5, -0.04, "triangles: off-scale replicates (up: the seed generator failed, so the delta is the whole final level; "
-             "down: the final generator collapsed). Bar = arm mean; dotted = mean without off-scale replicates.", ha="center", fontsize=6, color="#333")
+             "down: the final generator collapsed, which the dotted mean retains). Bar = arm mean; dotted = mean without the above-scale replicates only.", ha="center", fontsize=6, color="#333")
     fig.tight_layout()
     fig.savefig(outdir / "f3_deltas.pdf", bbox_inches="tight")
     fig.savefig(outdir / "f3_deltas.png", dpi=200, bbox_inches="tight")
