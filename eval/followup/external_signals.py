@@ -75,8 +75,6 @@ def cell_signals(job: tuple) -> dict:
     keep = _TOML_KEEP if target == "tomlc99" else _JSON_KEEP
     rec["n_inputs"] = len(inputs)
     rec["s2_fingerprints"] = len({fingerprint(s, keep) for s in inputs})
-    if not want_reject:
-        return rec
     import targets as _t
     from collections import Counter
     from runner import run_once
@@ -93,8 +91,9 @@ def cell_signals(job: tuple) -> dict:
             msgs.add((r.stderr or b"").decode("utf-8", "replace").strip()[:300])
         else:
             other += mult
-    rec.update(s3_rejection_sigs=len(msgs), n_accepted=accepted,
-               n_rejected=rejected, n_other=other)
+    rec.update(n_accepted=accepted, n_rejected=rejected, n_other=other)
+    if want_reject:                              # parson returns NULL with no diagnostic
+        rec["s3_rejection_sigs"] = len(msgs)
     return rec
 
 

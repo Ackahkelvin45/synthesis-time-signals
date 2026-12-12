@@ -71,7 +71,7 @@ def main() -> None:
         sig[key]["s2_fingerprints"].append(r["s2_fingerprints"])
         if "s3_rejection_sigs" in r:
             sig[key]["s3_rejection_sigs"].append(r["s3_rejection_sigs"])
-        if r.get("n_inputs"):
+        if r.get("n_inputs") and "n_accepted" in r:
             sig[key]["s1_acceptance"].append(r["n_accepted"] / r["n_inputs"])
 
     L = ["# Do an independently designed instrumentation-free signal set track coverage?", "",
