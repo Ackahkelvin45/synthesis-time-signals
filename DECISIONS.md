@@ -1747,3 +1747,63 @@ coverage points, the 4 to 10 point shift Section 5.9 derives for the
 corrected test, and with the tighter 4.1-point bound on what refinement adds,
 keeping the A12 figure as a secondary gloss. No claim changed, only which
 half of the same fact is stated first.
+
+## D34. The external-signal validity test, and what it changes (2026-12-12)
+
+The measurement planned in D33's follow-up ran to completion: all 2 337 cells
+(779 generators x 3 draw seeds), 13 dropped for draw errors that are
+generator pathologies rather than measurement faults (three json-parser
+generators exceed 6 GB drawing; ten tomlc99 generators cannot fill 1 000
+inputs in 30 attempts). Report: eval/followup/external_signals.md.
+
+**A defect in our own measurement, found and fixed.** The first pass gated the
+whole parser pass on want_reject, so marking parson as emitting no rejection
+diagnostic silently dropped its **acceptance rate** too, which parson's exit
+codes do distinguish. parson is the primary analysis's most informative target,
+being the one where the coverage oracle showed a detectable advantage, so the
+first pass could not have answered the question. Fixed in 42b92ce9 and parson's
+576 cells re-measured. Validation: two re-measured cells reproduce the study's
+recorded acceptance exactly (0.373, 0.356) and the fingerprint counts are
+unchanged from the first pass.
+
+**Result against the frozen hypotheses.** E2 (within-replicate median below
++0.4 for every signal) holds on all three JSON parsers, the primary analysis,
+and fails on tomlc99. E1 and E3 fail: six of eleven signal-target pairs fall in
+the predicted band, and acceptance rate is the weakest within a replicate on
+three targets but the strongest on the development target. Under the
+replicate-level bootstrap two of eleven pairs exclude zero, against our proxy's
+two of four targets. On parson every computable signal of his is flat to
+slightly negative against our proxy's +0.37.
+
+**The one counterexample, and why it is not suppressed.** Distinct rejection
+messages on tomlc99 give +0.49 [+0.26, +0.67], more coverage than any signal
+this study steered on. The plan's "our TOML adaptation" caveat covers the
+fingerprint alphabet, signal 2, and does **not** cover signal 3, so that caveat
+cannot be used to discount this figure and is not. It is reported in Section
+5.5 as the exception it is, with the observation that across the three targets
+where signal 3 is computable the values order as the reachable-region size
+(9, 13, 53 functions), explicitly noted as three points and not a test, and
+with the counter-observation that message count is not message content: cJSON
+emits a median 266 distinct messages against tomlc99's 45, because its
+diagnostic embeds a byte offset, and is the weaker signal.
+
+**What this changes in the argument.** Result 3's generalisation beyond our own
+proxy is now measured rather than asserted, which closes the "your proxy was
+simply badly designed" objection on the primary analysis. But the paper no
+longer rests on signal weakness, since we have ourselves produced a
+counterexample to it. The Discussion now leads with the **oracle ceiling**: the
+coverage arms were given the quantity every instrumentation-free signal
+approximates, which bounds what approximating it can achieve, and on three of
+four targets that did not detectably beat no steering. That claim does not
+depend on how good any proxy is. The future-work sentence on steering by the
+parser's refusal is retained and strengthened: it is now the experiment this
+result most clearly motivates, and no arm here was given that signal.
+
+**Open.** The Abstract is 260 words, up from 249, because the external-signal
+clause was added. If the Guide for Authors caps it at 250 the clause has to go
+and the result stays in result 3 and Section 5.5 only; the alternative was
+cutting the counterexample from the Abstract and stating only the favourable
+half, which was rejected. Two earlier trims that would have saved the words
+were reverted because they reintroduced known errors: "a gain above four" must
+read "above about four" (the bound is 4.13, D32) and the repair result must
+keep "not randomised".

@@ -53,7 +53,17 @@ decides a rollback, the median correlation with coverage runs from zero to
 +0.35. A signal that cannot reliably order variants of one generator cannot
 reliably steer edits to one generator, so the proxy arm's nulls are
 evidence about this proxy rather than about instrumentation-free steering in
-general. Its outcomes match. It never detectably beat no steering on any
+general. Its outcomes match. How far that generalises is now partly
+measured rather than argued: three signals designed independently of ours do
+no better on the three JSON parsers and worse on parson, under a plan frozen
+before they were computed (Section 5.5). But one of them, the count of
+distinct rejection messages on tomlc99, carries more of the coverage than any
+signal this study steered on, so signal weakness is not the claim we rest on.
+The claim that does not depend on it is the oracle ceiling. The coverage arms
+were given the quantity every instrumentation-free signal approximates, which
+bounds what approximating it can achieve, and on three of the four targets
+that did not detectably beat no steering. A better signal cannot carry more
+than the thing it stands in for. It never detectably beat no steering on any
 target under the first model, and on cJSON sat detectably below it
 before correction, while beating it on one target under the second (A12 0.79,
 exploratory), so it does not earn its place as a general component. But it is also not the reason refinement fails: on tomlc99 the
