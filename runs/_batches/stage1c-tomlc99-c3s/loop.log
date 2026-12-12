@@ -1,0 +1,215 @@
+
+=== 2026-09-13T08:09:57Z tomlc99 C3s-rep1: --target tomlc99 --run-name C3s-rep1 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: Expected a SearchStrategy but got elements=None (type=NoneType)); one repair re-prompt
+[live] iter 2: generator raised (InvalidArgument: Expected a SearchStrategy but got elements=None (type=NoneType)); one repair re-prompt
+[live] iter 3: generator raised (InvalidArgument: Expected a SearchStrategy but got elements=None (type=NoneType)); one repair re-prompt
+[live] iter 4: generator raised (InvalidArgument: Expected a SearchStrategy but got elements=None (type=NoneType)); one repair re-prompt
+[live] iter 4: repair failed (import: NameError: name 'value' is not defined)
+[live] iter 5: generator raised (InvalidArgument: Expected a SearchStrategy but got elements=None (type=NoneType)); one repair re-prompt
+[live] iter 5: acc=0.467 novelty=66 cap_mass=0.0 score=76.4 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 76.4%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=44946  tokens_out=43519  est_cost=$0.0600
+
+=== 2026-09-13T08:12:35Z tomlc99 C3s-rep2: --target tomlc99 --run-name C3s-rep2 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.369 novelty=54 cap_mass=0.171 score=70.1 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 70.1%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.431 novelty=65 cap_mass=0.172 score=68.3 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 68.3%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.434 novelty=65 cap_mass=0.178 score=71.7 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 71.7%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.4 novelty=55 cap_mass=0.2 score=69.1 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 69.1%; reach parser code the current inputs never execute)
+[live] iter 5: strategy rejected (strategy does not parse: invalid syntax (<unknown>, line 1)); rolling back
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=26930  tokens_out=30177  est_cost=$0.0405
+
+=== 2026-09-13T08:16:49Z tomlc99 C3s-rep3: --target tomlc99 --run-name C3s-rep3 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (import: RecursionError: maximum recursion depth exceeded); rolling back
+[live] iter 2: generator raised (InvalidArgument: text(characters(exclude_characters='\n\r\x00='), min_size=10000, max_size=10000) can never generate a value, because min_size is larger than Hypothesis supports.  Including it is at b); one repair re-prompt
+[live] iter 2: acc=0.435 novelty=35 cap_mass=0.274 score=66.9 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 66.9%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.434 novelty=43 cap_mass=0.285 score=69.0 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 69.0%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.529 novelty=74 cap_mass=0.114 score=70.4 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 70.4%; reach parser code the current inputs never execute)
+[live] iter 5: strategy rejected (strategy does not parse: invalid syntax (<unknown>, line 1)); rolling back
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=27768  tokens_out=30909  est_cost=$0.0415
+
+=== 2026-09-13T08:20:15Z tomlc99 C3s-rep4: --target tomlc99 --run-name C3s-rep4 --oracle coverage_scalar
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 36 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 40 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 197 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 201 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1003 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1011 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 999 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1408 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 44 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 36 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 40 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 197 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 201 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1003 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1011 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 999 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1408 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 44 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 36 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 40 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 197 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 201 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1003 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1011 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 999 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1408 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 44 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 36 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 40 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 197 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 201 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1003 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1011 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 999 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1408 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 44 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 36 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 40 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 197 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 201 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1003 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1011 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 999 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1408 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 44 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 36 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 40 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 197 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 201 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1003 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1011 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 999 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 1408 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 44 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.086 novelty=19 cap_mass=0.0 score=58.1 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 58.1%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.133 novelty=25 cap_mass=0.0 score=60.1 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 60.1%; reach parser code the current inputs never execute)
+[live] iter 3: generator raised (AttributeError: 'SampledFromStrategy' object has no attribute 'join'); one repair re-prompt
+[live] iter 4: generator raised (AttributeError: 'SampledFromStrategy' object has no attribute 'join'); one repair re-prompt
+[live] iter 5: generator raised (AttributeError: 'SampledFromStrategy' object has no attribute 'join'); one repair re-prompt
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=34571  tokens_out=33403  est_cost=$0.0461
+
+=== 2026-09-13T08:23:14Z tomlc99 C3s-rep5: --target tomlc99 --run-name C3s-rep5 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.306 novelty=46 cap_mass=0.318 score=73.7 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 73.7%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.3 novelty=35 cap_mass=0.352 score=67.5 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 67.5%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.366 novelty=40 cap_mass=0.189 score=66.3 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 66.3 < best 73.7)
+[live] iter 4: acc=0.314 novelty=30 cap_mass=0.409 score=70.0 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 70.0%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.38 novelty=34 cap_mass=0.271 score=64.8 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 64.8 < best 73.7)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=20226  tokens_out=22833  est_cost=$0.0306
+
+=== 2026-09-13T08:27:26Z tomlc99 C3s-rep6: --target tomlc99 --run-name C3s-rep6 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.491 novelty=85 cap_mass=0.0 score=72.9 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 72.9%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.389 novelty=65 cap_mass=0.0 score=73.8 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 73.8%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.551 novelty=81 cap_mass=0.0 score=69.1 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 69.1%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.651 novelty=73 cap_mass=0.0 score=70.1 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 70.1%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.654 novelty=69 cap_mass=0.0 score=63.4 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 63.4 < best 73.8)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=19956  tokens_out=21502  est_cost=$0.0290
+
+=== 2026-09-13T08:31:40Z tomlc99 C3s-rep7: --target tomlc99 --run-name C3s-rep7 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.547 novelty=91 cap_mass=0.237 score=64.9 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 64.9%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.529 novelty=98 cap_mass=0.189 score=71.3 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 71.3%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.573 novelty=95 cap_mass=0.223 score=68.3 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 68.3%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.453 novelty=72 cap_mass=0.373 score=64.6 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 64.6%; reach parser code the current inputs never execute)
+[live] iter 5: strategy rejected (strategy does not parse: unterminated string literal (detected at line 855) (<unknown>, line 855)); rolling back
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=25348  tokens_out=28595  est_cost=$0.0383
+
+=== 2026-09-13T08:35:52Z tomlc99 C3s-rep8: --target tomlc99 --run-name C3s-rep8 --oracle coverage_scalar
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 59 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/.venv/lib/python3.13/site-packages/hypothesis/strategies/_internal/lazy.py:168: HypothesisWarning: Generating overly large repr. This is an expensive operation, and with a length of 59 kB is unlikely to be useful. Use -Wignore to ignore the warning, or -Werror to get a traceback.
+  self.__representation = repr_call(
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: The following elements in alphabet are not of length one, which leads to violation of size constraints:  ['\\"', '\\\\', '\\/', '\\b', '\\f', '\\n', '\\r', '\\t']); one repair re-prompt
+[live] iter 2: generator raised (InvalidArgument: The following elements in alphabet are not of length one, which leads to violation of size constraints:  ['\\"', '\\\\', '\\/', '\\b', '\\f', '\\n', '\\r', '\\t']); one repair re-prompt
+[live] iter 3: generator raised (InvalidArgument: The following elements in alphabet are not of length one, which leads to violation of size constraints:  ['\\"', '\\\\', '\\/', '\\b', '\\f', '\\n', '\\r', '\\t']); one repair re-prompt
+[live] iter 4: generator raised (InvalidArgument: The following elements in alphabet are not of length one, which leads to violation of size constraints:  ['\\"', '\\\\', '\\/', '\\b', '\\f', '\\n', '\\r', '\\t']); one repair re-prompt
+[live] iter 5: generator raised (InvalidArgument: Got '\\"' (length 2 != 1)); one repair re-prompt
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=46160  tokens_out=44297  est_cost=$0.0612
+
+=== 2026-09-13T08:38:08Z tomlc99 C3s-rep9: --target tomlc99 --run-name C3s-rep9 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.436 novelty=51 cap_mass=0.217 score=71.8 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 71.8%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.587 novelty=66 cap_mass=0.122 score=74.2 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 74.2%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.51 novelty=70 cap_mass=0.101 score=75.8 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 75.8%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.56 novelty=59 cap_mass=0.092 score=75.4 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 75.4%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.588 novelty=79 cap_mass=0.098 score=74.0 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 74.0%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=22659  tokens_out=23930  est_cost=$0.0324
+
+=== 2026-09-13T08:42:20Z tomlc99 C3s-rep10: --target tomlc99 --run-name C3s-rep10 --oracle coverage_scalar
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (dunder attribute access: __class__); rolling back
+[live] iter 2: acc=0.497 novelty=52 cap_mass=0.523 score=69.4 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 69.4%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.52 novelty=58 cap_mass=0.363 score=75.2 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 75.2%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.594 novelty=61 cap_mass=0.327 score=72.6 crash=False deviations=[] -> next: increase_branch_coverage (branch coverage is 72.6%; reach parser code the current inputs never execute)
+[live] iter 5: strategy rejected (strategy does not parse: unterminated string literal (detected at line 860) (<unknown>, line 860)); rolling back
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=22038  tokens_out=26230  est_cost=$0.0348

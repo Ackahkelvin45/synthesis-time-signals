@@ -1,0 +1,188 @@
+{
+  "mode": "gpt-5-mini",
+  "validate_acceptance": 0.18900000000000003,
+  "summary": {
+    "outcomes": {
+      "valid": 36,
+      "reject": 314
+    },
+    "acceptance_rate": 0.103,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_table",
+      "comment",
+      "document",
+      "dotted_key",
+      "expression",
+      "key",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "table",
+      "unquoted_key"
+    ],
+    "productions_gap": [
+      "key_value",
+      "value",
+      "string",
+      "integer",
+      "floating_point",
+      "bool_",
+      "date_time",
+      "array_",
+      "array_values",
+      "comment_or_nl",
+      "nl_or_comment",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "DEC_INT",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 11,
+    "divergences": 15,
+    "divergence_examples": [
+      "b'\"\\\\n\"=\"\\\\n\"\\n'",
+      "b'[[\\'\\x11\\xf0\\x95\\x96\\x87\\']]\\n[\"\\\\r\\xc3\\x8d\\xc4\\xa6\\xc4\\xbc\\xc3\\x8f\\xc6\\xad\\xc3\\x96\"]'",
+      "b'[[\"\\\\n\".\"\\\\n\"]]\\n'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expects ]]",
+        53
+      ],
+      [
+        "line 1: unterminated s-quote",
+        36
+      ],
+      [
+        "line 1: bad key",
+        29
+      ],
+      [
+        "line 1: missing =",
+        24
+      ],
+      [
+        "line 1: invalid or missing key",
+        21
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 36,
+      "reject": 314
+    },
+    "acceptance_rate": 0.103,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_table",
+      "comment",
+      "document",
+      "dotted_key",
+      "expression",
+      "key",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "table",
+      "unquoted_key"
+    ],
+    "productions_gap": [
+      "key_value",
+      "value",
+      "string",
+      "integer",
+      "floating_point",
+      "bool_",
+      "date_time",
+      "array_",
+      "array_values",
+      "comment_or_nl",
+      "nl_or_comment",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "DEC_INT",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 11,
+    "divergences": 15,
+    "divergence_examples": [
+      "b'\"\\\\n\"=\"\\\\n\"\\n'",
+      "b'[[\\'\\x11\\xf0\\x95\\x96\\x87\\']]\\n[\"\\\\r\\xc3\\x8d\\xc4\\xa6\\xc4\\xbc\\xc3\\x8f\\xc6\\xad\\xc3\\x96\"]'",
+      "b'[[\"\\\\n\".\"\\\\n\"]]\\n'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 91.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 91.0
+}

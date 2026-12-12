@@ -1,0 +1,119 @@
+
+=== 2026-09-13T20:15:32Z tomlc99 C2R-rep1: --target tomlc99 --run-name C2R-rep1 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.169 novelty=26 cap_mass=0.153 score=199.1 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 2: acc=0.303 novelty=35 cap_mass=0.038 score=200.8 crash=False deviations=[] -> next: add_or_upweight_production (inline_table_keyvals_non_empty)
+[live] iter 3: acc=0.166 novelty=29 cap_mass=0.138 score=226.8 crash=False deviations=[] -> next: add_or_upweight_production (ML_LITERAL_STRING)
+[live] iter 4: acc=0.154 novelty=28 cap_mass=0.056 score=189.1 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 189.1 < best 226.8)
+[live] iter 5: acc=0.114 novelty=23 cap_mass=0.15 score=166.0 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 166.0 < best 226.8)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=24901  tokens_out=22918  est_cost=$0.0319
+
+=== 2026-09-13T20:19:26Z tomlc99 C2R-rep2: --target tomlc99 --run-name C2R-rep2 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: text(characters(categories=(), include_characters='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_'), min_size=10000, max_size=10000) can never generate a value, beca); one repair re-prompt
+[live] iter 1: acc=0.577 novelty=37 cap_mass=0.22 score=211.4 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 2: acc=0.523 novelty=45 cap_mass=0.224 score=244.5 crash=False deviations=[] -> next: add_or_upweight_production (ML_BASIC_STRING)
+[live] iter 3: acc=0.46 novelty=48 cap_mass=0.174 score=206.5 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 206.5 < best 244.5)
+[live] iter 4: acc=0.546 novelty=33 cap_mass=0.257 score=188.1 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 188.1 < best 244.5)
+[live] iter 5: acc=0.506 novelty=44 cap_mass=0.266 score=214.3 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 214.3 < best 244.5)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=22207  tokens_out=19448  est_cost=$0.0274
+
+=== 2026-09-13T20:23:19Z tomlc99 C2R-rep3: --target tomlc99 --run-name C2R-rep3 --repair reseed
+Exception ignored in: <function gc_cumulative_time.<locals>.gc_callback at 0x11108ea20>
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/tomllib/_parser.py", line 275, in skip_comments_and_array_ws
+RecursionError: maximum recursion depth exceeded
+Exception ignored in: <function gc_cumulative_time.<locals>.gc_callback at 0x11108ea20>
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/tomllib/_parser.py", line 275, in skip_comments_and_array_ws
+RecursionError: maximum recursion depth exceeded
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: text(characters(categories=(), include_characters=('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A); one repair re-prompt
+[live] iter 1: repair failed (import: NameError: name '_array' is not defined)
+[live] iter 2: acc=0.497 novelty=54 cap_mass=0.345 score=245.9 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 3: acc=0.523 novelty=59 cap_mass=0.279 score=259.6 crash=False deviations=[] -> next: add_or_upweight_production (ML_BASIC_STRING)
+[live] iter 4: acc=0.56 novelty=54 cap_mass=0.214 score=253.3 crash=False deviations=[] -> next: add_or_upweight_production (inline_table_keyvals_non_empty)
+[live] iter 5: acc=0.423 novelty=72 cap_mass=0.108 score=294.2 crash=False deviations=[] -> next: fix_feature_encoding (duplicate_keys probe accepted only 0%)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=25560  tokens_out=23638  est_cost=$0.0329
+
+=== 2026-09-13T20:26:47Z tomlc99 C2R-rep4: --target tomlc99 --run-name C2R-rep4 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.26 novelty=18 cap_mass=0.0 score=133.0 crash=False deviations=[] -> next: add_or_upweight_production (floating_point)
+[live] iter 2: acc=0.186 novelty=19 cap_mass=0.0 score=149.0 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 3: acc=0.269 novelty=20 cap_mass=0.0 score=185.0 crash=False deviations=[] -> next: add_or_upweight_production (date_time)
+[live] iter 4: acc=0.186 novelty=21 cap_mass=0.0 score=171.0 crash=False deviations=[] -> next: add_or_upweight_production (string)
+[live] iter 5: acc=0.194 novelty=23 cap_mass=0.0 score=158.0 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 158.0 < best 185.0)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=23719  tokens_out=22695  est_cost=$0.0314
+
+=== 2026-09-13T20:30:28Z tomlc99 C2R-rep5: --target tomlc99 --run-name C2R-rep5 --repair reseed
+Exception ignored in: <function gc_cumulative_time.<locals>.gc_callback at 0x10b331d00>
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/tomllib/_parser.py", line 275, in skip_comments_and_array_ws
+RecursionError: maximum recursion depth exceeded
+Exception ignored in: <function gc_cumulative_time.<locals>.gc_callback at 0x10b331d00>
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/tomllib/_parser.py", line 275, in skip_comments_and_array_ws
+RecursionError: maximum recursion depth exceeded
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (strategy does not parse: unterminated string literal (detected at line 855) (<unknown>, line 855)); rolling back
+[live] iter 2: acc=0.443 novelty=62 cap_mass=0.368 score=259.4 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 3: acc=0.483 novelty=75 cap_mass=0.284 score=285.7 crash=False deviations=[] -> next: add_or_upweight_production (NAN)
+[live] iter 4: acc=0.529 novelty=71 cap_mass=0.389 score=278.8 crash=False deviations=[] -> next: add_or_upweight_production (ML_BASIC_STRING)
+[live] iter 5: acc=0.443 novelty=68 cap_mass=0.406 score=256.1 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 256.1 < best 285.7)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=22091  tokens_out=24281  est_cost=$0.0327
+
+=== 2026-09-13T20:34:56Z tomlc99 C2R-rep6: --target tomlc99 --run-name C2R-rep6 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.397 novelty=73 cap_mass=0.0 score=278.0 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 2: acc=0.574 novelty=54 cap_mass=0.0 score=254.0 crash=False deviations=[] -> next: revert_last_edit (acceptance 0.397->0.574 but novelty 73->54 (quiet failure))
+[live] iter 3: acc=0.411 novelty=69 cap_mass=0.0 score=279.0 crash=False deviations=[] -> next: add_or_upweight_production (LOCAL_DATE_TIME)
+[live] iter 4: acc=0.414 novelty=76 cap_mass=0.0 score=271.0 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 5: acc=0.323 novelty=57 cap_mass=0.0 score=262.0 crash=False deviations=[] -> next: add_or_upweight_production (INF)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=19860  tokens_out=17217  est_cost=$0.0243
+
+=== 2026-09-13T20:38:29Z tomlc99 C2R-rep7: --target tomlc99 --run-name C2R-rep7 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (dunder attribute access: __iter__); rolling back
+[live] iter 2: acc=0.669 novelty=60 cap_mass=0.38 score=242.6 crash=False deviations=[] -> next: add_or_upweight_production (ML_BASIC_STRING)
+[live] iter 3: acc=0.586 novelty=49 cap_mass=0.405 score=237.1 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 4: acc=0.583 novelty=53 cap_mass=0.426 score=226.5 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 5: acc=0.629 novelty=44 cap_mass=0.486 score=208.7 crash=False deviations=[] REGRESSION->rollback next: revert_last_edit (score 208.7 < best 242.6)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=19266  tokens_out=16205  est_cost=$0.0230
+
+=== 2026-09-13T20:41:40Z tomlc99 C2R-rep8: --target tomlc99 --run-name C2R-rep8 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.465 novelty=56 cap_mass=0.095 score=257.9 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 2: acc=0.594 novelty=62 cap_mass=0.03 score=257.6 crash=False deviations=[] -> next: add_or_upweight_production (date_time)
+[live] iter 3: acc=0.598 novelty=77 cap_mass=0.005 score=297.1 crash=False deviations=[] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 4: acc=0.566 novelty=77 cap_mass=0.0 score=297.0 crash=False deviations=[] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 5: acc=0.605 novelty=81 cap_mass=0.028 score=301.6 crash=False deviations=[] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=22319  tokens_out=20603  est_cost=$0.0287
+
+=== 2026-09-13T20:45:23Z tomlc99 C2R-rep9: --target tomlc99 --run-name C2R-rep9 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.534 novelty=54 cap_mass=0.235 score=218.7 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 2: acc=0.657 novelty=64 cap_mass=0.13 score=236.6 crash=False deviations=[] -> next: add_or_upweight_production (date_time)
+[live] iter 3: acc=0.631 novelty=59 cap_mass=0.1 score=241.0 crash=False deviations=[] -> next: add_or_upweight_production (floating_point)
+[live] iter 4: acc=0.666 novelty=76 cap_mass=0.039 score=281.8 crash=False deviations=[] -> next: add_or_upweight_production (HEX_INT)
+[live] iter 5: acc=0.566 novelty=63 cap_mass=0.04 score=268.8 crash=False deviations=[] -> next: add_or_upweight_production (ML_LITERAL_STRING)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=20120  tokens_out=17703  est_cost=$0.0249
+
+=== 2026-09-13T20:49:00Z tomlc99 C2R-rep10: --target tomlc99 --run-name C2R-rep10 --repair reseed
+[live] model: deepseek-chat @ https://api.deepseek.com  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: Expected a SearchStrategy but got <function accept.<locals>.float_value at 0x106c085e0> (type=function)); one repair re-prompt
+[live] iter 1: acc=0.469 novelty=37 cap_mass=0.205 score=216.1 crash=False deviations=[] -> next: add_or_upweight_production (floating_point)
+[live] iter 2: acc=0.383 novelty=53 cap_mass=0.119 score=255.4 crash=False deviations=[] -> next: add_or_upweight_production (bool_)
+[live] iter 3: acc=0.469 novelty=60 cap_mass=0.073 score=231.5 crash=False deviations=[] -> next: add_or_upweight_production (date_time)
+[live] iter 4: acc=0.326 novelty=44 cap_mass=0.061 score=240.2 crash=False deviations=[] -> next: add_or_upweight_production (ML_BASIC_STRING)
+[live] iter 5: acc=0.303 novelty=42 cap_mass=0.038 score=247.8 crash=False deviations=[] -> next: add_or_upweight_production (HEX_INT)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=25489  tokens_out=22611  est_cost=$0.0318

@@ -507,7 +507,10 @@ vendored parser sources at their pinned commits are in the artifact
 repository, branch paper/multi-target, tag jss-submission-2026-12:
 https://github.com/Ackahkelvin45/synthesis-time-signals/tree/jss-submission-2026-12.
 Every attempt, including those that failed, is a row in the batch
-manifests; the batch driver's raw logs are not included. The git history
+manifests, and the batch driver's raw logs are included, since the
+correction recorded in Section 8 is derived from them and its count of
+failing log segments is reconstructible only from the complete set. The
+second model's runs are included on the same footing as the first's. The git history
 is the timestamp of the plans, none of which was registered with a public
 registry (Section 4.1).
 

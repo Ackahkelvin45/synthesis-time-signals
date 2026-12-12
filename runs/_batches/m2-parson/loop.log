@@ -1,0 +1,306 @@
+
+=== 2026-09-26T09:31:27Z parson M2C2-rep1: --target parson --run-name M2C2-rep1
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: Nothing is excluded by other arguments, so passing only include_characters='0123456789' would have no effect.  Also pass categories=(), or use sampled_from('0123456789') instead.); one repair re-prompt
+[live] iter 1: acc=0.142 novelty=7 cap_mass=0.0 score=37.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (NUMBER)
+[live] iter 2: acc=0.134 novelty=7 cap_mass=0.0 score=42.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 3: acc=0.1 novelty=8 cap_mass=0.0 score=43.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 4: acc=0.103 novelty=8 cap_mass=0.0 score=43.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 5: acc=0.089 novelty=5 cap_mass=0.0 score=30.0 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 30.0 < best 43.0)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=15047  tokens_out=20785  est_cost=$0.0453
+
+=== 2026-09-26T09:37:01Z parson M2A5-rep1: --target parson --run-name M2A5-rep1 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.451 novelty=10 cap_mass=0.127 score=62.5 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.409 novelty=10 cap_mass=0.168 score=63.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.466 novelty=10 cap_mass=0.19 score=63.8 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.42 novelty=9 cap_mass=0.177 score=62.5 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.509 novelty=9 cap_mass=0.118 score=61.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=10477  tokens_out=18762  est_cost=$0.0401
+
+=== 2026-09-26T09:42:16Z parson M2C3s-rep1: --target parson --run-name M2C3s-rep1 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.286 novelty=9 cap_mass=0.28 score=69.8 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.8%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.26 novelty=8 cap_mass=0.33 score=72.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 72.0%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.266 novelty=7 cap_mass=0.28 score=69.8 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.8%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.3 novelty=9 cap_mass=0.39 score=67.4 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 67.4%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.249 novelty=10 cap_mass=0.345 score=69.8 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.8%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=12062  tokens_out=20943  est_cost=$0.0449
+
+=== 2026-09-26T09:48:16Z parson M2C2-rep2: --target parson --run-name M2C2-rep2
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.24 novelty=11 cap_mass=0.012 score=56.2 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (null)
+[live] iter 2: acc=0.189 novelty=14 cap_mass=0.0 score=64.0 crash=False deviations=['duplicate_keys'] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 3: acc=0.209 novelty=17 cap_mass=0.11 score=69.2 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] iter 4: acc=0.22 novelty=13 cap_mass=0.078 score=49.6 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 49.6 < best 69.2)
+[live] iter 5: acc=0.16 novelty=8 cap_mass=0.0 score=53.0 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 53.0 < best 69.2)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=13685  tokens_out=19241  est_cost=$0.0419
+
+=== 2026-09-26T09:53:58Z parson M2A5-rep2: --target parson --run-name M2A5-rep2 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (strategy does not parse: unterminated string literal (detected at line 27); perhaps you escaped the end quote? (<unknown>, line 27)); rolling back
+[live] iter 2: acc=0.28 novelty=7 cap_mass=0.0 score=42.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.329 novelty=8 cap_mass=0.0 score=43.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.263 novelty=6 cap_mass=0.0 score=41.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.346 novelty=9 cap_mass=0.0 score=44.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=13146  tokens_out=24618  est_cost=$0.0525
+
+=== 2026-09-26T09:59:23Z parson M2C3s-rep2: --target parson --run-name M2C3s-rep2 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.223 novelty=14 cap_mass=0.179 score=68.5 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 68.5%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.174 novelty=10 cap_mass=0.23 score=68.5 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 68.5%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.183 novelty=12 cap_mass=0.188 score=67.4 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 67.4%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.2 novelty=10 cap_mass=0.229 score=68.2 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 68.2%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.171 novelty=10 cap_mass=0.15 score=70.7 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.7%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=10993  tokens_out=17861  est_cost=$0.0385
+
+=== 2026-09-26T10:05:07Z parson M2C2-rep3: --target parson --run-name M2C2-rep3
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)); one repair re-prompt
+[live] iter 2: acc=0.251 novelty=14 cap_mass=0.318 score=55.4 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 3: acc=0.26 novelty=12 cap_mass=0.374 score=54.5 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 4: acc=0.306 novelty=14 cap_mass=0.299 score=55.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 5: acc=0.294 novelty=10 cap_mass=0.32 score=51.4 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=14452  tokens_out=22020  est_cost=$0.0477
+
+=== 2026-09-26T10:10:34Z parson M2A5-rep3: --target parson --run-name M2A5-rep3 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.197 novelty=8 cap_mass=0.362 score=55.2 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.191 novelty=6 cap_mass=0.478 score=55.6 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.251 novelty=8 cap_mass=0.5 score=53.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.194 novelty=6 cap_mass=0.324 score=42.5 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.191 novelty=6 cap_mass=0.478 score=45.6 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=11438  tokens_out=21134  est_cost=$0.0451
+
+=== 2026-09-26T10:16:15Z parson M2C3s-rep3: --target parson --run-name M2C3s-rep3 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.191 novelty=7 cap_mass=0.806 score=66.6 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.6%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.214 novelty=7 cap_mass=0.747 score=66.6 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.6%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.197 novelty=10 cap_mass=0.797 score=67.1 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 67.1%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.223 novelty=7 cap_mass=0.769 score=64.1 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 64.1%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.226 novelty=5 cap_mass=0.722 score=66.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.3%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=11432  tokens_out=18243  est_cost=$0.0393
+
+=== 2026-09-26T10:22:08Z parson M2C2-rep4: --target parson --run-name M2C2-rep4
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.2 novelty=10 cap_mass=0.143 score=52.9 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (false)
+[live] iter 2: acc=0.171 novelty=8 cap_mass=0.317 score=54.3 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 3: acc=0.197 novelty=10 cap_mass=0.304 score=56.1 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (false)
+[live] iter 4: acc=0.169 novelty=9 cap_mass=0.203 score=53.1 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 5: acc=0.203 novelty=8 cap_mass=0.352 score=55.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (false)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=12418  tokens_out=17216  est_cost=$0.0375
+
+=== 2026-09-26T10:27:35Z parson M2A5-rep4: --target parson --run-name M2A5-rep4 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.294 novelty=12 cap_mass=0.272 score=62.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.26 novelty=9 cap_mass=0.363 score=56.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.363 novelty=16 cap_mass=0.252 score=66.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.306 novelty=12 cap_mass=0.299 score=58.0 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: strategy rejected (strategy does not parse: unterminated string literal (detected at line 17) (<unknown>, line 17)); rolling back
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=9454  tokens_out=16428  est_cost=$0.0352
+
+=== 2026-09-26T10:32:07Z parson M2C3s-rep4: --target parson --run-name M2C3s-rep4 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.257 novelty=10 cap_mass=0.367 score=70.7 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.7%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.22 novelty=7 cap_mass=0.377 score=70.9 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.9%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.343 novelty=7 cap_mass=0.433 score=68.5 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 68.5%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.243 novelty=8 cap_mass=0.402 score=66.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.0%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.254 novelty=11 cap_mass=0.437 score=70.4 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.4%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=15609  tokens_out=21115  est_cost=$0.0461
+
+=== 2026-09-26T10:37:56Z parson M2C2-rep5: --target parson --run-name M2C2-rep5
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.14 novelty=10 cap_mass=0.0 score=45.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (NUMBER)
+[live] iter 2: acc=0.429 novelty=8 cap_mass=0.02 score=43.4 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 3: acc=0.403 novelty=10 cap_mass=0.0 score=50.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (false)
+[live] iter 4: acc=0.48 novelty=14 cap_mass=0.018 score=59.4 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (null)
+[live] iter 5: acc=0.443 novelty=14 cap_mass=0.006 score=64.1 crash=False deviations=['duplicate_keys'] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=11111  tokens_out=15320  est_cost=$0.0334
+
+=== 2026-09-26T10:42:52Z parson M2A5-rep5: --target parson --run-name M2A5-rep5 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (dunder attribute access: __str__); rolling back
+[live] iter 2: generator raised (TypeError: <lambda>() takes 1 positional argument but 2 were given); one repair re-prompt
+[live] iter 2: acc=0.169 novelty=13 cap_mass=0.364 score=60.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: strategy rejected (import: AttributeError: module 'hypothesis.strategies' has no attribute 'frequency'); rolling back
+[live] iter 4: acc=0.163 novelty=12 cap_mass=0.509 score=62.2 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.166 novelty=19 cap_mass=0.172 score=62.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=12517  tokens_out=22355  est_cost=$0.0478
+
+=== 2026-09-26T10:47:33Z parson M2C3s-rep5: --target parson --run-name M2C3s-rep5 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (InvalidArgument: Nothing is excluded by other arguments, so passing only include_characters='0123456789abcdefABCDEF' would have no effect.  Also pass categories=(), or use sampled_from('0123456789abcd); one repair re-prompt
+[live] iter 1: acc=0.415 novelty=6 cap_mass=0.074 score=66.6 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.6%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.389 novelty=6 cap_mass=0.044 score=70.9 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.9%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.4 novelty=5 cap_mass=0.057 score=69.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.3%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.379 novelty=7 cap_mass=0.061 score=70.9 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.9%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.403 novelty=6 cap_mass=0.085 score=70.9 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.9%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=14220  tokens_out=21035  est_cost=$0.0456
+
+=== 2026-09-26T10:52:55Z parson M2C2-rep6: --target parson --run-name M2C2-rep6
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: generator raised (AttributeError: 'int' object has no attribute 'map'); one repair re-prompt
+[live] iter 1: acc=0.431 novelty=11 cap_mass=0.0 score=61.0 crash=False deviations=['duplicate_keys'] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 2: acc=0.471 novelty=15 cap_mass=0.0 score=60.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (null)
+[live] iter 3: acc=0.486 novelty=16 cap_mass=0.0 score=66.0 crash=False deviations=['duplicate_keys'] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 4: acc=0.417 novelty=19 cap_mass=0.0 score=69.0 crash=False deviations=['duplicate_keys'] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 5: acc=0.451 novelty=12 cap_mass=0.0 score=62.0 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 62.0 < best 69.0)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=15452  tokens_out=20776  est_cost=$0.0454
+
+=== 2026-09-26T10:58:32Z parson M2A5-rep6: --target parson --run-name M2A5-rep6 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.311 novelty=8 cap_mass=0.138 score=50.8 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.329 novelty=8 cap_mass=0.018 score=48.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.277 novelty=9 cap_mass=0.072 score=55.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.257 novelty=8 cap_mass=0.069 score=49.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.358 novelty=8 cap_mass=0.104 score=55.1 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=11222  tokens_out=18349  est_cost=$0.0395
+
+=== 2026-09-26T11:03:58Z parson M2C3s-rep6: --target parson --run-name M2C3s-rep6 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.237 novelty=10 cap_mass=0.012 score=66.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.3%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.289 novelty=11 cap_mass=0.0 score=69.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.0%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.226 novelty=9 cap_mass=0.0 score=65.5 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 65.5%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.203 novelty=7 cap_mass=0.014 score=66.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.3%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.291 novelty=6 cap_mass=0.0 score=67.9 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 67.9%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=13523  tokens_out=22567  est_cost=$0.0485
+
+=== 2026-09-26T11:10:24Z parson M2C2-rep7: --target parson --run-name M2C2-rep7
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.234 novelty=12 cap_mass=0.232 score=61.6 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (pair)
+[live] iter 2: acc=0.234 novelty=13 cap_mass=0.28 score=68.6 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] iter 3: acc=0.294 novelty=28 cap_mass=0.136 score=80.7 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] iter 4: acc=0.4 novelty=30 cap_mass=0.179 score=83.6 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] iter 5: acc=0.329 novelty=25 cap_mass=0.148 score=78.0 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=14975  tokens_out=19742  est_cost=$0.0432
+
+=== 2026-09-26T11:16:31Z parson M2A5-rep7: --target parson --run-name M2A5-rep7 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.214 novelty=8 cap_mass=0.027 score=43.5 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.234 novelty=9 cap_mass=0.037 score=44.7 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.209 novelty=7 cap_mass=0.068 score=43.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.203 novelty=10 cap_mass=0.014 score=50.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.209 novelty=7 cap_mass=0.014 score=42.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=10928  tokens_out=18086  est_cost=$0.0389
+
+=== 2026-09-26T11:22:34Z parson M2C3s-rep7: --target parson --run-name M2C3s-rep7 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.129 novelty=8 cap_mass=0.511 score=69.8 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.8%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.177 novelty=8 cap_mass=0.484 score=72.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 72.0%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.114 novelty=5 cap_mass=0.6 score=69.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.0%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.103 novelty=6 cap_mass=0.583 score=63.6 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 63.6 < best 72.0)
+[live] iter 5: acc=0.123 novelty=6 cap_mass=0.581 score=66.6 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.6%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=10877  tokens_out=19624  est_cost=$0.0420
+
+=== 2026-09-26T11:28:11Z parson M2C2-rep8: --target parson --run-name M2C2-rep8
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (disallowed import: re); rolling back
+[live] iter 2: generator raised (HypothesisException: Using example() inside a strategy definition is a bad idea. Instead consider using hypothesis.strategies.builds() or @hypothesis.strategies.composite to define your strategy. See ); one repair re-prompt
+[live] iter 2: acc=0.369 novelty=10 cap_mass=0.531 score=55.6 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 3: acc=0.357 novelty=12 cap_mass=0.496 score=61.9 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 4: acc=0.32 novelty=13 cap_mass=0.527 score=63.5 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (true)
+[live] iter 5: acc=0.306 novelty=8 cap_mass=0.645 score=55.9 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 55.9 < best 63.5)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=14743  tokens_out=24074  est_cost=$0.0518
+
+=== 2026-09-26T11:33:46Z parson M2A5-rep8: --target parson --run-name M2A5-rep8 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (import: AttributeError: module 'hypothesis.strategies' has no attribute 'digits'); rolling back
+[live] iter 2: acc=0.289 novelty=29 cap_mass=0.267 score=79.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.274 novelty=22 cap_mass=0.219 score=71.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.234 novelty=23 cap_mass=0.159 score=71.2 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.194 novelty=21 cap_mass=0.206 score=70.1 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=12869  tokens_out=21632  est_cost=$0.0465
+
+=== 2026-09-26T11:39:16Z parson M2C3s-rep8: --target parson --run-name M2C3s-rep8 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: strategy rejected (import: TypeError: characters() takes 0 positional arguments but 1 was given); rolling back
+[live] iter 2: generator raised (TypeError: 'str' object cannot be interpreted as an integer); one repair re-prompt
+[live] iter 2: acc=0.392 novelty=8 cap_mass=0.765 score=67.4 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 67.4%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.377 novelty=12 cap_mass=0.742 score=66.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.3%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.357 novelty=9 cap_mass=0.784 score=69.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.3%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.354 novelty=10 cap_mass=0.79 score=66.8 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.8%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=14653  tokens_out=24470  est_cost=$0.0526
+
+=== 2026-09-26T11:44:43Z parson M2C2-rep9: --target parson --run-name M2C2-rep9
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.26 novelty=19 cap_mass=0.055 score=70.1 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] iter 2: acc=0.271 novelty=14 cap_mass=0.042 score=64.8 crash=False deviations=['duplicate_keys'] -> next: generate_nesting_toward_cap (target depth 1500-2048)
+[live] iter 3: acc=0.226 novelty=11 cap_mass=0.291 score=66.8 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] iter 4: generator errored mid-run (TypeError: integers() got an unexpected keyword argument 'max_size'); rolling back
+[live] iter 5: acc=0.263 novelty=20 cap_mass=0.054 score=71.1 crash=False deviations=['duplicate_keys'] -> next: broaden_exploration (coverage saturated; diversify accepted structures)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=13493  tokens_out=23495  est_cost=$0.0504
+
+=== 2026-09-26T11:50:02Z parson M2A5-rep9: --target parson --run-name M2A5-rep9 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.131 novelty=6 cap_mass=0.043 score=31.9 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.16 novelty=7 cap_mass=0.071 score=43.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.134 novelty=6 cap_mass=0.128 score=38.6 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.117 novelty=5 cap_mass=0.122 score=32.4 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.066 novelty=4 cap_mass=0.043 score=29.9 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=14100  tokens_out=21159  est_cost=$0.0458
+
+=== 2026-09-26T11:56:15Z parson M2C3s-rep9: --target parson --run-name M2C3s-rep9 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.231 novelty=7 cap_mass=0.457 score=69.8 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.8%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.114 novelty=5 cap_mass=0.55 score=69.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.0%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.171 novelty=6 cap_mass=0.483 score=70.9 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 70.9%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.137 novelty=5 cap_mass=0.479 score=66.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 66.3%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.197 novelty=6 cap_mass=0.464 score=69.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 69.0%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=12029  tokens_out=19052  est_cost=$0.0411
+
+=== 2026-09-26T12:01:27Z parson M2C2-rep10: --target parson --run-name M2C2-rep10
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.06 novelty=6 cap_mass=0.0 score=36.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (NUMBER)
+[live] iter 2: acc=0.08 novelty=7 cap_mass=0.0 score=47.0 crash=False deviations=['duplicate_keys'] -> next: add_or_upweight_production (false)
+[live] iter 3: acc=0.08 novelty=5 cap_mass=0.0 score=40.0 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 40.0 < best 47.0)
+[live] iter 4: acc=0.063 novelty=4 cap_mass=0.0 score=39.0 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 39.0 < best 47.0)
+[live] iter 5: acc=0.066 novelty=6 cap_mass=0.0 score=41.0 crash=False deviations=['duplicate_keys'] REGRESSION->rollback next: revert_last_edit (score 41.0 < best 47.0)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=13796  tokens_out=18987  est_cost=$0.0414
+
+=== 2026-09-26T12:07:39Z parson M2A5-rep10: --target parson --run-name M2A5-rep10 --ablate signal
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.269 novelty=13 cap_mass=0.117 score=55.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 2: acc=0.269 novelty=12 cap_mass=0.117 score=44.3 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 3: acc=0.246 novelty=12 cap_mass=0.128 score=44.6 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 4: acc=0.286 novelty=15 cap_mass=0.11 score=57.2 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] iter 5: acc=0.326 novelty=12 cap_mass=0.096 score=43.9 crash=False deviations=['duplicate_keys'] -> next: improve_strategy (make it a better fuzzer for this grammar (no run feedback is provided))
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=15057  tokens_out=23027  est_cost=$0.0498
+
+=== 2026-09-26T12:13:31Z parson M2C3s-rep10: --target parson --run-name M2C3s-rep10 --oracle coverage_scalar
+[live] model: gpt-5-mini @ https://api.openai.com/v1  (max_iters=5, budget=$5.0, wall=40min)
+[live] iter 1: acc=0.286 novelty=6 cap_mass=0.23 score=71.5 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 71.5%; reach parser code the current inputs never execute)
+[live] iter 2: acc=0.283 novelty=5 cap_mass=0.293 score=73.4 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 73.4%; reach parser code the current inputs never execute)
+[live] iter 3: acc=0.317 novelty=7 cap_mass=0.189 score=72.3 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 72.3%; reach parser code the current inputs never execute)
+[live] iter 4: acc=0.266 novelty=6 cap_mass=0.215 score=72.0 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 72.0%; reach parser code the current inputs never execute)
+[live] iter 5: acc=0.271 novelty=6 cap_mass=0.2 score=71.2 crash=False deviations=['duplicate_keys'] -> next: increase_branch_coverage (branch coverage is 71.2%; reach parser code the current inputs never execute)
+[live] stop: iteration cap reached (5)
+[live] cost: iterations=5  tokens_in=12188  tokens_out=19642  est_cost=$0.0423

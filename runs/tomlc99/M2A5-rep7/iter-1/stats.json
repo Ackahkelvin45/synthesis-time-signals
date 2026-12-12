@@ -1,0 +1,123 @@
+{
+  "mode": "gpt-5-mini",
+  "validate_acceptance": 0.289,
+  "summary": {
+    "outcomes": {
+      "valid": 64,
+      "reject": 196
+    },
+    "acceptance_rate": 0.246,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "expression",
+      "inline_table",
+      "inline_table_keyvals",
+      "key",
+      "key_value",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "dotted_key",
+      "integer",
+      "floating_point",
+      "bool_",
+      "date_time",
+      "array_values",
+      "nl_or_comment",
+      "inline_table_keyvals_non_empty",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "DEC_INT",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 21,
+    "divergences": 9,
+    "divergence_examples": [
+      "b'[[\"\\xc3\\x9c\\xc2\\x8f\\xc3\\xb9\"]]\\n[[\\'\\xc2\\x90\\x05Lp\\xc3\\xa6\\xc3\\xa4\\xf2\\x9c\\xb0\\xb3\\xf2\\x9b\\xb7\\x91\\xf2\\xbb\\x8f\\xa1\\xe5\\x8e\\xb02\\xc2\\x9f8\\xc2\\x9bUG\\xc3\\xbe\\xc3\\x9f5\\xc2\\x80\\xc2\\x8d\\']]'",
+      "b'# \\x1c\\x0f;\\n\\n# \\xc2\\xa4\\x04\\xf2\\xaa\\xb1\\x8f\\xc2\\xacL\\n[[arr]]\\n[[arr]]\\nname = \"duplicate-table-test\"'",
+      "b'# \\xc2\\xa4\\x04\\xf2\\xaa\\xb1\\x8f\\xc2\\xacL\\n\\n# \\xc2\\xa4\\x04\\xf2\\xaa\\xb1\\x8f\\xc2\\xacL\\n[[arr]]\\n[[arr]]\\nname = \"duplicate-table-test\"'"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: missing =",
+        48
+      ],
+      [
+        "line 2: invalid key",
+        26
+      ],
+      [
+        "line 3: missing =",
+        26
+      ],
+      [
+        "line 2: missing =",
+        24
+      ],
+      [
+        "line 1: invalid key",
+        9
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 131.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 131.0
+}

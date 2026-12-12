@@ -1,0 +1,165 @@
+{
+  "mode": "gpt-5-mini",
+  "validate_acceptance": 0.26666666666666666,
+  "summary": {
+    "outcomes": {
+      "valid": 39,
+      "reject": 311
+    },
+    "acceptance_rate": 0.111,
+    "max_nesting_depth": 1844,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "DEC_INT",
+      "LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "dotted_key",
+      "expression",
+      "inline_table",
+      "inline_table_keyvals",
+      "integer",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "floating_point",
+      "bool_",
+      "date_time",
+      "standard_table",
+      "inline_table_keyvals_non_empty",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "FLOAT",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.026,
+    "novelty": 24,
+    "divergences": 8,
+    "divergence_examples": [
+      "b'a = {b = 1,}'",
+      "b\"'\\xc3\\xa8B\\xf4\\x8c\\xb9\\xb9]' = [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\"",
+      "b'\\'\\x1a\\xf0\\x9b\\xbf\\xaa\\xc2\\x88`\\xc3\\xad\\x01\\xc2\\x97\\xc2\\xb1\\xc2\\x9c\\x1c\"\\xc4\\x80\\'.\"\".\\'L\\'.\"\\xf3\\xbc\\xa5\\x94\\xf2\\x96\\x92\\x99.\\xf3\\xaa\\xbd\\x92u\\xf3\\x88\\xbe\\x9d\\xc2\\x92\\xc2\\x8blZ\" = [[[[[[[[[[[[[[[[[[[['"
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: missing =",
+        113
+      ],
+      [
+        "line 1: invalid key",
+        63
+      ],
+      [
+        "line 2: missing =",
+        46
+      ],
+      [
+        "line 1: syntax error",
+        19
+      ],
+      [
+        "line 2: key exists",
+        12
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "branch_coverage_pct": 61.62,
+    "region_coverage_pct": 65.23
+  },
+  "coverage_in_loop": {
+    "branch_pct": 61.62,
+    "region_pct": 65.23,
+    "line_pct": 69.21,
+    "branch_pct_file": 49.21,
+    "region_pct_file": 51.8,
+    "least_covered_functions": [
+      {
+        "name": "toml_utf8_to_ucs",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 72
+      },
+      {
+        "name": "toml_parse_file",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 44
+      },
+      {
+        "name": "norm_lit_str",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 43
+      },
+      {
+        "name": "toml_rtos",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 41
+      },
+      {
+        "name": "toml_ucs_to_utf8",
+        "branch_pct": 0.0,
+        "region_pct": 0.0,
+        "regions": 32
+      }
+    ],
+    "functions_total": 82
+  },
+  "proxy_score": 154.52,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 61.62
+}

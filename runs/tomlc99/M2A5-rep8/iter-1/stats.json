@@ -1,0 +1,123 @@
+{
+  "mode": "gpt-5-mini",
+  "validate_acceptance": 0.45566666666666666,
+  "summary": {
+    "outcomes": {
+      "valid": 124,
+      "reject": 226
+    },
+    "acceptance_rate": 0.354,
+    "max_nesting_depth": 1,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "BIN_INT",
+      "COMMENT",
+      "DEC_INT",
+      "FLOAT",
+      "LITERAL_STRING",
+      "LOCAL_DATE_TIME",
+      "ML_BASIC_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_table",
+      "comment",
+      "comment_or_nl",
+      "date_time",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "inline_table_keyvals_non_empty",
+      "integer",
+      "key",
+      "key_value",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "bool_",
+      "array_values",
+      "nl_or_comment",
+      "BOOLEAN",
+      "ML_LITERAL_STRING",
+      "INF",
+      "NAN",
+      "HEX_INT",
+      "OCT_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 38,
+    "divergences": 15,
+    "divergence_examples": [
+      "b\" # F45\\n[['\\xc3\\x91\\x19\\xc2\\xb9A\\xf0\\xa0\\xad\\xb7\\xc2\\xb6\\xc2\\x9e\\xc3\\xb9\\xc2\\xaa\\xc3\\x87+\\xf0\\xbb\\xb1\\xbb']] #\\n['\\xf1\\xb9\\x9f\\xa8\\xeb\\xb6\\x80']\\n # `F.\\n'd\\xc2\\xb2\\xc2\\xa3\\xc2\\x88' = 1e309 #\"",
+      "b\" # F45\\n[['\\xc3\\x91\\x19\\xc2\\xb9A\\xf0\\xa0\\xad\\xb7\\xc2\\xb6\\xc2\\x9e\\xc3\\xb9\\xc2\\xaa\\xc3\\x87+\\xf0\\xbb\\xb1\\xbb']] #\\n['\\xf1\\xb9\\x9f\\xa8\\xeb\\xb6\\x80']\\n # `F.\"",
+      "b\" # F45\\n[['\\xc3\\x91\\x19\\xc2\\xb9A\\xf0\\xa0\\xad\\xb7\\xc2\\xb6\\xc2\\x9e\\xc3\\xb9\\xc2\\xaa\\xc3\\x87+\\xf0\\xbb\\xb1\\xbb']]\\n['\\xf1\\xb9\\x9f\\xa8\\xeb\\xb6\\x80']\\n # `F.\""
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)",
+        23
+      ],
+      [
+        "line 1: syntax error",
+        20
+      ],
+      [
+        "line 1: invalid key",
+        17
+      ],
+      [
+        "line 4: missing =",
+        12
+      ],
+      [
+        "line 1: expects ]]",
+        10
+      ]
+    ]
+  },
+  "summary_shown_to_model": null,
+  "coverage_in_loop": null,
+  "proxy_score": 198.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 198.0
+}

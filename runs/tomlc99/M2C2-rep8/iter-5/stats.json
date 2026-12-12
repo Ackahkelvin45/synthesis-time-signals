@@ -1,0 +1,188 @@
+{
+  "mode": "gpt-5-mini",
+  "validate_acceptance": 0.122,
+  "summary": {
+    "outcomes": {
+      "valid": 23,
+      "reject": 327
+    },
+    "acceptance_rate": 0.066,
+    "max_nesting_depth": 4,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "FLOAT",
+      "LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "integer",
+      "bool_",
+      "date_time",
+      "inline_table_keyvals_non_empty",
+      "array_table",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "INF",
+      "NAN",
+      "DEC_INT",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 8,
+    "divergences": 7,
+    "divergence_examples": [
+      "b'\"\" = [[1.0511973269803858e-271,] ,] # \\xf2\\x97\\xb2\\xac\\xf1\\x9f\\xa4\\xa3\\x19m\\xc3\\x8a\\xc3\\x95\\xc3\\x935^\\xc3\\xb0\\xc2\\xb6\\n\\n\\t[\\'\\xc2\\x96f\\xf1\\xb9\\x96\\xb46,\\xc2\\x9cW\\xc2\\xb4\\xc3'",
+      "b\"dfP0u  =  {} # !\\xc2\\xa8\\xc2\\xbf\\xc2\\x86\\xc3\\xb0\\xc2\\x8d\\xf1\\xb8\\xba\\x9a$\\xc3\\xa7e\\xf0\\x91\\xbe\\xad\\xc3\\x82\\xc3\\x92\\xc3\\xb2 \\xf0\\xb0\\xa9\\x99\\xc3\\xb0\\x08\\xc3\\x91\\nnGrHDCAGQvFWyZ.lU.'z\\xf0\\xa7\\x9e\\xbe2\"",
+      "b\"dfP0u  =  {} # !\\xc2\\xa8\\xc2\\xbf\\xc2\\x86\\xc3\\xb0\\xc2\\x8d\\xf1\\xb8\\xba\\x9a$\\xc3\\xa7e\\xf0\\x91\\xbe\\xad\\xc3\\x82\\xc3\\x92\\xc3\\xb2 \\xf0\\xb0\\xa9\\x99\\xc3\\xb0\\x08\\xc3\\x91\\nnGrHDCAGQvFWyZ.lU.'z\\xf0\\xa7\\x9e\\xbe2\""
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": [
+      [
+        "line 1: expect hex char",
+        114
+      ],
+      [
+        "internal error (/Users/kelvinackah/Desktop/projects/research/agentic_fuzzing/vendor/tomlc99/toml.c:1096)",
+        63
+      ],
+      [
+        "line 2: expect hex char",
+        49
+      ],
+      [
+        "line 3: expect hex char",
+        17
+      ],
+      [
+        "line 3: key exists",
+        16
+      ]
+    ]
+  },
+  "summary_shown_to_model": {
+    "outcomes": {
+      "valid": 23,
+      "reject": 327
+    },
+    "acceptance_rate": 0.066,
+    "max_nesting_depth": 4,
+    "productions_accepted": [
+      "BASIC_STRING",
+      "COMMENT",
+      "FLOAT",
+      "LITERAL_STRING",
+      "NL",
+      "UNQUOTED_KEY",
+      "array_",
+      "array_values",
+      "comment",
+      "comment_or_nl",
+      "document",
+      "dotted_key",
+      "expression",
+      "floating_point",
+      "inline_table",
+      "inline_table_keyvals",
+      "key",
+      "key_value",
+      "nl_or_comment",
+      "quoted_key",
+      "simple_key",
+      "standard_table",
+      "string",
+      "table",
+      "unquoted_key",
+      "value"
+    ],
+    "productions_gap": [
+      "integer",
+      "bool_",
+      "date_time",
+      "inline_table_keyvals_non_empty",
+      "array_table",
+      "BOOLEAN",
+      "ML_BASIC_STRING",
+      "ML_LITERAL_STRING",
+      "INF",
+      "NAN",
+      "DEC_INT",
+      "HEX_INT",
+      "OCT_INT",
+      "BIN_INT",
+      "OFFSET_DATE_TIME",
+      "LOCAL_DATE_TIME",
+      "LOCAL_DATE",
+      "LOCAL_TIME"
+    ],
+    "cap_distance_mass": 0.0,
+    "novelty": 8,
+    "divergences": 7,
+    "divergence_examples": [
+      "b'\"\" = [[1.0511973269803858e-271,] ,] # \\xf2\\x97\\xb2\\xac\\xf1\\x9f\\xa4\\xa3\\x19m\\xc3\\x8a\\xc3\\x95\\xc3\\x935^\\xc3\\xb0\\xc2\\xb6\\n\\n\\t[\\'\\xc2\\x96f\\xf1\\xb9\\x96\\xb46,\\xc2\\x9cW\\xc2\\xb4\\xc3'",
+      "b\"dfP0u  =  {} # !\\xc2\\xa8\\xc2\\xbf\\xc2\\x86\\xc3\\xb0\\xc2\\x8d\\xf1\\xb8\\xba\\x9a$\\xc3\\xa7e\\xf0\\x91\\xbe\\xad\\xc3\\x82\\xc3\\x92\\xc3\\xb2 \\xf0\\xb0\\xa9\\x99\\xc3\\xb0\\x08\\xc3\\x91\\nnGrHDCAGQvFWyZ.lU.'z\\xf0\\xa7\\x9e\\xbe2\"",
+      "b\"dfP0u  =  {} # !\\xc2\\xa8\\xc2\\xbf\\xc2\\x86\\xc3\\xb0\\xc2\\x8d\\xf1\\xb8\\xba\\x9a$\\xc3\\xa7e\\xf0\\x91\\xbe\\xad\\xc3\\x82\\xc3\\x92\\xc3\\xb2 \\xf0\\xb0\\xa9\\x99\\xc3\\xb0\\x08\\xc3\\x91\\nnGrHDCAGQvFWyZ.lU.'z\\xf0\\xa7\\x9e\\xbe2\""
+    ],
+    "unique_crash_signatures": [],
+    "reject_reasons_sample": []
+  },
+  "coverage_in_loop": null,
+  "proxy_score": 138.0,
+  "probes": {
+    "unicode_escape": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "big_number": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "deep_nesting": {
+      "target": 1.0,
+      "oracle": 0.0
+    },
+    "duplicate_keys": {
+      "target": 0.0,
+      "oracle": 0.0
+    },
+    "empty_container": {
+      "target": 1.0,
+      "oracle": 1.0
+    },
+    "near_valid_malformed": {
+      "target": 0.0,
+      "oracle": 0.0
+    }
+  },
+  "target_deviations": {},
+  "new_crash": false,
+  "score": 138.0
+}
