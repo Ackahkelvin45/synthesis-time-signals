@@ -1,5 +1,9 @@
 # json-parser ground-truth bug sources (paper RQ4)
 
+Upstream: https://github.com/udp/json-parser, BSD-style; the upstream licence
+is vendored here as LICENSE and applies to these files. The MIT licence at the
+repository root covers only this project's own work.
+
 Pre-fix copies of udp/json-parser's `json.c`/`json.h`, used only for the bug
 campaigns (eval/campaign.py) via `harness/build.sh MODE=bug-<name>`. The pinned
 target and the coverage/sanitizer builds use vendor/json-parser (unchanged).

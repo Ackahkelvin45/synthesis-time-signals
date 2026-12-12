@@ -1683,7 +1683,8 @@ from the published one in that footnote alone.
 - The tomlc99 mutator comparison is now labelled a median in both places; its
   three seeds ran 443, 10 969 and 11 568 inputs.
 
-**Found and not fixed.** eval/figures.py no longer reproduces the published
+**Found and not fixed. SUPERSEDED 2026-12-12: this entry was wrong, see the
+correction at the end of D36.** eval/figures.py no longer reproduces the published
 f4_rq1.pdf: the regenerated figure loses the x-axis tick labels ("random
 text", "Gram. default", "Gram. deep"), 172 characters of extracted text
 against the published 309. The published figure is correct and the data
@@ -1882,3 +1883,54 @@ HANDOFF.md, assignment_agentic_fuzzing.md, .vscode/, .env*. The 77 shard
 .jsonl are INCLUDED: they are the only provenance for the merged files, and
 with the guard above a shard-less copy now degrades safely instead of
 destroying data.
+
+## D36. The f4_rq1 regeneration defect does not exist, and the real figure gap (2026-12-12)
+
+D32 recorded, under "Found and not fixed", that eval/figures.py no longer
+reproduces the published paper/figures/f4_rq1.pdf, on the evidence that the
+regenerated figure yielded "172 characters of extracted text against the
+published 309" and so had lost its x-axis tick labels. That entry is wrong and
+is now flagged as superseded.
+
+**What was actually measured.** Regenerating all figures from the documented
+invocation in eval/regenerate_all.sh into a scratch directory and comparing the
+decompressed PDF content streams byte for byte:
+
+| figure | result | bytes |
+|---|---|---|
+| f1_curves.pdf | identical | 24 678 |
+| f2_forest.pdf | identical | 19 914 |
+| f3_deltas.pdf | identical | 28 828 |
+| f4_rq1.pdf | identical, 57 of 57 streams | 23 250 |
+| f5_rq3.pdf | identical | 34 481 |
+| f6_rq4.pdf | identical | 19 597 |
+
+f4_rq1.pdf reproduces exactly. The earlier "172 against 309 characters" was an
+artifact of the text-extraction heuristic used to compare them, not a
+difference in the figures: matplotlib embeds subset fonts and the glyphs come
+out as indices rather than characters, so a naive scan of PDF string literals
+counts different numbers of parenthesised tokens on runs that are in fact
+byte-identical. The tick labels were never lost. The diagnosis should have been
+checked by comparing content streams before it was recorded as a defect, and
+before a sentence of the manuscript was written around it.
+
+**The real gap, which D32 missed.** paper/figures/f0_loop.pdf, Figure 1, the
+loop schematic, has no generating script in the repository at all. Its PDF
+metadata names Matplotlib 3.11.2 as producer, so it was drawn by an ad-hoc
+script that was never committed. eval/figures.py produces f1 through f6 only.
+So "the analysis scripts that produce every table and figure" was false, but
+for Figure 1 rather than Figure 5.
+
+**Fix applied.** Data availability now claims every table and every *data*
+figure, and states plainly that Figure 1 is a schematic drawn for the paper
+rather than an output of the analysis scripts, and that every other figure
+regenerates byte-identically. No figure was regenerated into paper/figures/;
+the published files are untouched.
+
+**Also fixed.** vendor/cjson-bugs and vendor/tomlc99-bugs carried neither a
+licence nor a provenance file, while vendor/json-parser-bugs had provenance but
+no licence. All three now carry the upstream licence and a PROVENANCE.md giving
+the pre-fix commit and the fix commit, taken from the records already in the
+parent vendor/*/PROVENANCE.md and not newly derived. This matters because the
+deposit redistributes third-party parser sources under an MIT licence that
+covers only this project's own work.
