@@ -246,14 +246,22 @@ on instrumentation-free steering in general, so after the review we put the
 same question to a signal set we did not design. Ibrahim (2026), discussed in
 Section 9, steers a comparable loop on three signals computed without
 instrumentation: the fraction of generated inputs the parser accepts, the
-number of distinct structural fingerprints among them under a six-symbol
-abstraction of each byte, and the number of distinct rejection messages the
-parser emits. We computed all three to his specification on the 779
+number of distinct structural fingerprints among them under a fixed
+abstraction that keeps his six structural characters literal and folds every
+other byte into one of whitespace, digit, quote or other, and the number of
+distinct rejection messages the parser emits. We computed all three to his specification on the 779
 generators of the population above, three draw seeds each at 1 000 inputs,
 and paired them with the primary outcome already measured for each. The
 analysis plan, with three hypotheses and the statement that their failure
-would be the more interesting outcome, was frozen and committed before any of
-it was computed (eval/followup/PLAN_external_signals.md). The primary
+would be the more interesting outcome, was frozen and committed at 8a1a7a16
+before any of it was computed (eval/followup/PLAN_external_signals.md); the
+measurement script followed at b29eb9e5 and the data at 17:30 the same day.
+His loop, model, target version, budget and outcome measure all differ from
+ours, and his signals are scored here on our generators rather than his, so
+this is a validity test of the signals as specifications and not a
+replication of his result. It bears on whether these signals carry coverage,
+and says nothing about whether his loop works, since his reported outcome is
+acceptance rather than coverage. The primary
 comparison is the three JSON parsers, since the fingerprint alphabet is
 JSON-specific and the tomlc99 figure uses our adaptation of it. Signal 3 is
 not computable on parson, whose API returns NULL with no diagnostic.
@@ -268,30 +276,41 @@ three exceeded 6 GB and ten could not fill 1 000 inputs in 30 attempts.
 | cJSON | −0.20 (−0.40) | +0.13 (+0.10) | +0.21 (+0.20) | +0.23 (+0.10) |
 
 Pooled Spearman rho, with the within-replicate median in parentheses
-(eval/followup/external_signals.md).
+(eval/followup/external_signals.md). The plan also asked for the equal-weight
+composite of the available signals, the form his loop shows the proposer:
+pooled +0.29 (−0.40) on json-parser, −0.16 (+0.10) on parson, +0.41 (+0.59)
+on tomlc99 and +0.06 (−0.37) on cJSON.
 
-Under the bootstrap that resamples replicates rather than points, two of the
-eleven signal-target pairs exclude zero: distinct fingerprints on json-parser
-(+0.33 [+0.08, +0.55]) and distinct rejection messages on tomlc99 (+0.49
-[+0.26, +0.67]). Our own proxy excludes zero on two of the four targets. On
-parson, the one target where the coverage oracle found something to do, every
-computable signal of his is flat to slightly negative against our proxy's
-+0.37. Acceptance rate runs negative on cJSON, which would mean that
+Under the bootstrap that resamples replicates rather than points, four of the
+fifteen signal-target pairs exclude zero: distinct fingerprints on json-parser
+(+0.33 [+0.08, +0.55]), distinct rejection messages on tomlc99 (+0.49
+[+0.26, +0.67]) and the composite on both of those targets (+0.29
+[+0.06, +0.48] and +0.41 [+0.13, +0.64]). Our own proxy excludes zero on two
+of the four targets. On parson, the one target where the coverage oracle found
+something to do, every computable signal of his is flat to slightly negative
+pooled, against our proxy's +0.37. The pooled comparison is the one that
+favours our proxy, and it is not the only one: within a replicate his best
+signal equals or exceeds the proxy on all four targets (+0.30 against +0.10,
++0.20 against +0.00, +0.55 against +0.35 and +0.20 against +0.10), so the
+claim that his signals do no better is a claim about the pooled ordering
+alone. Acceptance rate runs negative on cJSON, which would mean that
 accepting more inputs goes with reaching less of the parser, but the
 replicate-level interval [−0.46, +0.07] does not exclude zero and we do not
 claim the sign. Within a replicate, the granularity the loop uses when it
 picks a best iteration, every one of his signals on every JSON parser has a
 median rho at or below +0.30.
 
-Two of the three frozen hypotheses fail. E1 predicted that each signal alone
-would fall in the weak-to-moderate band our proxy occupies; six of the eleven
-pairs do. E3 predicted that acceptance rate would be the weakest within a
+E1 and E3 fail outright; E2 holds on the primary population and fails on the
+secondary target. E1 predicted that each signal alone would fall in the
+weak-to-moderate band our proxy occupies; six of the eleven pairs do. E3 predicted that acceptance rate would be the weakest within a
 replicate, because it saturates; that holds on parson, tomlc99 and cJSON but
 not on the development target, where it is the strongest of the three. E2,
 that every signal's within-replicate median would sit below +0.4, holds on
-all three JSON parsers and fails on tomlc99. The exception to the whole
-picture is tomlc99's rejection messages, which carry more of the coverage
-than any signal this study steered on, and which are his specification
+all three JSON parsers and fails on tomlc99, where the fingerprint, rejection
+and composite medians are +0.50, +0.55 and +0.59. The exception to the whole
+picture is tomlc99's rejection messages, on the target the plan designated
+secondary, which carry more of the coverage than any instrumentation-free
+signal this study steered on, and which are his specification
 unmodified, so our TOML adaptation does not account for them. That signal is
 computable on three of our four targets, and across those three it gives
 −0.00, +0.21 and +0.49, ordered as 9, 13 and 53 parse-reachable functions;
@@ -307,8 +326,8 @@ reliably order five variants of the same generator, which is the job the
 loop gives it. Three signals designed independently of ours, measured on the
 same generators under a plan frozen beforehand, do no better on the three
 JSON parsers and worse on parson; the one exception, distinct rejection
-messages on tomlc99, carries more coverage than any signal tested here and
-was never given to a loop.
+messages on the secondary target tomlc99, carries more of the coverage than
+any instrumentation-free signal tested here and was never given to a loop.
 
 ### 5.6 RQ4: ground-truth bugs
 

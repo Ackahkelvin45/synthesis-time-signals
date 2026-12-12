@@ -465,7 +465,11 @@ and the second model, outside the numbered questions; Sections 5.11 to 5.13
 report three follow-up studies added after review, in which every arm of a
 replicate shares one first draft and only the feedback differs, the last two
 under plans frozen with their code before any run of those studies (artifact
-commits 3edb0af and c087c6c9).
+commits 3edb0af and c087c6c9). A fourth follow-up, reported inside Section
+5.5, measures an independently designed instrumentation-free signal set
+against the primary outcome on the generators already measured for RQ3, under
+a plan likewise frozen and committed before anything was computed (artifact
+commit 8a1a7a16). It adds no runs and spends nothing on the model.
 
 The unit of analysis is the loop replicate; draw seeds are averaged within a
 replicate first. Per target: H1 (C2 vs A5) and H2 (C3s vs C2, C3n vs C2) as
@@ -628,4 +632,13 @@ That is
 the most important limit on generalisation, and the natural next study.
 
 **Statistical.** Ten replicates per cell was fixed in the frozen plan; the
-intervals are wide and are reported everywhere the point estimate is. The rule that scores a non-drawing generator and a collapsed replicate at zero is an amendment, not a pre-specified rule (Section 4.4), and it is most of what the between-arm tests measure: as analysed they are tests of the collapse counts first and of the usable generators' levels second (Section 5.9). The mechanism analysis (Section 6) is exploratory and post hoc; its repair paths were assigned by the loop's rules, not at random, and C2' is its only prospective test, run on two targets. The refinement bound of Section 5.9 is conditional on a first working draft that drew.
+intervals are wide and are reported everywhere the point estimate is. The
+external-signal measurement in Section 5.5 carries limits of its own. The
+three signals were re-implemented from the prose of a preprint by us and not
+by their author, so an error of interpretation would look like a weak signal;
+each cell draws 1 000 inputs rather than the primary outcome's 10 000, which
+is the budget at which its own validity question is posed and not the budget
+the arms were compared at; and the one result that breaks the pattern falls
+on tomlc99, the target the plan designated secondary. It is a validity test
+of the signals as specifications on our generators, not a replication of
+another study. The rule that scores a non-drawing generator and a collapsed replicate at zero is an amendment, not a pre-specified rule (Section 4.4), and it is most of what the between-arm tests measure: as analysed they are tests of the collapse counts first and of the usable generators' levels second (Section 5.9). The mechanism analysis (Section 6) is exploratory and post hoc; its repair paths were assigned by the loop's rules, not at random, and C2' is its only prospective test, run on two targets. The refinement bound of Section 5.9 is conditional on a first working draft that drew.

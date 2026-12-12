@@ -1,8 +1,11 @@
 # Plan: do an independently designed instrumentation-free signal set track coverage?
 
-Status: SCOPED, not frozen, not run. Written 2026-12-12.
-Freeze this file and commit it before computing anything, as with
-PLAN_replication.md and PLAN_replication2.md.
+Status: FROZEN and RUN. Written 2026-12-12; frozen by commit 8a1a7a16 at
+08:35 the same day, before any code to compute the signals existed (the
+measurement script first appears at b29eb9e5, 09:08). All 2 337 cells were
+measured by 17:30; results in external_signals.md, data in
+external_signals.jsonl. Nothing in the hypotheses or the analysis below was
+edited after the freeze.
 
 ## Why
 

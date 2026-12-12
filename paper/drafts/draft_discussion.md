@@ -55,15 +55,23 @@ reliably steer edits to one generator, so the proxy arm's nulls are
 evidence about this proxy rather than about instrumentation-free steering in
 general. Its outcomes match. How far that generalises is now partly
 measured rather than argued: three signals designed independently of ours do
-no better on the three JSON parsers and worse on parson, under a plan frozen
-before they were computed (Section 5.5). But one of them, the count of
-distinct rejection messages on tomlc99, carries more of the coverage than any
-signal this study steered on, so signal weakness is not the claim we rest on.
-The claim that does not depend on it is the oracle ceiling. The coverage arms
-were given the quantity every instrumentation-free signal approximates, which
-bounds what approximating it can achieve, and on three of the four targets
-that did not detectably beat no steering. A better signal cannot carry more
-than the thing it stands in for. It never detectably beat no steering on any
+no better, pooled, on the three JSON parsers and worse on parson, under a plan
+frozen before they were computed, although within a replicate they match or
+exceed it on all four targets (Section 5.5). But one of them, the count of
+distinct rejection messages on the secondary target tomlc99, carries more of
+the coverage than any instrumentation-free signal this study steered on, so
+signal weakness is not the claim we rest on.
+The claim that does not depend on it is an empirical ceiling. The coverage
+arms were given the oracle itself, and on three of the four targets that did
+not detectably beat no steering, so on those targets there was little for any
+approximation of it to capture. That is weaker than it first looks, and
+deliberately so: steering value is not monotone in signal fidelity. Section
+5.2 shows C3n, which carries strictly more coverage information than C3s,
+doing no better, and Section 5.10 shows the proxy beating no steering on
+parson under the second model where the oracle did not, so an approximation
+can outperform what it approximates. The ceiling bounds what was available on
+these targets; it does not bound what a better signal could elicit from a
+different author. The proxy never detectably beat no steering on any
 target under the first model, and on cJSON sat detectably below it
 before correction, while beating it on one target under the second (A12 0.79,
 exploratory), so it does not earn its place as a general component. But it is also not the reason refinement fails: on tomlc99 the

@@ -1934,3 +1934,92 @@ the pre-fix commit and the fix commit, taken from the records already in the
 parent vendor/*/PROVENANCE.md and not newly derived. This matters because the
 deposit redistributes third-party parser sources under an MIT licence that
 covers only this project's own work.
+
+## D37. Independent validation of the external-signal write-up: eight corrections (2026-12-12)
+
+A validator pass over today's edits (9cdc381c, bb15e9c3) against the full
+manuscript and the raw data. It recomputed every number in the new Section 5.5
+block from eval/followup/external_signals.jsonl and found no arithmetic error:
+all 22 table entries, the band count, the counts 779/2337/13 with their reason
+split, the medians 266 and 45, and the 9/13/53 ordering all check out. It also
+ran a check the plan asked for and the script never performed, comparing the
+input-set hash of all 2 337 follow-up cells against the hash recorded in the
+RQ3 rows: zero genuine mismatches, so the join to the measured outcome is over
+identical (strategy source, n, seed) triples. The twelve differences are cells
+whose RQ3 row has no hash because its draw failed, and all twelve are among the
+thirteen error rows.
+
+What it found instead were text defects, six of them blocking. All eight fixed.
+
+1. **Data availability undercounted the frozen plans.** It said three; today's
+work makes four (paper/preregistration.md plus the three eval/followup/PLAN_*).
+An edit-introduced inconsistency in the very paragraph amended earlier today.
+
+2. **The cited plan still declared itself unfrozen.** PLAN_external_signals.md
+led with "Status: SCOPED, not frozen, not run" while Section 5.5 called it
+frozen. The chronology supports the manuscript (plan at 8a1a7a16 08:35, script
+at b29eb9e5 09:08, data 17:30), but a reviewer opening the artifact would have
+found the contradiction. The plan's status line now records the freeze, and
+5.5 cites the commit.
+
+3. **The plan's required non-replication statement was missing.** The plan says
+in terms that the write-up "must say so in those words": his loop, model,
+target version, budget and outcome all differ, so this is a validity test of
+the signals as specifications and not a replication of his result. Absent from
+every section. With the Abstract saying flatly that three independently
+designed signals do no better, its absence risked reading as a verdict on
+another author's work. Added to 5.5 and echoed in Threats.
+
+4. **An inserted sentence broke a pronoun and made a false claim.** The oracle
+ceiling text interposed "the coverage arms" before "It never detectably beat no
+steering on any target under the first model", whose subject was the proxy.
+Read against the nearest antecedent the sentence is false: parson's coverage
+arm did detectably beat no steering. Now reads "The proxy never...".
+
+5. **"More coverage than any signal this study steered on" was false as
+written**, in four places. This study steered on measured branch coverage
+itself. The comparison class is instrumentation-free signals. Qualified
+throughout.
+
+6. **The equal-weight composite was computed, required by the plan, and
+omitted from the paper.** The plan asks for "the three signals individually and
+as the equal-weight composite his loop shows the proposer"; the released report
+gives it for all four targets; the manuscript gave it nowhere. The omission ran
+in the paper's favour: with the composite, four of fifteen pairs have intervals
+excluding zero rather than two of eleven, and E2 fails more broadly, the
+tomlc99 composite's within-replicate median being +0.59. Now reported, and the
+counts restated.
+
+7. **The hypothesis verdict was vague and arguably self-serving.** "Two of the
+three frozen hypotheses fail" never said which two, and on the plan's
+unconditional wording all three fail. Now explicit: E1 and E3 fail outright,
+E2 holds on the primary population and fails on the secondary target.
+
+8. **The oracle-ceiling argument was an overreach, and it was this session's
+recommendation.** The claim "a better signal cannot carry more than the thing
+it stands in for" treats steering value as monotone in signal fidelity, and the
+paper twice shows it is not: Section 5.10 has the proxy beating no steering on
+parson under the second model (A12 0.79, p 0.0222) where the oracle did not
+(A12 0.69, p 0.1033), and Section 5.2 has C3n, carrying strictly more coverage
+information than C3s, doing no better. The empirical half survives and is kept:
+the coverage arms were given the oracle and on three of four targets did not
+detectably beat no steering, so there was little there for an approximation to
+capture. The information-theoretic sentence is removed and the
+non-monotonicity is now stated rather than contradicted two sections later.
+
+Also applied: the fingerprint abstraction is no longer called "six-symbol"
+(the specification keeps six structural characters literal but the alphabet has
+ten symbols; the plan's own quotation carries the same slip); the future-work
+sentence no longer omits cJSON, where the signal is +0.21 and not
+distinguishable from zero; Section 4.6 now names the fourth follow-up and its
+plan commit; Threats gains a paragraph on the measurement's own limits
+(signals re-implemented by us from a preprint's prose, 1 000 inputs per cell
+rather than 10 000, and the exception falling on the secondary target); and the
++0.49 is marked as on the secondary target everywhere it appears outside 5.5.
+
+Abstract is 261 words. Two concerns were recorded and not acted on: the
+proxy's own replicate-level intervals still come from an interactive session
+rather than a released script, so the two signal sets' intervals are not from
+the same code path, and the thirteen error cells are dropped on the signal side
+while entering the outcome at zero, which affects about eleven cells of 2 337
+and cannot move any rho materially.
