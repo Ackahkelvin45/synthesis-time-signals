@@ -2023,3 +2023,44 @@ rather than a released script, so the two signal sets' intervals are not from
 the same code path, and the thirteen error cells are dropped on the signal side
 while entering the outcome at zero, which affects about eleven cells of 2 337
 and cannot move any rho materially.
+
+## D38. All nineteen tables numbered and cited (2026-12-12)
+
+An end-to-end read of the assembled manuscript found no scientific error but
+one submission-format defect: the paper held 19 tables and only 11 were
+numbered and captioned. The other eight were introduced inline as "the table",
+which Elsevier's guidance does not allow: every table must be numbered in order
+of appearance and cited by number.
+
+**Why this was not a simple caption insertion.** eval/assemble_paper.py injects
+six generated tables from eval/matrix/tables.md at `<!-- TABLE:Tn -->` markers
+and numbered them positionally, `enumerate(order, start=2)`, on the assumption
+that exactly one hand-written table (the arms table) precedes them. Adding
+hand-written captions would have produced duplicate numbers, because the
+generated tables' numbers do not shift when a hand-written caption appears
+before them. The numbering is now an explicit map in the assembler,
+GENERATED_NUMBER = {T1: 2, T2: 3, T5: 4, T3: 6, T4: 9, T6: 11}, with a comment
+stating that it must match their position among all tables. That is brittle if
+sections are reordered, and deliberately chosen over a wider refactor at
+submission time.
+
+**The renumbering.** Tables 1 to 4 keep their numbers. Old 5, 6, 7, 8, 9, 10
+and 11 become 6, 9, 11, 12, 14, 15 and 16. The eight formerly unnumbered
+tables become 5 (RQ2 contrasts), 7 (the external signal set), 8 (RQ4 bug
+campaigns), 10 (best of k drafts), 13 (the second model), 17 (collapsed
+replicate similarity), 18 (seed and final outcome) and 19 (recovery by repair
+path). Nine cross-references were rewritten from "the table" to the number,
+including "Tables 10 and 11" to "Tables 15 and 16" in Section 4.6.
+
+**Verification.** The built paper now holds 19 tables, captioned 1 to 19 in
+document order with no duplicates; every number is cited in the prose outside
+its own caption; no citation is undefined; and no bare "the table" remains.
+Critically, the old drafts were rebuilt with the old assembler at the correct
+repository root and the 174 table data rows compared against the new build:
+byte-identical. The renumbering changed no measured value.
+
+Note on citation order: first citations are not monotonic, because the
+Introduction and Section 4.6 forward-reference tables that appear later (Table
+9's first citation precedes Table 1's). Tables are numbered by their position
+in the document, which is what "in order of appearance" requires; the forward
+references are ordinary.

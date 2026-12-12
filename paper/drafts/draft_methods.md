@@ -485,7 +485,7 @@ fixed in the frozen plan: A12 at or beyond 0.64 (or 0.36) with an interval
 excluding 0.5 is a practical difference; 0.56 to 0.64 small; otherwise
 negligible. Targets are replications: no replicate or draw seed is pooled across
 targets, and the only cross-target statistic is the mean of the per-target
-effects, which the frozen plan specified and which Tables 10 and 11 call
+effects, which the frozen plan specified and which Tables 15 and 16 call
 "pooled". Outside the confirmatory family, the per-replicate delta is
 pre-specified but not family-corrected; everything else is exploratory: RQ1, RQ3, RQ4,
 RQ5 and its mechanism analysis, C2', the second model and the follow-up

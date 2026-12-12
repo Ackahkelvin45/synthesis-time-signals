@@ -49,7 +49,9 @@ Which of the four signals makes refinement work?
 H1, the proxy against no steering, and H2, the coverage oracle with and
 without names against the proxy, on the final generator's primary outcome
 over ten replicates. Figure 3 shows every contrast's A12 with its
-bootstrap interval against the pre-specified bands; the table gives the numbers with the mean difference, permutation and Holm-corrected p-values.
+bootstrap interval against the pre-specified bands; Table 5 gives the numbers with the mean difference, permutation and Holm-corrected p-values.
+
+**Table 5. RQ2, the confirmatory family: between-arm contrasts per target.**
 
 | target | contrast | Δ mean [95% CI] | A12 [95% CI] | perm. p | Holm p |
 |----------|--------------------------|-----------------|---------------|------|------|
@@ -160,7 +162,7 @@ of the generator the loop delivers.
 Does the model's first working draft beat random text and Grammarinator on the
 identical grammar?
 
-**Design.** Table 5 and Figure 5 set the twenty seed generators per
+**Design.** Table 6 and Figure 5 set the twenty seed generators per
 target (the seeds of the proxy and no-steering replicates, which share one
 seed prompt) against the two fixed references, each measured on the same
 twenty draw seeds. The unit is the generator: A12 is the probability that a
@@ -266,7 +268,10 @@ comparison is the three JSON parsers, since the fingerprint alphabet is
 JSON-specific and the tomlc99 figure uses our adaptation of it. Signal 3 is
 not computable on parson, whose API returns NULL with no diagnostic.
 Thirteen of the 2 337 cells are dropped because the generator could not draw:
-three exceeded 6 GB and ten could not fill 1 000 inputs in 30 attempts.
+three exceeded 6 GB and ten could not fill 1 000 inputs in 30 attempts. Table 7
+sets his three signals beside ours on each target.
+
+**Table 7. An independently designed instrumentation-free signal set against the primary outcome.**
 
 | target | acceptance rate | distinct fingerprints | distinct rejection messages | this paper's proxy |
 |---|---|---|---|---|
@@ -338,9 +343,11 @@ is unfixed upstream, the pinned HEAD;
 a campaign counts as triggered when an input's normalised crash signature
 matches the proof of concept's. Figure 7 shows, per bug, the fraction of an
 arm's campaigns that had triggered it after n inputs, with the fixed
-references dashed; the table counts triggered campaigns; the last column is the mutation baseline added after the review (Section 4.5; its campaigns are in eval/campaigns/rq4_mut.jsonl and are tabulated separately from eval/matrix/rq4_report.md, which covers the arms and the pre-specified references only), two variants on JSON and one on TOML, three seeds each, with the median inputs to trigger.
+references dashed; Table 8 counts triggered campaigns; the last column is the mutation baseline added after the review (Section 4.5; its campaigns are in eval/campaigns/rq4_mut.jsonl and are tabulated separately from eval/matrix/rq4_report.md, which covers the arms and the pre-specified references only), two variants on JSON and one on TOML, three seeds each, with the median inputs to trigger.
 
 ![Fraction of an arm's campaigns that had triggered the bug after n inputs, per ground-truth bug; baselines dashed (Grammarinator), dotted (random text) and dash-dot (Grammarinator with mutation).](figures/f6_rq4.pdf)
+
+**Table 8. RQ4: campaigns that triggered each ground-truth bug, per arm and reference.**
 
 | bug | C2 proxy | A5 no steering | C3s coverage | C3n coverage+names | random text | Grammarinator | Grammarinator + mutation (follow-up) |
 |---|---|---|---|---|---|---|---|
@@ -421,7 +428,7 @@ campaign was run directly with the same command (decision log, D30).
 How does the model fail, and what does the loop do about it?
 
 **Design.** Every guard event in the 180 replicates of the five DeepSeek arms was coded from its
-recorded exception or rejection text into a cause class; Table 6 gives the
+recorded exception or rejection text into a cause class; Table 9 gives the
 classes by arm.
 
 <!-- TABLE:T4 -->
@@ -456,13 +463,15 @@ the arm whose instruction invites recursion.
 
 ### 5.8 Cost
 
-Table 7 gives the API cost and wall clock per run by target and served model. The 240 runs cost 8.12 USD in total, 4.63 USD for the 180 deepseek-flash runs and 3.48 USD for the 60 gpt-5-mini runs; the three follow-up studies of Sections 5.11 to 5.13 add 2.09, 5.03 and 6.32 USD, about 21.6 USD of API spend in all. The table costs synthesis only: the 10 200 measurement cells, 237 bug campaigns and 20 AFL++ runs are local compute, and the hand work per target is described in Section 3.3. A deepseek-flash run costs 0.018 to 0.041 USD (mean
+Table 11 gives the API cost and wall clock per run by target and served model. The 240 runs cost 8.12 USD in total, 4.63 USD for the 180 deepseek-flash runs and 3.48 USD for the 60 gpt-5-mini runs; the three follow-up studies of Sections 5.11 to 5.13 add 2.09, 5.03 and 6.32 USD, about 21.6 USD of API spend in all. Table 11 costs synthesis only: the 10 200 measurement cells, 237 bug campaigns and 20 AFL++ runs are local compute, and the hand work per target is described in Section 3.3. A deepseek-flash run costs 0.018 to 0.041 USD (mean
 0.026) and 3.2 to 9.4 minutes of wall clock (mean 4.4), with 12 000 to
 29 000 tokens in and about the same out. A gpt-5-mini run costs 0.044 USD
 on parson and 0.066 to 0.076 USD on tomlc99 and takes 5.5 to 14 minutes:
 the model returns more output tokens for the same prompts and is priced
 higher per token. Gentoo reports 7.5
-to 12.8 USD per synthesis, so twenty independent first drafts on one target cost less than one of theirs. Whether several first drafts beat one refined generator at equal spend was asked after the review, from the existing measurements: for each arm, k of its ten first drafts are drawn without replacement, the best by the held-out outcome is kept, and it is compared with a random replicate's refined final (2 000 resamples; three drafts cost about three fifths of one refined run). The selection uses the held-out outcome, which no real selector has, so the table is an upper bound on what picking among drafts can do.
+to 12.8 USD per synthesis, so twenty independent first drafts on one target cost less than one of theirs. Whether several first drafts beat one refined generator at equal spend was asked after the review, from the existing measurements: for each arm, k of its ten first drafts are drawn without replacement, the best by the held-out outcome is kept, and it is compared with a random replicate's refined final (2 000 resamples; three drafts cost about three fifths of one refined run). The selection uses the held-out outcome, which no real selector has, so Table 10 is an upper bound on what picking among drafts can do.
+
+**Table 10. Best of k first drafts against one refined final, under an oracle selection.**
 
 | target | arm | one refined final | one first draft | best of 3 drafts | best of 5 drafts | P(best of 3 > final) |
 |---|---|---|---|---|---|---|
@@ -482,14 +491,14 @@ to 12.8 USD per synthesis, so twenty independent first drafts on one target cost
 Means in coverage points, collapsed finals and failed drafts at zero; the development target's rows are in the artifact (eval/matrix/equal_budget.md). Under that oracle selection the best of three drafts beats a random refined final in 10 of the 12 held-out cells, partly because a collapsed final counts at zero and three drafts rarely all fail. Seven of the twelve held-out cells hold no collapsed final; in two of them (parson C3s, cJSON A5) the two are within a point, and in the other five the best of three drafts is 1.2 to 4.2 points above the refined final. Collapsed finals are therefore part of the gap but not all of it. Among replicates whose first draft drew, a run
 buys at most two points of coverage over that draft, and only under
 measured coverage and the proxy on one of the three held-out targets (Section 5.3); the
-larger arm-level gaps in the table above come from first drafts that
+larger arm-level gaps in Table 10 come from first drafts that
 failed and score zero. On tomlc99, where Grammarinator
 wins at the seed, the same three cents would be better spent on the
 grammar and the adaptation note than on any refinement.
 
 <!-- TABLE:T6 -->
 
-**The AFL++ reference.** Table 8 gives what a coverage-guided fuzzer
+**The AFL++ reference.** Table 12 gives what a coverage-guided fuzzer
 reaches on the same region with no grammar at all: afl-fuzz with default
 settings, one valid seed per format, no dictionary, one hour per run, five
 runs per target, and the final queue replayed in creation order through
@@ -524,7 +533,7 @@ detectable oracle advantage, so a signal did consume the headroom that was
 there. On cJSON's no-steering arm, by contrast, 1.0 point leaves too little
 for that arm's null to say anything about what a signal could have found.
 
-**Table 8.** AFL++ reference row: afl-clang-fast without sanitizers,
+**Table 12.** AFL++ reference row: afl-clang-fast without sanitizers,
 afl-fuzz defaults, one valid seed, 3 600 s per run, five runs per target;
 the final queue replayed through the coverage build.
 
@@ -563,7 +572,10 @@ the model rejects the study's 0.7) on tomlc99, as pre-specified, and on
 parson, added because it is the target on which the oracle effect appeared
 under the first model. Ten replicates per cell, the same loop, prompts,
 guards and measurement; Table 3 lists the arms beside the first model's.
-Every contrast here is exploratory and outside the family.
+Every contrast here is exploratory and outside the family, and Table 13 gives
+each contrast under both models.
+
+**Table 13. The second model: A12 with bootstrap interval and permutation p, both models.**
 
 | target, model | proxy vs no steering | coverage vs proxy | coverage vs no steering |
 |---|---|---|---|
@@ -600,7 +612,7 @@ its parson generators reach 60 to 63 points where the first model's reach
 its one collapse at zero). It also fails more guards on the harder grammar: 8, 7 and 5 of
 10 tomlc99 replicates had at least one guard event under the proxy,
 no-steering and coverage arms, against 7, 3 and 7 under the first model
-(Table 6 counts the first model's events only). A run costs 0.044 to 0.076
+(Table 9 counts the first model's events only). A run costs 0.044 to 0.076
 USD and 5.5 to 14 minutes, about twice the first model's.
 
 **Finding 7.** Under a second model the signal ranking on parson reverses:
@@ -611,9 +623,9 @@ may depend on the author. The second model is by effect size the weaker author o
 
 ### 5.11 Exploratory: one shared first draft, one policy, four kinds of feedback
 
-**Design.** Added after the review and outside the confirmatory family. For each replicate number, the no-steering arm's first draft was copied unchanged into four new arms, which all receive the instruction "make it a better fuzzer for this grammar, using the run feedback above where it is given", keep the last generator that passed the guards, and never repair in place. Only the feedback differs: none (SF0), the proxy's summary (SF1), the two coverage numbers (SF2), or the numbers with the least-covered functions' names (SF3). Ten replicates ran on parson and cJSON and nine on tomlc99, whose tenth draft never drew: 116 deepseek-flash runs, four refinement rounds, measured as in Section 5.2. The provider reported a different backend fingerprint from every September run, so these arms are compared only with each other and their shared draft. Each contrast is paired on the draft, with a 95% bootstrap interval and an exact sign-flip p, uncorrected (Table 9).
+**Design.** Added after the review and outside the confirmatory family. For each replicate number, the no-steering arm's first draft was copied unchanged into four new arms, which all receive the instruction "make it a better fuzzer for this grammar, using the run feedback above where it is given", keep the last generator that passed the guards, and never repair in place. Only the feedback differs: none (SF0), the proxy's summary (SF1), the two coverage numbers (SF2), or the numbers with the least-covered functions' names (SF3). Ten replicates ran on parson and cJSON and nine on tomlc99, whose tenth draft never drew: 116 deepseek-flash runs, four refinement rounds, measured as in Section 5.2. The provider reported a different backend fingerprint from every September run, so these arms are compared only with each other and their shared draft. Each contrast is paired on the draft, with a 95% bootstrap interval and an exact sign-flip p, uncorrected (Table 14).
 
-**Table 9. Shared-seed follow-up (exploratory): mean paired difference in coverage points, 95% bootstrap interval and exact sign-flip p, uncorrected.**
+**Table 14. Shared-seed follow-up (exploratory): mean paired difference in coverage points, 95% bootstrap interval and exact sign-flip p, uncorrected.**
 
 | paired contrast | parson (10 pairs) | tomlc99 (9 pairs) | cJSON (10 pairs) |
 |---|---|---|---|
@@ -622,7 +634,7 @@ may depend on the author. The second model is by effect size the weaker author o
 | numbers − none | +1.0 [-0.3, +2.7], p 0.26 | -1.0 [-3.0, +1.5], p 0.42 | +0.8 [-0.2, +1.9], p 0.22 |
 | names − numbers | -1.7 [-3.2, -0.6], p 0.018 | -5.3 [-8.0, -2.5], p 0.007 | -1.5 [-2.5, -0.5], p 0.031 |
 
-**Results.** No kind of feedback detectably beat no feedback on any target; the coverage numbers were a point above it on parson and cJSON and a point below on tomlc99, none distinguishable from zero (Table 9). Adding the function names lowered the final against the numbers alone on all three targets, by 1.5 to 5.3 points, and the proxy summary ended below no feedback on all three, by 0.9 to 3.0. Four rounds of the plain instruction with no feedback raised the shared draft by 0.8 to 2.6 points, the size of the refinement deltas of Section 5.3. All 116 finals drew. None of the 18 between-arm contrasts survives a Holm correction. A run cost 0.018 USD and a median of 3.9 minutes.
+**Results.** No kind of feedback detectably beat no feedback on any target; the coverage numbers were a point above it on parson and cJSON and a point below on tomlc99, none distinguishable from zero (Table 14). Adding the function names lowered the final against the numbers alone on all three targets, by 1.5 to 5.3 points, and the proxy summary ended below no feedback on all three, by 0.9 to 3.0. Four rounds of the plain instruction with no feedback raised the shared draft by 0.8 to 2.6 points, the size of the refinement deltas of Section 5.3. All 116 finals drew. None of the 18 between-arm contrasts survives a Holm correction. A run cost 0.018 USD and a median of 3.9 minutes.
 
 **Finding 8.** With the first draft and the edit policy held fixed, no kind of feedback detectably beat none on any held-out parser, and richer feedback did worse: function names below coverage numbers on all three, the proxy summary below no feedback on all three. These directions are exploratory and uncorrected; Section 5.12 tests them under a frozen plan.
 
@@ -630,7 +642,7 @@ may depend on the author. The second model is by effect size the weaker author o
 
 **Design.** Three directions of Section 5.11 were fixed in a plan frozen before any run (artifact commit 3edb0af, 2 November 2026): names below numbers (H1) and the proxy summary below no feedback (H2), one-sided, and numbers within 2 points of no feedback (H3, two one-sided tests), Holm at 0.05. Twelve new no-steering runs per parser (B5) gave fresh drafts; the first ten drawing on all 20 seeds were branched into arms built as SF0 to SF3 (R0 to R3). The statistic is the mean over parsers of the mean paired difference, tested by stratified sign flips; each cell that still errors scores 0 in its final's mean, and a final holding any such cell is labelled collapsed, as in Section 5.13 (here all seven collapsed finals errored on every one of their 20 seeds, so each scores 0). Exploratory arms added the least-covered function's source (R4) or the proxy's menu of four named edits, without (E0) or with (E1) the proxy summary. 246 runs, 2 to 4 November 2026, 5.03 USD; one analysis after all measurement.
 
-**Table 10. Frozen replication: pooled mean paired difference in coverage points with 95% bootstrap interval, as planned (collapsed finals at 0, Holm-corrected) and with pairs containing a collapsed final dropped (not pre-specified; artifact, eval/matrix/replication.md).**
+**Table 15. Frozen replication: pooled mean paired difference in coverage points with 95% bootstrap interval, as planned (collapsed finals at 0, Holm-corrected) and with pairs containing a collapsed final dropped (not pre-specified; artifact, eval/matrix/replication.md).**
 
 | hypothesis | as planned (30 pairs) | Holm p | parson / tomlc99 / cJSON | collapsed pairs dropped |
 |---|---|---|---|---|
@@ -638,7 +650,7 @@ may depend on the author. The second model is by effect size the weaker author o
 | H2 proxy − none < 0 | +0.5 [-2.6, +5.6] | 1.00 | +5.7 / -3.7 / -0.4 | -1.8 [-2.9, -0.8] (29) |
 | H3 numbers − none, ±2 | -1.1 [-8.5, +5.8] | not equivalent | +0.7 / -5.6 / +1.6 | +1.2 [+0.1, +2.2] (27) |
 
-**Results.** None of the three hypotheses was supported (Table 10), and H3's equivalence bound was not met. Seven of the 210 arm finals did not draw at the measurement size (R0 one, R2 two, R4 one, E0 three, none in the 90 proxy-summary or names runs), and three of them reverse the pooled signs of H1 and H2. With the pairs containing a collapse dropped, which the plan did not specify, names fell below numbers and the proxy summary below no feedback on all three parsers. The bridge put the current backend 7.7 to 16.9 points below September's no-steering finals (interval excluding zero on parson only). The function's source did not help (-2.2 against names alone, p 0.63); the function whose source it showed lay outside the parse-reachable region in 135 of the 136 R4 iterations that recorded a list (Section 3.4); under the menu, the proxy summary sat 6.8 points above no feedback [+0.1, +14.1], p 0.14.
+**Results.** None of the three hypotheses was supported (Table 15), and H3's equivalence bound was not met. Seven of the 210 arm finals did not draw at the measurement size (R0 one, R2 two, R4 one, E0 three, none in the 90 proxy-summary or names runs), and three of them reverse the pooled signs of H1 and H2. With the pairs containing a collapse dropped, which the plan did not specify, names fell below numbers and the proxy summary below no feedback on all three parsers. The bridge put the current backend 7.7 to 16.9 points below September's no-steering finals (interval excluding zero on parson only). The function's source did not help (-2.2 against names alone, p 0.63); the function whose source it showed lay outside the parse-reachable region in 135 of the 136 R4 iterations that recorded a list (Section 3.4); under the menu, the proxy summary sat 6.8 points above no feedback [+0.1, +14.1], p 0.14.
 
 **Correction.** Version 18 said these seven finals passed the loop's guards. They had not. In the frozen code the fallback to the last working generator applied only to build failures; a generator still below the acceptance gate after its in-iteration repair was kept and repaired in place in the next round. 15 of the 210 runs had such a round, and all seven collapsed finals are round-5 generators that had failed the gate. None of the 116 runs of Section 5.11 had one. The result stands as run; Section 5.13 repeats two directions with the rule as stated.
 
@@ -650,7 +662,7 @@ may depend on the author. The second model is by effect size the weaker author o
 
 **Deviations.** Seven, each recorded before the analysis (eval/followup/DEVIATIONS_replication2.md). Five are infrastructure (launcher failures, a balance gate, a host restart, sleep on battery) and changed no cell. Two touch the protocol. The draft rule's code accepts a draft when the earliest iteration with a generator draws, not iteration 1 as written, so eight pairs (parson 2, tomlc99 4, cJSON 2) begin by repairing a failed draft, in seven of them in every arm; the arms of a pair still share the draft, and the gate-repair prompt carries no arm signal, so where the repair succeeded in one arm and not in another the two diverge by sampling alone. (The report's descriptive line counts 1, 4 and 2, reading the no-feedback run only.) And a 6 GB memory cap on draws was added after one final (parson Q3, replicate 16) restarted the host; it changes no value below the cap, and that final is collapsed either way; after the one re-measurement it errors on 19 of 20 seeds. Under the rule as written, tomlc99 would have yielded only 16 drawing drafts of 23 (parson 20, cJSON 21) and the study would have needed further no-steering replicates; the rule as computed was kept for the 59 pairs already run, and pair 19 of tomlc99 was taken from replicate 24, the only unused tomlc99 replicate whose iteration-1 cells all draw, after the code had accepted a replicate whose iteration 1 wrote no generator at all. Within a pair the four arms still share one draft, so the paired contrasts are unaffected; what the deviation changes is which pairs entered. Four of the eight affected pairs are tomlc99's, and tomlc99 is the parser whose cell runs against the pooled direction on K1, so K1's tomlc99 estimate is the figure in this study most sensitive to the rule.
 
-**Table 11. Second frozen study: pooled mean paired difference in coverage points [95% CI], erroring cells at 0; per parser, mean (pairs up/down). Holm over K1 and K2; secondary rows uncorrected.**
+**Table 16. Second frozen study: pooled mean paired difference in coverage points [95% CI], erroring cells at 0; per parser, mean (pairs up/down). Holm over K1 and K2; secondary rows uncorrected.**
 
 | contrast | pairs | pooled [95% CI] | parson | tomlc99 | cJSON | p (Holm) |
 |------------------------------|-----|---------------------|-------------|-------------|-------------|-------------|
@@ -659,7 +671,7 @@ may depend on the author. The second model is by effect size the weaker author o
 | K1, no collapse (secondary) | 57 | -1.45 [-2.47, -0.52] | +0.01 (8/11) | -3.78 (3/15) | -0.59 (6/14) | 0.004 |
 | K2, no collapse (secondary) | 59 | -0.98 [-1.79, -0.19] | -0.49 (7/13) | -1.07 (7/12) | -1.36 (6/14) | 0.009 |
 
-**Results.** K2 was supported: the proxy summary lowered the final below no feedback by 0.91 points [-1.70, -0.14], Holm p 0.026, negative on all three parsers. K1 was not: -1.18 [-4.46, +2.03], Holm p 0.25, positive on tomlc99. Four of 240 finals collapsed, none kept by the error. Three passed the gate and failed at 10 000 inputs: tomlc99 Q0 replicate 8 and Q2 replicate 17 timed out on 4 and 6 of 20 seeds, and the runaway parson final. The fourth, tomlc99 Q2 replicate 4, never produced a working generator at any iteration, so the rule had nothing to fall back to and returned its iteration-2 generator, which had also failed the gate. Collapsed pairs decide two of the three per-parser cells behind the pooled K1 estimate. The two tomlc99 numbers finals decide K1's sign there: without collapsed pairs tomlc99 turns from +0.43 to -3.78. Parson's -3.37 is the mirror image, one collapsed pair against the other nineteen, which average +0.01 (Table 11, secondary row). K1 pooled over the pairs with neither final collapsed is -1.45, p 0.004, a lead resting on one parser rather than support. K2 barely moves (-0.98). Numbers against no feedback, descriptive: -0.41 [-3.06, +1.40]. The numbers arm had the most gated rounds (11, against 3 to 5).
+**Results.** K2 was supported: the proxy summary lowered the final below no feedback by 0.91 points [-1.70, -0.14], Holm p 0.026, negative on all three parsers. K1 was not: -1.18 [-4.46, +2.03], Holm p 0.25, positive on tomlc99. Four of 240 finals collapsed, none kept by the error. Three passed the gate and failed at 10 000 inputs: tomlc99 Q0 replicate 8 and Q2 replicate 17 timed out on 4 and 6 of 20 seeds, and the runaway parson final. The fourth, tomlc99 Q2 replicate 4, never produced a working generator at any iteration, so the rule had nothing to fall back to and returned its iteration-2 generator, which had also failed the gate. Collapsed pairs decide two of the three per-parser cells behind the pooled K1 estimate. The two tomlc99 numbers finals decide K1's sign there: without collapsed pairs tomlc99 turns from +0.43 to -3.78. Parson's -3.37 is the mirror image, one collapsed pair against the other nineteen, which average +0.01 (Table 16, secondary row). K1 pooled over the pairs with neither final collapsed is -1.45, p 0.004, a lead resting on one parser rather than support. K2 barely moves (-0.98). Numbers against no feedback, descriptive: -0.41 [-3.06, +1.40]. The numbers arm had the most gated rounds (11, against 3 to 5).
 
 **Finding 10.** With the first draft fixed, the stated rule in place and twice the pairs, the proxy summary did slightly worse than no feedback, by 0.9 points pooled [-1.70, -0.14] and negatively on every parser (0.5 to 1.4 points), Holm p 0.026: the one feedback direction confirmed under a frozen plan, and a small one. Names below numbers was not confirmed; as in Section 5.12, it recurred only among pairs whose finals drew.
 
@@ -687,13 +699,15 @@ proxy arm they are json-parser 7 and 10,
 parson 6, tomlc99 3 and cJSON 1; in the coverage-scalar arm json-parser 9
 and 10, tomlc99 8 and cJSON 8; in the named-function arm json-parser 8.
 The four proxy-arm cases on the Stage 1 targets were analysed first, and
-the example of Section 1.1 is one of them. The table gives, for each, the
+the example of Section 1.1 is one of them. Table 17 gives, for each, the
 iteration-1 error and the similarity of every resubmitted module to the
 one before it. Similarity, here and throughout this section, is the
 difflib.SequenceMatcher character ratio on the module text, rounded to
 three decimals. A byte-identical module scores 1.000, but a value shown as
 1.000 can differ by a few characters, so every resubmission reported below
 as byte-identical was checked for exact equality instead.
+
+**Table 17. The four proxy-arm collapsed replicates on the Stage 1 targets: iteration-1 error and module similarity.**
 
 | replicate | iteration-1 error | similarity of iterations 2, 3, 4, 5 to the previous module |
 |---|---|---|
@@ -723,7 +737,9 @@ explicit error message is therefore not sufficient for recovery under this repai
 
 ### 6.2 Recovery differs by repair path, not by arm
 
-Where each replicate started and ended is tabulated first, because the counts in Table 3 do not show it. Per target and arm, the table counts replicates by whether the seed generator drew and whether the final was usable; the rows sum to ten.
+Where each replicate started and ended is tabulated first, because the counts in Table 3 do not show it. Per target and arm, Table 18 counts replicates by whether the seed generator drew and whether the final was usable; the rows sum to ten.
+
+**Table 18. Replicates by whether the seed generator drew and whether the final was usable.**
 
 | target | arm | seed drew, final usable | seed failed, final usable | seed drew, final collapsed | seed failed, final collapsed |
 |-----------|----------------|--------------|--------------|--------------|--------------|
@@ -759,6 +775,8 @@ error, the loop takes one of three paths, decided by what the
 next prompt shows the model (Section 3.2). Pooled over the 80 proxy and
 no-steering replicates on the four targets:
 
+**Table 19. Recovery by repair path, pooled over the proxy and no-steering replicates.**
+
 | path | cases | next iteration recovered | code similarity to the failed iteration |
 |---|---|---|---|
 | in place: the failed code with "make exactly one change" | 25 (C2 22, A5 3) | 2 of 25 | 0.98 (min 0.75) |
@@ -777,10 +795,10 @@ similarity 0.94 to 1.00). The two paths differ in what the model is shown and in
 to do, not in what went wrong. The in-place prompt both shows the failed
 code and restricts the model to one change, and re-seeding removes both,
 so the design cannot say which of the two drives the resubmission. A build rejection and a gate failure are both
-first-draft errors of the classes in Table 6, and the loop's routing of a
+first-draft errors of the classes in Table 9, and the loop's routing of a
 gate failure to an in-place repair, and of a build rejection to a fallback
 refine or, when it holds nothing, to a re-seed, is an accident of its
-design. The paths were assigned by that routing, not at random, so the table above is an association between path and recovery; a design that randomises the same failed generator to each path is stated in Section 10. The heading's "not by arm" rests on the prompt rather than on a test: the in-place repair prompt carries no arm-dependent term, and because a gated iteration records no run summary, 47 of the 50 in-place prompts across the four main arms told the model that no run feedback was provided, leaving the failed code as the only thing that differed between arms. The arms do not take the paths at comparable rates either (in-place C2 22 against A5 3), so a within-path comparison across arms is not available. Where a broken generator comes from is a separate question from whether it recovers. Nine of the ten collapsed replicates were broken in their
+design. The paths were assigned by that routing, not at random, so Table 19 is an association between path and recovery; a design that randomises the same failed generator to each path is stated in Section 10. The heading's "not by arm" rests on the prompt rather than on a test: the in-place repair prompt carries no arm-dependent term, and because a gated iteration records no run summary, 47 of the 50 in-place prompts across the four main arms told the model that no run feedback was provided, leaving the failed code as the only thing that differed between arms. The arms do not take the paths at comparable rates either (in-place C2 22 against A5 3), so a within-path comparison across arms is not available. Where a broken generator comes from is a separate question from whether it recovers. Nine of the ten collapsed replicates were broken in their
 first draft, before any signal had acted, and never produced a working
 iteration; the tenth, json-parser C3n-rep8, is the case above. Edits
 broke a working generator at similar rates

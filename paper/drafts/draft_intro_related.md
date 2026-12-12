@@ -219,7 +219,7 @@ The generators in this paper are Hypothesis strategies written by a
 language model. Two properties of that setting recur in the results. A
 strategy is an object that draws values, not a value, and confusing the two
 is one of the first model's two most frequent errors (24 of 121 guard events,
-Table 6): the example of Section 1.1
+Table 9): the example of Section 1.1
 concatenated a strategy to a string. And a strategy that raises on some
 draws still runs on others, so "usable" is a matter of degree, which the
 measurement's draw protocol handles by drawing inputs in batches of 100, replacing any batch that

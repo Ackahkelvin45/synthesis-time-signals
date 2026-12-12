@@ -52,11 +52,14 @@ def main():
         block = tables[i:j if j > 0 else None].strip()
         first, _, rest = block.partition("\n")
         return "**Table " + str(num) + first[len("## T") + 1:].strip() + "**\n" + rest + "\n"
-    # generated tables are numbered in order of appearance, after the hand-written Table 1 (Section 3)
+    # Every table in the built paper is numbered in order of appearance. The
+    # hand-written captions carry their numbers in the drafts; the generated
+    # ones are numbered here, so this map must match their position among them.
+    GENERATED_NUMBER = {"T1": 2, "T2": 3, "T5": 4, "T3": 6, "T4": 9, "T6": 11}
     import re as _re
     order = [m.group(1) for m in _re.finditer(r"<!-- TABLE:(T\d) -->", text)]
-    for k, name in enumerate(order, start=2):
-        text = text.replace(f"<!-- TABLE:{name} -->", table(name, k))
+    for name in order:
+        text = text.replace(f"<!-- TABLE:{name} -->", table(name, GENERATED_NUMBER[name]))
     Path(a.out).write_text(text)
     words = len(re.findall(r"\b\w+\b", text))
     ph = re.findall(r"(?<!!)\[(?![−+0-9])[^\]]*\]", text)   # image captions are not placeholders
