@@ -424,11 +424,21 @@ and 9.1 on tomlc99, and on parson it trails the coverage arm by 0.1. The
 comparison is not at equal budget either way: the generators are measured
 on ten thousand inputs drawn once, the fuzzer on five hundred times as many
 executions with feedback. The row still bounds what the region allows and
-shows that branches the generators leave unreached are reachable, but at a
-matched input budget the headroom it exposes is a few points on the JSON
-parsers rather than the twenty the averaged outcome would suggest. It is
-largest on tomlc99, where the grammar-derived generators are furthest from
-the fuzzer, and on parson there is none left at this budget.
+shows that branches the generators leave unreached are reachable. Setting
+the fuzzer against the best arm understates that headroom, since the best
+arm is by construction the one with least of it. Measured against the arm a
+signal would have to improve on, the no-steering arm, the fuzzer leads by
+2.8 points on parson, 1.0 on cJSON, 9.1 on tomlc99 and 4.7 on json-parser,
+and against the proxy arm by 10.8 to 20.6. On the three held-out parsers,
+eleven of the thirteen arm cells sit 2.8 to 17.8 points below the fuzzer,
+and on the development target all five sit 4.7 to 20.8 below. The two
+exceptions are parson's coverage arm, which reaches 81.6 against the
+fuzzer's 81.5, and cJSON's no-steering arm at 1.0 point. parson is the
+informative case: its no-steering arm sat 2.8 points short and its coverage
+arm closed that gap, on the one target where the pre-specified test found a
+detectable oracle advantage, so a signal did consume the headroom that was
+there. On cJSON's no-steering arm, by contrast, 1.0 point leaves too little
+for that arm's null to say anything about what a signal could have found.
 
 **Table 8.** AFL++ reference row: afl-clang-fast without sanitizers,
 afl-fuzz defaults, one valid seed, 3 600 s per run, five runs per target;

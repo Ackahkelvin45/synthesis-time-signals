@@ -1700,3 +1700,50 @@ jss-submission-2026-12 was created rather than force-moving a published
 citable ref; jss-submission-2026-11 stays where it is as the November
 pointer. Data availability now names the new tag and URL, and the tag points
 at the commit that names it, so the statement and the artifact agree.
+
+## D33. The headroom argument restated per arm (2026-12-12)
+
+D32 corrected the AFL++ row's measure but drew the wrong inference from it.
+It compared the fuzzer against the best arm per target and concluded that on
+parson no headroom remained. The best arm is by construction the arm with
+least headroom, so that comparison cannot answer the question the row is
+there to answer, which is whether branches remained for a signal to find.
+
+Recomputed per arm at 10 000 inputs (last point, mean over the 20 draw seeds
+then over replicates), headroom against AFL++ is:
+
+| target | A5 no steering | C2 proxy | C3s coverage | C3n coverage+names | C2R re-seed |
+|---|---|---|---|---|---|
+| parson | +2.8 | +10.8 | -0.1 | +3.2 | - |
+| cJSON | +1.0 | +11.9 | +9.2 | +6.6 | - |
+| tomlc99 | +9.1 | +17.8 | +17.5 | +12.5 | +9.6 |
+| json-parser | +4.7 | +20.6 | +20.8 | +12.9 | +5.0 |
+
+Eleven of the thirteen held-out arm cells sit 2.8 to 17.8 points below the
+fuzzer, and all five development-target cells 4.7 to 20.8 below. So branches
+remained for a signal to find under almost every arm, and the "nothing to
+find" reading of the nulls is not supported.
+
+parson is the informative case and it runs the other way from D32's
+inference. Its no-steering arm sat 2.8 points short of the fuzzer and its
+coverage arm reached 81.6 against the fuzzer's 81.5, on the one target where
+the pre-specified test found a detectable oracle advantage. A signal
+consumed the headroom that was there, which is evidence that the design can
+detect a signal acting when there is room for it.
+
+The one cell that cannot be defended is cJSON's no-steering arm, 1.0 point
+below the fuzzer. Its null is uninformative about headroom and the paper now
+says so rather than arguing around it.
+
+Changed in Section 5.8, Section 8 (external validity) and the Discussion's
+"what would change the conclusion". No measured value, table or figure
+altered; the per-arm figures are recomputed from eval/matrix/*.jsonl, the
+same source as the best-arm figures D32 added.
+
+**Also in this pass.** The Discussion's sensitivity sentence led with "below
+about A12 0.9 under the family correction", which reads as an admission of
+weakness for what is a quantitative bound. It now leads with the bound in
+coverage points, the 4 to 10 point shift Section 5.9 derives for the
+corrected test, and with the tighter 4.1-point bound on what refinement adds,
+keeping the A12 figure as a secondary gloss. No claim changed, only which
+half of the same fact is stated first.

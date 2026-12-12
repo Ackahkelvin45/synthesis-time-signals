@@ -92,10 +92,16 @@ binary and wants a generator, the evidence orders the work.
 **Implications for research.** For researchers evaluating agentic loops: treat the replicate as the unit and pre-specify the outcome and the correction, since a single run cannot separate a signal from the author's variance; check the loop's event priorities before any signal claim (Section 5.1); and test a signal under more than one author model (Section 5.10).
 
 **What would change the conclusion.** A practical effect that this design
-missed would need to be below about A12 0.9 under the family correction (Section 5.9). A larger
+missed would have to be smaller than the bound the design puts on it. Between
+arms, under the family correction, the test needed a mean shift of 4 to 10
+coverage points on a base of 50 to 66, about a true A12 of 0.9, so what can
+hide there is a gain of a few points rather than an effect of any size; for
+what refinement adds within a replicate the bound is tighter, at most 4.1
+points (Section 5.9). A larger
 budget, parsers with more unreached branches, and a stronger author are the three cheapest ways to look for it; a claim that a particular signal helps needs more than one author model before it generalises (Section 5.10). The AFL++ row (Section 5.8) shows that the branches the
 generators leave unreached are reachable, so headroom in the region is not
-what limits them on three of the four targets; at a matched input budget
-that headroom is 1 to 9 points, and on parson, the one target where the
-oracle found something to do, the best arm already matches the fuzzer, so
-there a larger budget is the only one of the three that could help.
+what limits them: at a matched input budget the no-steering arm sits 2.8 to
+9.1 points below the fuzzer on the held-out parsers, and on parson the
+coverage oracle closed that gap, which is where the one detectable oracle
+advantage was found. The exception is cJSON's no-steering arm, 1.0 point
+below the fuzzer, where the null says nothing about headroom.

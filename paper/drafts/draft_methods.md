@@ -612,11 +612,12 @@ the Grammarinator row is the defaults only.
 The finding that the first working draft carries most of the result may be a
 property of these targets. Their grammars are small, and a reader may
 suspect a ceiling. The AFL++ row argues against a ceiling in the measured
-region, though less strongly than the averaged outcome suggests: at a
-matched budget of 10 000 inputs the best arms reach 76 to 82% of it against
-the fuzzer's 81 to 90%, so on three of the four targets branches remained
-for a signal to find, by 1 to 9 points, and on parson none remained at that
-budget (Section 5.8). It does
+region. At a matched budget of 10 000 inputs the no-steering arm, the arm a
+signal would have to improve on, reaches 76 to 82% of it against the
+fuzzer's 81 to 90%, so branches remained for a signal to find on every
+target: 2.8 points on parson, 4.7 on json-parser, 9.1 on tomlc99 and 1.0 on
+cJSON, where that last margin is too small for the arm's null to bear on the
+question (Section 5.8). It does
 not show that the result holds for parsers with large or context-sensitive
 grammars, such as a C front end, an SQL engine or a PDF reader, where a
 first draft may cover far less and a signal may have more to do.
