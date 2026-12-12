@@ -1807,3 +1807,78 @@ half, which was rejected. Two earlier trims that would have saved the words
 were reverted because they reintroduced known errors: "a gain above four" must
 read "above about four" (the bound is 4.13, D32) and the repair result must
 keep "not randomised".
+
+## D35. Artifact cleanup, and two gitignore policies reversed (2026-12-12)
+
+A three-agent pass (one inventory, two independent deciders) over the tree
+before the Zenodo deposit. Disk went from 30 GB to 1.4 GB. Nothing under
+runs/ that is tracked, no .jsonl, no manifest, no generated report and
+nothing under crashes/ was touched; verified after the fact (31 967 tracked
+files under runs/, 4 183 tracked .jsonl, day2.jsonl still 4 320 rows, all 17
+loop.log present, 27 crashes/ files).
+
+**Deleted.** build/ except two carve-outs (27.6 GB), .venv left in place for
+now, .hypothesis, __pycache__ outside runs/, the 110 MB of __pycache__ under
+runs/ (author's explicit carve-out; bytecode of per-iteration strategies whose
+sources sit beside them), the zero-byte *.jsonl.done and shared_seed.err
+markers, and .DS_Store. Tracked deletion: default.profraw, empty and
+committed by accident.
+
+**Two carve-outs from the build/ delete, both found by the deciders and
+verified here by execution.** build/grammarinator (140 KB) holds the C0b
+baseline generators that eval/grammarinator.json pins by sha256. cell.py does
+regenerate them when missing, so one decider's claim that nothing regenerates
+them was wrong, but regeneration shells out to .venv/bin/grammarinator-process
+and requirements.txt never pinned grammarinator, so cache plus venv plus a
+rebuild from requirements.txt would have broken a published baseline silently.
+build/afl (190 MB) is kept because eval/afl_ref.py:31 pins the image as
+:latest, so a rebuild does not restore the toolchain that produced the
+committed AFL rows. That unpinned image is itself a reproducibility defect and
+is now recorded here.
+
+**Refused.** The inventory proposed deleting ~4 MB of untracked driver logs,
+shard logs, STATUS and supervisor files. Declined: unrecoverable, 0.013% of
+the disk goal, and five weeks ago a batch driver log in exactly that class
+became the cited basis of the 2026-12-04 correction. They stay on disk and out
+of the deposit. Also refused: deleting paper/tex/ (untracked, sole copy of the
+Springer class files), draft_disclosure.md, D28_draft.md and HANDOFF.md
+(29 KB of unrecoverable drafting provenance), and assignment_agentic_fuzzing.md
+(kept by the author's decision).
+
+**Three reproducibility holes closed (5d137f30).** external_signals.jsonl was
+gitignored while the tracked report built from it carried the paper's newest
+result, so 2 337 measured cells existed in one uncommitted copy; now committed.
+requirements-lock.txt added, since requirements.txt pinned three packages and
+omitted grammarinator, matplotlib and numpy. And merge_fill.py writes zero rows
+and exits 0 on a glob matching nothing while the day2 merge in
+regenerate_all.sh was unguarded under set -eu, so the documented regeneration
+command, run on a shard-less copy, silently replaced the committed 4 320-row
+day2.jsonl with an empty file; now guarded as the rq3 step beside it already
+was. Demonstrated by execution before fixing.
+
+**Two gitignore policies reversed, by the author's decision (bb15e9c3).**
+runs/tomlc99/M2*/ was ignored as "not included in the artifact" while 2 640 M2
+rows are committed in day2.jsonl and the second-model reversal is a headline
+result; 787 of the 995 M2 files were already tracked, so the stanza was only
+partly effective. runs/_batches/*/loop.log was ignored while the Section 8
+correction derives from those logs and its 1 340 failing-segment denominator is
+reconstructible only from the complete set of 17. Both are now tracked, and
+Data availability is amended: it previously stated the driver logs were not
+included, which made a published correction uncheckable from the artifact.
+
+**Licence and metadata (d398e3aa).** MIT, by the author's decision, with an
+explicit scope note for vendor/ and grammar/. CITATION.cff and .zenodo.json
+added. Affiliations are inferred from the correspondence domain in
+eval/build_tex.py and no ORCIDs are recorded; both need checking before the
+deposit is cut. No email addresses are included in either metadata file.
+
+**Deposit excludes, settled.** build/, .venv, .hypothesis, all __pycache__,
+eval/matrix/*_shard*.log, *.STATUS, *.supervisor.log, *.nohup, .shard_pids, the
+driver *.log files under eval/, _rq1_seeds.jsonl (a literal cat in
+regenerate_all.sh), stage1a_final.jsonl (0 unique rows), paper/tex/,
+paper/tex-plain/ intermediates, paper/submission-v6..v18, paper/figures/*.png,
+the paper working notes and cover letters, draft_disclosure.md, D28_draft.md,
+HANDOFF.md, assignment_agentic_fuzzing.md, .vscode/, .env*. The 77 shard
+.jsonl are INCLUDED: they are the only provenance for the merged files, and
+with the guard above a shard-less copy now degrades safely instead of
+destroying data.
