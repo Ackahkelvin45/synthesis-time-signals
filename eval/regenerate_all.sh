@@ -6,7 +6,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 PY=.venv/bin/python
 M=eval/matrix
 echo "[1/9] merge day-2 cells (cJSON, M2) with explicit failed rows for skipped seeds"
-$PY eval/merge_fill.py --out $M/day2.jsonl "$M/day2_cjson_*_shard*.jsonl" "$M/m2_tomlc99_*_shard*.jsonl" "$M/m2_parson_*_shard*.jsonl"
+if ls $M/day2_cjson_*_shard*.jsonl >/dev/null 2>&1; then
+  $PY eval/merge_fill.py --out $M/day2.jsonl "$M/day2_cjson_*_shard*.jsonl" "$M/m2_tomlc99_*_shard*.jsonl" "$M/m2_parson_*_shard*.jsonl"
+else echo "    day2 shards absent: keeping the committed $M/day2.jsonl"; fi
 if ls $M/rq3_cjson_shard*.jsonl >/dev/null 2>&1; then cat $M/rq3_*_shard*.jsonl > $M/rq3.jsonl; echo "    rq3 cells: $(wc -l < $M/rq3.jsonl)"; fi
 INPUTS="$M/stage1.jsonl $M/stage1c.jsonl $M/day1.jsonl $M/day2.jsonl"
 echo "[2/9] full report";        $PY eval/full_report.py --inputs $INPUTS --out $M/full_report.md > /dev/null
